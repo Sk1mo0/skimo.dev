@@ -40,8 +40,8 @@ const Footer: React.FC<ComponentProps> = ({ locale }) => {
     }
 
     return (
-        <section className="flex items-center justify-center bg-slate-950 py-14 */:px-32">
-            <div className="flex flex-col items-center justify-center">
+        <section className="flex flex-col items-center justify-center bg-slate-950 py-14 md:gap-40 lg:flex-row">
+            <div className="flex flex-col items-center justify-center py-6 lg:py-0">
                 <div>
                     <div className="flex items-center gap-4 py-2">
                         <Image

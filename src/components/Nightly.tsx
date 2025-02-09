@@ -31,6 +31,7 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
     const [expandedImage, setExpandedImage] = useState<string | null>(null);
     const swiperRef = useRef<SwiperType | null>(null);
     const isLargeScreen = useMediaQuery('(min-width: 1024px)');
+    const isSmallScreen = useMediaQuery('(max-width: 640px)');
     const { isDarkMode } = useDarkMode();
     const [logoSrc, setLogoSrc] = useState<string>('');
 
@@ -105,29 +106,29 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
                 {
                     src: '/Cleen1.png',
                     alt: 'cleen',
-                    width: 250,
-                    height: 250,
+                    width: isSmallScreen ? 200 : 250,
+                    height: isSmallScreen ? 200 : 250,
                     x: 1,
                 },
                 {
                     src: '/Cleen2.png',
                     alt: 'cleen',
-                    width: 250,
-                    height: 250,
+                    width: isSmallScreen ? 200 : 250,
+                    height: isSmallScreen ? 200 : 250,
                     x: 1,
                 },
                 {
                     src: '/Cleen3.png',
                     alt: 'cleen',
-                    width: 250,
-                    height: 250,
+                    width: isSmallScreen ? 200 : 250,
+                    height: isSmallScreen ? 200 : 250,
                     x: 1,
                 },
                 {
                     src: '/Cleen4.png',
                     alt: 'cleen',
-                    width: 250,
-                    height: 250,
+                    width: isSmallScreen ? 200 : 250,
+                    height: isSmallScreen ? 200 : 250,
                     x: 1,
                 },
             ],
@@ -140,15 +141,15 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
                 {
                     src: '/Sumiplas1.png',
                     alt: 'sumiplas',
-                    width: 250,
-                    height: 250,
+                    width: isSmallScreen ? 200 : 250,
+                    height: isSmallScreen ? 200 : 250,
                     x: 1,
                 },
                 {
                     src: '/Sumiplas2.png',
                     alt: 'sumiplas',
-                    width: 250,
-                    height: 250,
+                    width: isSmallScreen ? 200 : 250,
+                    height: isSmallScreen ? 200 : 250,
                     x: 1,
                 },
                 {
@@ -176,15 +177,15 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
                 {
                     src: '/Translate2.png',
                     alt: 'Translate',
-                    width: 250,
-                    height: 250,
+                    width: isSmallScreen ? 200 : 250,
+                    height: isSmallScreen ? 200 : 250,
                     x: 1,
                 },
                 {
                     src: '/Translate3.png',
                     alt: 'Translate',
-                    width: 250,
-                    height: 250,
+                    width: isSmallScreen ? 200 : 250,
+                    height: isSmallScreen ? 200 : 250,
                     x: 1,
                 },
             ],
@@ -197,29 +198,29 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
                 {
                     src: '/BuenProvecho1.png',
                     alt: 'BuenProvecho',
-                    width: 250,
-                    height: 250,
+                    width: isSmallScreen ? 200 : 250,
+                    height: isSmallScreen ? 200 : 250,
                     x: 1,
                 },
                 {
                     src: '/BuenProvecho2.png',
                     alt: 'BuenProvecho',
-                    width: 250,
-                    height: 250,
+                    width: isSmallScreen ? 200 : 250,
+                    height: isSmallScreen ? 200 : 250,
                     x: 1,
                 },
                 {
                     src: '/BuenProvecho3.png',
                     alt: 'BuenProvecho',
-                    width: 250,
-                    height: 250,
+                    width: isSmallScreen ? 200 : 250,
+                    height: isSmallScreen ? 200 : 250,
                     x: 1,
                 },
                 {
                     src: '/BuenProvecho4.png',
                     alt: 'BuenProvecho',
-                    width: 250,
-                    height: 250,
+                    width: isSmallScreen ? 200 : 250,
+                    height: isSmallScreen ? 200 : 250,
                     x: 1,
                 },
             ],
@@ -229,7 +230,7 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
 
     return (
         <section
-            className="flex flex-col bg-[#f0f3f4] py-10 dark:bg-[#333333] dark:text-white"
+            className="flex flex-col bg-[#f0f3f4] py-10 transition-all duration-500 dark:bg-[#333333] dark:text-white"
             id="Nightly"
         >
             <div className="flex flex-col items-center justify-center gap-4">
@@ -270,7 +271,7 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
                             >
-                                <div className="flex h-[320px] w-[450px] flex-col items-center gap-8 rounded-md bg-slate-50 px-10 py-10 shadow-lg transition-all duration-300 hover:scale-105 hover:bg-[#212120] hover:text-slate-100 dark:bg-[#303030] dark:hover:bg-slate-200 dark:hover:text-slate-900">
+                                <div className="flex h-[320px] w-[450px] flex-col items-center gap-8 rounded-md bg-slate-50 px-10 py-10 shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-[#212120] hover:text-slate-100 hover:transition-all hover:duration-300 dark:bg-[#252525] dark:hover:bg-slate-200 dark:hover:text-slate-900">
                                     <h2 className="font-title text-2xl font-light tracking-tight">
                                         {item.title}
                                     </h2>
@@ -294,7 +295,7 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
                             >
-                                <div className="flex h-[320px] w-[450px] flex-col items-center gap-8 rounded-md bg-slate-50 px-10 py-10 shadow-lg transition-all duration-300 hover:scale-105 hover:bg-[#212120] hover:text-slate-100 dark:bg-[#303030] dark:hover:bg-slate-200 dark:hover:text-slate-900">
+                                <div className="flex h-[320px] w-[450px] flex-col items-center gap-8 rounded-md bg-slate-50 px-10 py-10 shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-[#212120] hover:text-slate-100 hover:transition-all hover:duration-300 dark:bg-[#252525] dark:hover:bg-slate-200 dark:hover:text-slate-900">
                                     <h2 className="font-title text-2xl font-light tracking-tight">
                                         {item.title}
                                     </h2>

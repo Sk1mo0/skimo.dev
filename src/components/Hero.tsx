@@ -82,7 +82,7 @@ const Hero = ({ params }: { params: Params }) => {
         >
             <div
                 ref={scope}
-                className="flex -translate-x-12 flex-col justify-center pb-10 align-middle opacity-0 transition-all duration-500 lg:max-w-[600px]"
+                className="flex -translate-x-12 flex-col justify-center pb-20 align-middle opacity-0 transition-all duration-500 lg:max-w-[600px]"
             >
                 <h1 className="font-presentation -translate-x-12 pb-1 text-3xl font-black leading-9 tracking-tighter opacity-0 transition-all duration-500">
                     {t('header1')}
@@ -165,6 +165,7 @@ const Hero = ({ params }: { params: Params }) => {
                         alt="Hero"
                         width={800}
                         height={800}
+                        draggable={false}
                     />
                 </motion.div>
             </div>

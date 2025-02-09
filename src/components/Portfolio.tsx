@@ -1,44 +1,423 @@
-import React from 'react';
-import '../app/[locale]/globals.css';
+'use client';
 
-const Portfolio: React.FC = () => {
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { fadeInVariant } from './Animations';
+import { motion, useInView } from 'framer-motion';
+import '../app/[locale]/globals.css';
+import initTranslations from '../app/i18n';
+import { useParams } from 'next/navigation';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const ProjectSection: React.FC<{
+    isDarkMode: boolean;
+}> = ({ isDarkMode }) => {
+    const params = useParams() as { locale: string };
+    const [t, setT] = useState<(key: string) => string>(
+        () => (key: string) => key,
+    );
+    const utixSectionRef = useRef<HTMLElement>(null);
+    const utixImagesContainerRef = useRef<HTMLDivElement>(null);
+    const nikeSectionRef = useRef<HTMLElement>(null);
+    const nikeImagesContainerRef = useRef<HTMLDivElement>(null);
+    const [black, setBlack] = useState(false);
+    const [windowWidth, setWindowWidth] = useState(
+        typeof window !== 'undefined' ? window.innerWidth : 0,
+    );
+    const [bgActive, setBgActive] = useState(false);
+    const inViewRef = useRef(null);
+    const inView = useInView(inViewRef, { amount: 0.2 });
+
+    useEffect(() => {
+        if (inView) {
+            setBgActive(true);
+        } else {
+            setBgActive(false);
+        }
+    }, [inView]);
+
+    useEffect(() => {
+        const handleResize = () => {
+            setWindowWidth(window.innerWidth);
+            ScrollTrigger.refresh(); // Esto recalcula las posiciones
+        };
+
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
+    useEffect(() => {
+        const loadTranslations = async () => {
+            const { t } = await initTranslations(params.locale, ['Landing']);
+            setT(() => t);
+        };
+
+        loadTranslations();
+    }, [params.locale]);
+    useEffect(() => {
+        if (typeof window !== 'undefined' && window.innerWidth >= 1024) {
+            if (utixSectionRef.current && utixImagesContainerRef.current) {
+                const section = utixSectionRef.current;
+                const imagesContainer = utixImagesContainerRef.current;
+
+                let scrollTrigger: ScrollTrigger | null = null;
+                let animation: gsap.core.Tween | null = null;
+                let fadeAnimation: gsap.core.Tween | null = null;
+
+                const setupScrollTrigger = () => {
+                    // Solo matamos este ScrollTrigger en lugar de todos
+                    if (scrollTrigger) {
+                        scrollTrigger.kill();
+                        scrollTrigger = null;
+                    }
+                    if (animation) {
+                        animation.kill();
+                        animation = null;
+                    }
+                    if (fadeAnimation) {
+                        fadeAnimation.kill();
+                        fadeAnimation = null;
+                    }
+
+                    animation = gsap.to(imagesContainer, {
+                        y: () =>
+                            -(
+                                imagesContainer.scrollHeight -
+                                imagesContainer.getBoundingClientRect().height
+                            ),
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: section,
+                            start: 'top top',
+                            end: 'bottom top',
+                            scrub: true,
+                            pin: true,
+                        },
+                    });
+
+                    scrollTrigger = animation.scrollTrigger ?? null;
+
+                    fadeAnimation = gsap.to(section, {
+                        scrollTrigger: {
+                            trigger: section,
+                            start: 'top top',
+                            end: 'bottom top',
+                            scrub: true,
+                            onEnter: () => setBlack(true),
+                            onLeaveBack: () => setBlack(false),
+                        },
+                    });
+                };
+
+                requestAnimationFrame(setupScrollTrigger);
+
+                return () => {
+                    if (scrollTrigger) {
+                        scrollTrigger.kill();
+                        scrollTrigger = null;
+                    }
+                    if (animation) {
+                        animation.kill();
+                        animation = null;
+                    }
+                    if (fadeAnimation) {
+                        fadeAnimation.kill();
+                        fadeAnimation = null;
+                    }
+                };
+            }
+        }
+    }, [isDarkMode, windowWidth]);
+
+    useEffect(() => {
+        if (typeof window !== 'undefined' && window.innerWidth >= 1024) {
+            if (nikeSectionRef.current && nikeImagesContainerRef.current) {
+                const section = nikeSectionRef.current;
+                const imagesContainer = nikeImagesContainerRef.current;
+
+                let scrollTrigger: ScrollTrigger | null = null;
+                let animation: gsap.core.Tween | null = null;
+
+                const setupScrollTrigger = () => {
+                    // Cleanup previous scrollTrigger and animation instances
+                    if (scrollTrigger) {
+                        scrollTrigger.kill();
+                        scrollTrigger = null;
+                    }
+                    if (animation) {
+                        animation.kill();
+                        animation = null;
+                    }
+
+                    // Update the calculation for the scroll animation
+                    const scrollAmount = -(
+                        imagesContainer.scrollHeight -
+                        imagesContainer.getBoundingClientRect().height
+                    );
+
+                    // Create new animation and scrollTrigger
+                    animation = gsap.to(imagesContainer, {
+                        y: scrollAmount,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: section,
+                            start: 'top top',
+                            end: 'bottom center',
+                            scrub: true,
+                            pin: true,
+                        },
+                    });
+
+                    scrollTrigger = animation.scrollTrigger ?? null;
+                };
+
+                requestAnimationFrame(setupScrollTrigger);
+
+                return () => {
+                    if (scrollTrigger) {
+                        scrollTrigger.kill();
+                        scrollTrigger = null;
+                    }
+                    if (animation) {
+                        animation.kill();
+                        animation = null;
+                    }
+                };
+            }
+        }
+    }, [isDarkMode, windowWidth]);
+
     return (
-        <section className="bg-[#f0f3f4] py-6 dark:bg-[#333333]" id="portfolio">
-            <div className="padx grid grid-cols-1 gap-4 pb-8 md:grid-cols-2">
-                <div>
-                    <h1 className="font-title pb-8 text-2xl dark:text-white">
-                        Portfolio
-                    </h1>
-                    <h1></h1>
-                    <p className="font-text pb-3 dark:text-white">
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                        Sed elementum, nulla vitae tincidunt tincidunt, justo
-                        ipsum aliquam magna, id euismod nisl nisi in nisi. Sed
-                        elementum, nulla vitae tincidunt tincidunt, justo ipsum
-                        aliquam magna, id euismod nisl nisi in nisi. Sed
-                        elementum, nulla vitae tincidunt tincidunt, justo ipsum
-                        aliquam magna, id euismod nisl nisi in nisi. Sed
-                        elementum, nulla vitae tincidunt tincidunt, justo ipsum
-                        aliquam magna, id euismod nisl nisi in nisi. Sed
-                        elementum, nulla vitae tincidunt tincidunt, justo ipsum
-                        aliquam magna, id euismod nisl nisi in nisi. Sed
-                        elementum, nulla vitae tincidunt tincidunt, justo ipsum
-                        aliquam magna, id euismod nisl nisi in nisi. Sed
-                        elementum, nulla vitae tincidunt tincidunt, justo ipsum
-                        aliquam magna, id euismod nisl nisi in nisi. Sed
-                        elementum, nulla vitae tincidunt tincidunt, justo ipsum
-                        aliquam magna, id euismod nisl nisi in nisi. Sed
-                        elementum, nulla vitae tincidunt tincidunt, justo ipsum
-                        aliquam magna, id euismod nisl nisi in nisi. Sed
-                        elementum, nulla vitae tincidunt tincidunt, justo ipsum
-                        aliquam magna, id euismod nisl nisi in nisi. Sed
-                        elementum, nulla vitae tincidunt tincidunt, justo ipsum
-                        aliquam magna, id euismod nisl nisi in nisi.
-                    </p>
+        <div className="diagonal-content gap-10">
+            <section
+                ref={utixSectionRef}
+                className={`pb-5 lg:relative lg:h-screen lg:overflow-hidden lg:py-0 ${bgActive ? 'UtixBg' : 'bg-[#f0f3f4] dark:bg-[#333333]'}`}
+            >
+                <div className="padx grid grid-cols-1 gap-x-14 break-words lg:h-full lg:grid-cols-2">
+                    <div className="flex flex-col justify-center overflow-y-auto hyphens-auto py-10 lg:max-h-screen lg:py-0">
+                        <motion.div
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true, amount: 0.2 }}
+                            variants={fadeInVariant}
+                            className="relative z-10 flex h-[200px] w-[230px]"
+                        >
+                            <Image
+                                className={`absolute left-0 top-0 transition-opacity duration-500 ease-in-out dark:opacity-0 ${
+                                    black ? 'opacity-0' : 'opacity-100'
+                                }`}
+                                src="/UtixLogoB.png"
+                                alt="logo"
+                                width={230}
+                                height={29}
+                            />
+                            <Image
+                                className={`absolute left-0 top-0 transition-opacity duration-500 ease-in-out dark:opacity-100 ${
+                                    black ? 'opacity-100' : 'opacity-0'
+                                }`}
+                                src="/UtixLogo.png"
+                                alt="logo"
+                                width={230}
+                                height={29}
+                            />
+                        </motion.div>
+
+                        <div
+                            className={`font-text z-10 flex flex-col tracking-wider dark:text-white ${
+                                black ? 'text-white' : 'text-black'
+                            }`}
+                        >
+                            <motion.p
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.2 }}
+                                variants={fadeInVariant}
+                            >
+                                {t('portfolioU1')}
+                            </motion.p>
+                            <motion.p
+                                ref={inViewRef}
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.2 }}
+                                variants={fadeInVariant}
+                                className="py-7"
+                            >
+                                {t('portfolioU2')}
+                            </motion.p>
+                            <motion.p
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.2 }}
+                                variants={fadeInVariant}
+                            >
+                                {t('portfolioU3')}
+                            </motion.p>
+                        </div>
+                    </div>
+                    <div className="relative lg:h-full lg:overflow-hidden">
+                        <div
+                            ref={utixImagesContainerRef}
+                            className="relative z-0 flex flex-col items-center justify-start gap-10 py-5 lg:absolute lg:inset-0"
+                        >
+                            <motion.img
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.2 }}
+                                variants={fadeInVariant}
+                                className="rounded-lg"
+                                src="/Utix1.jpeg"
+                                width={800}
+                                height={800}
+                                alt="Utix 1"
+                            />
+                            <motion.img
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.2 }}
+                                variants={fadeInVariant}
+                                className="rounded-lg"
+                                src="/Utix2.jpeg"
+                                width={800}
+                                height={800}
+                                alt="Utix 2"
+                            />
+                            <motion.img
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.2 }}
+                                variants={fadeInVariant}
+                                className="rounded-lg"
+                                src="/Utix3.jpeg"
+                                width={800}
+                                height={800}
+                                alt="Utix 3"
+                            />
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+
+            <section
+                ref={nikeSectionRef}
+                className="NikeBg pt-10 lg:relative lg:h-screen lg:overflow-hidden lg:pt-0"
+            >
+                <div className="padx grid grid-cols-1 gap-x-14 hyphens-auto lg:h-full lg:grid-cols-2">
+                    <div className="z-10 flex max-h-screen flex-col justify-center overflow-y-auto lg:order-last">
+                        <motion.img
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true, amount: 0.2 }}
+                            variants={fadeInVariant}
+                            className="pb-10"
+                            src="/header-logo.svg"
+                            alt="logo"
+                            width={130}
+                            height={29}
+                        />
+                        <div
+                            className={`font-text tracking-wider ${isDarkMode ? 'text-white' : 'text-black'}`}
+                        >
+                            <motion.p
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.2 }}
+                                variants={fadeInVariant}
+                            >
+                                {t('portfolioN1')}
+                            </motion.p>
+                        </div>
+                    </div>
+
+                    <div className="lg:relative lg:order-first lg:h-full lg:overflow-hidden">
+                        <div
+                            ref={nikeImagesContainerRef}
+                            className="inset-0 flex flex-col items-center justify-start gap-10 pt-[100px] lg:absolute"
+                        >
+                            <motion.img
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.2 }}
+                                variants={fadeInVariant}
+                                className="rounded-lg"
+                                src="/Nike1.jpeg"
+                                width={800}
+                                height={800}
+                                alt="Nike 1"
+                            />
+                            <motion.img
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.2 }}
+                                variants={fadeInVariant}
+                                className="rounded-lg"
+                                src="/Nike2.jpeg"
+                                width={800}
+                                height={800}
+                                alt="Nike 2"
+                            />
+                            <Image
+                                className="rounded-lg"
+                                src="/Nike3.jpeg"
+                                width={800}
+                                height={800}
+                                alt="Nike 3"
+                            />
+                            <motion.img
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.2 }}
+                                variants={fadeInVariant}
+                                className="rounded-lg"
+                                src="/Nike4.jpeg"
+                                width={800}
+                                height={800}
+                                alt="Nike 4"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
     );
 };
 
-export default Portfolio;
+export default function ProjectsContainer() {
+    const [isDarkMode, setIsDarkMode] = useState(false);
+
+    useEffect(() => {
+        const updateDarkMode = () => {
+            const isDark = document.documentElement.classList.contains('dark');
+            setIsDarkMode(isDark);
+        };
+        updateDarkMode();
+
+        const observer = new MutationObserver(updateDarkMode);
+        observer.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['class'],
+        });
+
+        return () => observer.disconnect();
+    }, []);
+
+    return (
+        <div
+            className={`bg-[#f0f3f4] py-10 transition-all duration-500 dark:bg-[#333333]`}
+        >
+            <div className="portfolioBg">
+                <h1
+                    className={`font-title padx bold pb-10 text-2xl font-bold text-slate-950 dark:text-slate-100`}
+                >
+                    Portfolio
+                </h1>
+            </div>
+            <ProjectSection isDarkMode={isDarkMode} />
+            <div className=""></div>
+        </div>
+    );
+}

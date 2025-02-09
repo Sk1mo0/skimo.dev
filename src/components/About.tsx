@@ -104,7 +104,7 @@ const Hero: React.FC = () => {
                     >
                         {t('AboutIconsTitle')}
                     </motion.h2>
-                    <div className="grid grid-cols-3 items-center justify-center gap-6 lg:grid-cols-4">
+                    <div className="grid grid-cols-3 items-center justify-center gap-12 lg:grid-cols-4">
                         {icons.map((icon, index) => (
                             <motion.div
                                 key={index}

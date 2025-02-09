@@ -8,9 +8,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 type PopupMenuProps = {
     isScrolled: boolean;
     locale: string;
+    isVisible: boolean;
 };
 
-export function PopupMenu({ isScrolled, locale }: PopupMenuProps) {
+export function PopupMenu({ isVisible, isScrolled, locale }: PopupMenuProps) {
     const [isOpen, setIsOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
     const isSmallScreen = useMediaQuery('(max-width: 1024px)');
@@ -29,6 +30,11 @@ export function PopupMenu({ isScrolled, locale }: PopupMenuProps) {
         hidden: { opacity: 0, y: 10 }, // Comienza opaco y desplazado hacia abajo
         visible: { opacity: 1, y: 0 }, // Aparece y vuelve a su posición original
     };
+    useEffect(() => {
+        if (!isVisible) {
+            setIsOpen(false);
+        }
+    }, [isVisible]);
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -81,7 +87,7 @@ export function PopupMenu({ isScrolled, locale }: PopupMenuProps) {
                             duration: 0.3, // Duración ligeramente mayor para suavidad
                             ease: [0.25, 0.1, 0.25, 1], // Curva de Bézier para fluidez
                         }}
-                        className="absolute right-0 mt-2 w-48 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 dark:border-gray-900 dark:bg-gray-950 dark:shadow-[0_1px_1px_rgba(255,255,255,0.5)]"
+                        className="absolute right-0 mt-2 w-48 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 transition-colors duration-300 dark:border-gray-900 dark:bg-gray-950 dark:shadow-[0_1px_1px_rgba(255,255,255,0.5)]"
                     >
                         <motion.div
                             className="py-1"

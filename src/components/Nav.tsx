@@ -62,7 +62,7 @@ const Nav: React.FC<ComponentProps> = ({ locale }) => {
 
     return (
         <nav
-            className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
+            className={`max-w-screen fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
                 isVisible ? 'translate-y-0' : '-translate-y-full'
             }`}
         >
@@ -105,6 +105,7 @@ const Nav: React.FC<ComponentProps> = ({ locale }) => {
 
                     <li className="flex items-center">
                         <PopupMenu
+                            isVisible={isVisible}
                             locale={locale}
                             isScrolled={lastScrollY > 0}
                         />
