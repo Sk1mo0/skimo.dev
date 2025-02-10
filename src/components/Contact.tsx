@@ -5,38 +5,33 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { fadeInVariant } from './Animations';
 
-interface FormData {
-    name: string;
-    email: string;
-    subject: string;
-    message: string;
-}
-
 const Contact: React.FC = () => {
-    const [formData, setFormData] = useState<FormData>({
-        name: '',
-        email: '',
-        subject: '',
-        message: '',
-    });
-
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [subject, setSubject] = useState('');
     const [message, setMessage] = useState('');
 
-    function x() {
-        if (name === '' || email === '' || subject === '' || message === '') {
+    async function x() {
+        if (!name || !email || !subject || !message) {
             alert('Complete all fields');
             return;
         }
 
-        setFormData({
-            name: name,
-            email: email,
-            subject: subject,
-            message: message,
+        const res = await fetch('/api/sendEmail', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, subject, message }),
         });
+
+        if (res.ok) {
+            alert('Email sent!');
+            setName('');
+            setEmail('');
+            setSubject('');
+            setMessage('');
+        } else {
+            alert('Failed to send email');
+        }
     }
 
     const socials = [

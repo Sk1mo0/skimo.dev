@@ -28,7 +28,6 @@ export default function Home({ params }: HomeProps): JSX.Element {
                 const scrollPosition = window.scrollY;
 
                 if (scrollPosition > heroHeight * 0.1) {
-                    // 10% of hero height
                     portfolioRef.current.scrollIntoView({ behavior: 'smooth' });
                     window.removeEventListener('scroll', handleScroll);
                 }
@@ -48,10 +47,10 @@ export default function Home({ params }: HomeProps): JSX.Element {
                 <Hero params={{ locale }} />
             </div>
             <div ref={portfolioRef}>
-                <Portfolio params={{ locale }} />
+                <Portfolio />
             </div>
             <div>
-                <About params={{ locale }} />
+                <About />
             </div>
             <div>
                 <Nightly params={{ locale }} />
