@@ -9,13 +9,13 @@ import {
 } from '../../components/index';
 
 interface HomeProps {
-    params: Promise<{
+    params: {
         locale: string;
-    }>;
+    };
 }
 
 export default function Home({ params }: HomeProps): JSX.Element {
-    const { locale } = React.use(params);
+    const { locale } = params;
     const heroRef = useRef<HTMLDivElement>(null);
     const portfolioRef = useRef<HTMLDivElement>(null);
 

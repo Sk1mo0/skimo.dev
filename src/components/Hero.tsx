@@ -6,11 +6,13 @@ import '../app/[locale]/globals.css';
 import Image from 'next/image';
 import { useAnimate, stagger, AnimationSequence, motion } from 'framer-motion';
 
-type Params = {
-    locale: string;
-};
+interface HeroProps {
+    params: {
+        locale: string;
+    };
+}
 
-const Hero = ({ params }: { params: Params }) => {
+const Hero: React.FC<HeroProps> = ({ params }) => {
     const [t, setT] = useState<(key: string) => string>(
         () => (key: string) => key,
     );
