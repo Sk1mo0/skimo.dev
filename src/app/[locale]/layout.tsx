@@ -1,3 +1,4 @@
+'use client';
 import { ReactNode, useEffect, useState } from 'react';
 import { Metadata } from 'next';
 import { Geist, Azeret_Mono as Geist_Mono } from 'next/font/google';
@@ -31,11 +32,13 @@ export default function RootLayout({ children, params }: RootLayoutProps) {
     // Usamos useEffect para resolver el Promise
     useEffect(() => {
         // Resolver el Promise y obtener el valor de locale
-        params.then((resolvedParams) => {
-            setLocale(resolvedParams.locale); // Guardamos el valor de locale
-        }).catch((err) => {
-            console.error("Error al obtener params:", err);
-        });
+        params
+            .then((resolvedParams) => {
+                setLocale(resolvedParams.locale); // Guardamos el valor de locale
+            })
+            .catch((err) => {
+                console.error('Error al obtener params:', err);
+            });
     }, [params]);
 
     if (!locale) {
@@ -45,7 +48,9 @@ export default function RootLayout({ children, params }: RootLayoutProps) {
 
     return (
         <html lang={locale}>
-            <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+            <body
+                className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+            >
                 <Nav locale={locale} />
                 {children}
                 <Footer locale={locale} />
