@@ -24,7 +24,7 @@ const ProjectSection: React.FC<{
     const utixImagesContainerRef = useRef<HTMLDivElement>(null);
     const nikeSectionRef = useRef<HTMLElement>(null);
     const nikeImagesContainerRef = useRef<HTMLDivElement>(null);
-
+    const [black, setBlack] = useState(false);
     const [windowWidth, setWindowWidth] = useState(
         typeof window !== 'undefined' ? window.innerWidth : 0,
     );
@@ -91,11 +91,16 @@ const ProjectSection: React.FC<{
                     scrollTrigger = animation.scrollTrigger ?? null;
 
                     fadeAnimation = gsap.to(section, {
+                        '--before-opacity': 1,
+                        duration: 0.01,
+                        ease: 'power2.inOut',
                         scrollTrigger: {
                             trigger: section,
                             start: 'top top',
                             end: 'bottom top',
                             scrub: true,
+                            onEnter: () => setBlack(true),
+                            onLeaveBack: () => setBlack(false),
                         },
                     });
                 };
@@ -182,7 +187,7 @@ const ProjectSection: React.FC<{
         <div className="diagonal-content gap-10">
             <section
                 ref={utixSectionRef}
-                className={`UtixBg pb-5 lg:relative lg:h-screen lg:overflow-hidden lg:py-0`}
+                className="UtixBg pb-5 lg:relative lg:h-screen lg:overflow-hidden lg:py-0"
             >
                 <div className="padx grid grid-cols-1 gap-x-14 break-words lg:h-full lg:grid-cols-2">
                     <div className="flex flex-col justify-center overflow-y-auto hyphens-auto py-10 lg:max-h-screen lg:py-0">
@@ -194,7 +199,18 @@ const ProjectSection: React.FC<{
                             className="relative z-10 flex h-[200px] w-[230px]"
                         >
                             <Image
-                                className={`absolute left-0 top-0 transition-opacity duration-500 ease-in-out dark:opacity-100`}
+                                className={`absolute left-0 top-0 transition-opacity duration-500 ease-in-out dark:opacity-0 ${
+                                    black ? 'opacity-0' : 'opacity-100'
+                                }`}
+                                src="/UtixLogoB.png"
+                                alt="logo"
+                                width={230}
+                                height={29}
+                            />
+                            <Image
+                                className={`absolute left-0 top-0 transition-opacity duration-500 ease-in-out dark:opacity-100 ${
+                                    black ? 'opacity-100' : 'opacity-0'
+                                }`}
                                 src="/UtixLogo.png"
                                 alt="logo"
                                 width={230}
@@ -203,7 +219,9 @@ const ProjectSection: React.FC<{
                         </motion.div>
 
                         <div
-                            className={`font-text z-10 flex flex-col tracking-wider text-white`}
+                            className={`font-text z-10 flex flex-col tracking-wider dark:text-white ${
+                                black ? 'text-white' : 'text-black'
+                            }`}
                         >
                             <motion.p
                                 initial="hidden"
@@ -279,7 +297,7 @@ const ProjectSection: React.FC<{
                 ref={nikeSectionRef}
                 className="NikeBg pt-10 lg:relative lg:h-screen lg:overflow-hidden lg:pt-0"
             >
-                <div className="padx grid grid-cols-1 gap-x-14 hyphens-auto bg-slate-100 lg:h-full lg:grid-cols-2">
+                <div className="padx grid grid-cols-1 gap-x-14 hyphens-auto lg:h-full lg:grid-cols-2">
                     <div className="z-10 flex max-h-screen flex-col justify-center overflow-y-auto lg:order-last">
                         <motion.img
                             initial="hidden"
@@ -293,7 +311,7 @@ const ProjectSection: React.FC<{
                             height={29}
                         />
                         <div
-                            className={`font-text tracking-wider text-gray-950`}
+                            className={`font-text tracking-wider ${isDarkMode ? 'text-white' : 'text-black'}`}
                         >
                             <motion.p
                                 initial="hidden"
@@ -379,7 +397,16 @@ export default function ProjectsContainer() {
     }, []);
 
     return (
-        <div className={``} id="portfolio">
+        <div
+            className={`bg-[#f0f3f4] py-10 transition-all duration-500 dark:bg-[#333333]`}
+        >
+            <div className="portfolioBg">
+                <h1
+                    className={`font-title padx bold pb-10 text-2xl font-bold text-slate-950 dark:text-slate-100`}
+                >
+                    Portfolio
+                </h1>
+            </div>
             <ProjectSection isDarkMode={isDarkMode} />
             <div className=""></div>
         </div>
