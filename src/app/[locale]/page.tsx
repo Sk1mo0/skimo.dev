@@ -15,7 +15,7 @@ interface HomeProps {
 }
 
 export default function Home({ params }: HomeProps): JSX.Element {
-    const { locale } = params; // No es necesario usar React.use()
+    const { locale } = params; // No es necesario usar React.use() aquí
     const heroRef = useRef<HTMLDivElement>(null);
     const portfolioRef = useRef<HTMLDivElement>(null);
 
