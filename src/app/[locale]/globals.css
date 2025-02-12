@@ -137,13 +137,22 @@ body {
 }
 
 .UtixBg {
+    position: relative;
+    overflow: hidden;
+}
+
+.UtixBg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
     background: rgb(4, 12, 24);
     background: linear-gradient(
         315deg,
         rgba(4, 12, 24, 1) 10%,
         rgba(0, 40, 83, 1) 100%
     );
-
+    opacity: var(--before-opacity, 0); /* Dynamically controlled by JS */
+    transition: opacity 0.1s linear; /* Quick response for opacity changes */
     z-index: 0;
 }
 
