@@ -1,5 +1,6 @@
 'use client';
-import React, { useEffect, useRef } from 'react';
+
+import React, { useEffect, useRef, useState } from 'react';
 import {
     Hero,
     About,
@@ -9,15 +10,23 @@ import {
 } from '../../components/index';
 
 interface HomeProps {
-    params: {
-        locale: string;
-    };
+    params: Promise<{ locale: string }>;
 }
 
 export default function Home({ params }: HomeProps): JSX.Element {
-    const { locale } = params; // No es necesario usar React.use() aquí
+    const [locale, setLocale] = useState<string | null>(null);
     const heroRef = useRef<HTMLDivElement>(null);
     const portfolioRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        params
+            .then((resolvedParams) => {
+                setLocale(resolvedParams.locale);
+            })
+            .catch((err) => {
+                console.error('Error al obtener params:', err);
+            });
+    }, [params]);
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -40,6 +49,10 @@ export default function Home({ params }: HomeProps): JSX.Element {
             window.removeEventListener('scroll', handleScroll);
         };
     }, []);
+
+    if (!locale) {
+        return <div>Loading...</div>; // Mostrar un loader mientras se obtiene el locale
+    }
 
     return (
         <main className="w-full">
