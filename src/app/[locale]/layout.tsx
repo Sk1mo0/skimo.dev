@@ -1,4 +1,5 @@
-import type { Metadata } from 'next';
+// src/app/[locale]/layout.tsx
+import { Metadata } from 'next';
 import { Geist, Azeret_Mono as Geist_Mono } from 'next/font/google';
 import '../[locale]/globals.css';
 import { Footer, Nav } from '../../components/index';
