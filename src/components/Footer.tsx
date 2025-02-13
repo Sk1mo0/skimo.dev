@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import initTranslations from '../app/i18n';
 import Image from 'next/image';
+import { useParams } from 'next/navigation';
 
 type NavItem = {
     src: string;
@@ -10,17 +11,13 @@ type NavItem = {
     href: string;
 };
 
-type ComponentProps = {
-    locale: string;
-};
-
-const Footer: React.FC<ComponentProps> = ({ locale }) => {
+const Footer: React.FC = () => {
     const [navItems, setNavItems] = useState<NavItem[]>([]);
-
+    const params = useParams() as { locale: string };
     useEffect(() => {
         const fetchTranslations = async () => {
             try {
-                const { t } = await initTranslations(locale, ['Common']);
+                const { t } = await initTranslations(params.locale, ['Common']);
                 const navItems = t('Navs', {
                     returnObjects: true,
                 }) as NavItem[];
@@ -33,7 +30,7 @@ const Footer: React.FC<ComponentProps> = ({ locale }) => {
         };
 
         fetchTranslations();
-    }, [locale]);
+    }, [params.locale]);
 
     if (!navItems) {
         return <div>Loading...</div>;

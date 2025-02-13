@@ -31,10 +31,8 @@ export default function RootLayout({
                 className={`${geistSans.variable} ${geistMono.variable} antialiased`}
             >
                 <Nav />
-
                 {children}
-
-                <Footer locale={params.locale} />
+                <Footer />
             </body>
         </html>
     );
