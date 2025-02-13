@@ -1,26 +1,25 @@
 {
-  "FCopyright": "Nightly 2024 SA de CV Alle Rechte vorbehalten",
-  "Navs": [
-    {
-      "href": "#home",
-      "label": "Home"
-    },
-
-    {
-      "href": "#projects",
-      "label": "Projekte"
-    },
-    {
-      "href": "#about-me",
-      "label": "Über mich"
-    },
-    {
-      "href": "#Nightly",
-      "label": "Nightly"
-    },
-    {
-      "href": "#contact",
-      "label": "Kontakt"
-    }
-  ]
+    "FCopyright": "Nightly 2024 SA de CV Alle Rechte vorbehalten",
+    "Navs": [
+        {
+            "href": "#home",
+            "label": "Home"
+        },
+        {
+            "href": "#projects",
+            "label": "Projekte"
+        },
+        {
+            "href": "#about-me",
+            "label": "Über mich"
+        },
+        {
+            "href": "#Nightly",
+            "label": "Nightly"
+        },
+        {
+            "href": "#contact",
+            "label": "Kontakt"
+        }
+    ]
 }

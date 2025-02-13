@@ -31,7 +31,7 @@ const flags = [
     { src: '/USA.png', alt: 'United States', label: 'United States' },
 ];
 
-const Hero: React.FC = () => {
+const About: React.FC = () => {
     const params = useParams() as Params;
     const [t, setT] = useState<(key: string) => string>(
         () => (key: string) => key,
@@ -212,4 +212,4 @@ const Hero: React.FC = () => {
     );
 };
 
-export default Hero;
+export default About;

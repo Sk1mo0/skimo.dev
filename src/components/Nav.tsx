@@ -1,35 +1,57 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import initTranslations from '../app/i18n';
 import '../app/[locale]/globals.css';
 import Image from 'next/image';
 import useMediaQuery from '../../useMediaQuery';
 import { PopupMenu } from './MenuPopUp/menu';
+import initTranslations from '@/app/i18n';
+import { useParams } from 'next/navigation';
 
-type NavItem = {
-    label: string;
-    href: string;
-};
-
-type ComponentProps = {
+type Params = {
     locale: string;
 };
 
-const Nav: React.FC<ComponentProps> = ({ locale }) => {
-    const [items, setItems] = useState<NavItem[] | null>(null);
+type NavItem = {
+    href: string;
+    label: string;
+};
+
+const Nav: React.FC = () => {
     const [lastScrollY, setLastScrollY] = useState(0);
     const [isVisible, setIsVisible] = useState(true);
+    const [items, setItems] = useState<NavItem[]>([]);
     const isLargeScreen = useMediaQuery('(min-width: 1024px)');
+    const params = useParams() as Params;
 
+    useEffect(() => {
+        const loadTranslations = async () => {
+            const { t } = await initTranslations(params.locale, ['Common']);
+
+            const navItems = t('Navs', { returnObjects: true });
+
+            if (Array.isArray(navItems)) {
+                const translatedItems = navItems.map((item) => ({
+                    href: item.href,
+                    label: item.label, // No necesitas volver a llamar t()
+                }));
+                setItems(translatedItems);
+            } else {
+                console.error('Navs no es un array:', navItems);
+                setItems([]);
+            }
+        };
+
+        loadTranslations();
+    }, [params.locale]);
     useEffect(() => {
         const handleScroll = () => {
             const scrollY = window.scrollY;
 
             if (scrollY < lastScrollY) {
-                setIsVisible(true); // Mostrar al desplazar hacia arriba
+                setIsVisible(true);
             } else if (scrollY > lastScrollY) {
-                setIsVisible(false); // Ocultar al desplazar hacia abajo
+                setIsVisible(false);
             }
 
             setLastScrollY(scrollY);
@@ -38,27 +60,6 @@ const Nav: React.FC<ComponentProps> = ({ locale }) => {
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, [lastScrollY]);
-
-    useEffect(() => {
-        const fetchTranslations = async () => {
-            try {
-                const { t } = await initTranslations(locale, ['Common']);
-                const navItems = t('Navs', {
-                    returnObjects: true,
-                }) as NavItem[];
-                setItems(navItems);
-            } catch (error) {
-                console.error('Error fetching translations:', error);
-                setItems([]);
-            }
-        };
-
-        fetchTranslations();
-    }, [locale]);
-
-    if (!items) {
-        return <div>Loading...</div>;
-    }
 
     return (
         <nav
@@ -106,7 +107,7 @@ const Nav: React.FC<ComponentProps> = ({ locale }) => {
                     <li className="flex items-center">
                         <PopupMenu
                             isVisible={isVisible}
-                            locale={locale}
+                            locale={params.locale}
                             isScrolled={lastScrollY > 0}
                         />
                     </li>
