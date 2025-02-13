@@ -1,8 +1,8 @@
-// src/app/[locale]/layout.tsx
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import { Geist, Azeret_Mono as Geist_Mono } from 'next/font/google';
 import '../[locale]/globals.css';
 import { Footer, Nav } from '../../components/index';
+import type React from 'react';
 
 const geistSans = Geist({
     variable: '--font-geist-sans',
@@ -21,13 +21,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
     children,
-    params,
+    params: { locale },
 }: {
     children: React.ReactNode;
     params: { locale: string };
 }) {
-    const locale = params?.locale || 'es';
-
     return (
         <html lang={locale}>
             <body
