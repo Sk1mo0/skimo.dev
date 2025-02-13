@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Geist, Azeret_Mono as Geist_Mono } from 'next/font/google';
 import '../[locale]/globals.css';
 import { Footer, Nav } from '../../components/index';
-import { useEffect, useState } from 'react';
 
 const geistSans = Geist({
     variable: '--font-geist-sans',
@@ -26,22 +25,7 @@ export default function RootLayout({
     children: React.ReactNode;
     params: { locale: string };
 }>) {
-    const [locale, setLocale] = useState<string | null>(null);
-
-    useEffect(() => {
-        // Obtener el valor del locale de manera asíncrona
-        const fetchLocale = async () => {
-            const localeValue = await someAsyncFunction(params.locale);
-            setLocale(localeValue);
-        };
-
-        fetchLocale();
-    }, [params.locale]);
-
-    // Si aún no tenemos el locale, no renderizamos la página (o podrías mostrar un loader)
-    if (!locale) {
-        return <div>Loading...</div>;
-    }
+    const locale = params.locale || 'es';
 
     return (
         <html lang={locale}>
@@ -54,13 +38,4 @@ export default function RootLayout({
             </body>
         </html>
     );
-}
-
-// Esta función simula obtener un valor
-async function someAsyncFunction(locale: string) {
-    return new Promise<string>((resolve) => {
-        setTimeout(() => {
-            resolve(locale); // Retorna el valor después de simular un retraso
-        }, 1000);
-    });
 }
