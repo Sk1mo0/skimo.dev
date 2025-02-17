@@ -26,7 +26,7 @@ const flags = [
     { src: '/France.png', alt: 'France', label: 'France' },
     { src: '/Germany.png', alt: 'Germany', label: 'Germany' },
     { src: '/Italy.png', alt: 'Italy', label: 'Italy' },
-    { src: '/switzerland.png', alt: 'Switzerland', label: 'Switzerland' },
+    { src: '/Switzerland.png', alt: 'Switzerland', label: 'Switzerland' },
     { src: '/Uk.png', alt: 'United Kingdom', label: 'United Kingdom' },
     { src: '/USA.png', alt: 'United States', label: 'United States' },
 ];

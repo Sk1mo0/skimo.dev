@@ -61,7 +61,7 @@ const Footer: React.FC = () => {
                             className="object-contain"
                         />
                         <Image
-                            src="/WhatsApp.png"
+                            src="/Whatsapp.png"
                             alt="WhatsApp"
                             width={30}
                             height={30}

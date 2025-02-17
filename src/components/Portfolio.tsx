@@ -265,6 +265,7 @@ const ProjectSection: React.FC<{
                                 width={800}
                                 height={800}
                                 alt="Utix 1"
+                                style={{ opacity: 0 }}
                             />
                             <motion.img
                                 initial="hidden"
@@ -276,6 +277,7 @@ const ProjectSection: React.FC<{
                                 width={800}
                                 height={800}
                                 alt="Utix 2"
+                                style={{ opacity: 0 }}
                             />
                             <motion.img
                                 initial="hidden"
@@ -287,6 +289,7 @@ const ProjectSection: React.FC<{
                                 width={800}
                                 height={800}
                                 alt="Utix 3"
+                                style={{ opacity: 0 }}
                             />
                         </div>
                     </div>
@@ -339,6 +342,7 @@ const ProjectSection: React.FC<{
                                 width={800}
                                 height={800}
                                 alt="Nike 1"
+                                style={{ opacity: 0 }}
                             />
                             <motion.img
                                 initial="hidden"
@@ -350,13 +354,19 @@ const ProjectSection: React.FC<{
                                 width={800}
                                 height={800}
                                 alt="Nike 2"
+                                style={{ opacity: 0 }}
                             />
-                            <Image
+                            <motion.img
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.2 }}
+                                variants={fadeInVariant}
                                 className="rounded-lg"
                                 src="/Nike3.jpeg"
                                 width={800}
                                 height={800}
                                 alt="Nike 3"
+                                style={{ opacity: 0 }}
                             />
                             <motion.img
                                 initial="hidden"
@@ -368,6 +378,7 @@ const ProjectSection: React.FC<{
                                 width={800}
                                 height={800}
                                 alt="Nike 4"
+                                style={{ opacity: 0 }}
                             />
                         </div>
                     </div>
