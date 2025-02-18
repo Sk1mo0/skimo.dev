@@ -5,6 +5,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import '../app/[locale]/globals.css';
 import Image from 'next/image';
 import { useAnimate, stagger, AnimationSequence, motion } from 'framer-motion';
+import { fadeInVariant } from './Animations';
 
 type Params = {
     locale: string;
@@ -21,9 +22,9 @@ const Hero = ({ params }: { params: Params }) => {
     const [isPressed, setIsPressed] = useState(false);
     const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-    const images = ['/Herobg2.jpg', '/Herobg3.jpg'];
-
     useEffect(() => {
+        const images = ['/Herobg2.jpg', '/Herobg3.jpg'];
+
         const loadTranslations = async () => {
             const { t } = await initTranslations(params.locale, ['Landing']);
             setT(() => t);
@@ -181,27 +182,36 @@ const Hero = ({ params }: { params: Params }) => {
                 <p>© 2025 Skimo.dev</p>
             </div>
             <div className="padx absolute bottom-5 left-1/2 -translate-x-1/2">
-                <a href="#portfolio">
-                    <button className="not-prose group inline-flex items-center gap-1 rounded-md border border-zinc-300 bg-inherit py-1 pl-2 pr-0.5 font-bold text-current transition-colors duration-300 ease-in-out hover:bg-zinc-200 hover:text-black dark:border-zinc-700 hover:dark:bg-zinc-800 hover:dark:text-white">
-                        Portfolio
-                        <svg
-                            viewBox="0 0 24 24"
-                            className="size-5 fill-none stroke-current stroke-[3px] opacity-50 transition-opacity duration-300 ease-in-out group-hover:opacity-100"
-                        >
-                            <line
-                                x1="5"
-                                y1="12"
-                                x2="19"
-                                y2="12"
-                                className="translate-x-[10px] scale-x-0 transition-transform duration-300 ease-in-out group-hover:translate-x-0 group-hover:scale-x-100"
-                            />
-                            <polyline
-                                points="12 5 19 12 12 19"
-                                className="-translate-x-2 transition-transform duration-300 ease-in-out group-hover:translate-x-0"
-                            />
-                        </svg>
-                    </button>
-                </a>
+                <motion.div
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.2 }}
+                    
+                    variants={fadeInVariant}
+                >
+                    <a href="#portfolio">
+                        <button className="not-prose group inline-flex items-center gap-2 rounded-md border border-zinc-300 bg-inherit py-2 pl-3 pr-1 font-bold text-current transition-colors duration-300 ease-in-out hover:bg-zinc-200 hover:text-black dark:border-zinc-700 hover:dark:bg-zinc-800 hover:dark:text-white">
+                            Portfolio
+                            <svg
+                                viewBox="0 0 32 32"
+                                className="size-6 fill-none stroke-current stroke-[3] opacity-50 transition-opacity duration-300 ease-in-out group-hover:opacity-100"
+                            >
+                                <line
+                                    x1="16"
+                                    y1="8"
+                                    x2="16"
+                                    y2="28"
+                                    className="origin-top scale-y-0 transition-transform duration-300 ease-in-out group-hover:scale-y-100"
+                                />
+
+                                <polyline
+                                    points="10 18 16 24 22 18"
+                                    className="-translate-y-[6px] transition-transform duration-300 ease-in-out group-hover:translate-y-1"
+                                />
+                            </svg>
+                        </button>
+                    </a>
+                </motion.div>
             </div>
         </section>
     );

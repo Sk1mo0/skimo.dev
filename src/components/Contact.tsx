@@ -34,27 +34,6 @@ const Contact: React.FC = () => {
     //     }
     // }
 
-    const socials = [
-        {
-            href: 'https://wa.me/524621765555',
-            src: '/Whatsapp.png',
-            alt: 'WhatsApp',
-            label: '462 176 5555',
-        },
-        {
-            href: 'https://www.instagram.com/sk1om/',
-            src: '/Instagram.png',
-            alt: 'Instagram',
-            label: '@sk1om',
-        },
-        {
-            href: 'mailto:Sk1mo0@nightly.software',
-            src: '/Gmail.png',
-            alt: 'Gmail',
-            label: 'Sk1mo0@nightly.software',
-        },
-    ];
-
     return (
         <section
             id="contact"
@@ -112,33 +91,7 @@ const Contact: React.FC = () => {
                 </div>
             </motion.div>
 
-            <div className="padx grid grid-cols-1 justify-between gap-5 pb-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:flex-row">
-                {socials.map((social, index) => (
-                    <motion.div
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.2 }}
-                        variants={fadeInVariant}
-                        key={index}
-                        className={`pb-5 ${index === socials.length - 2 ? 'sm:justify-self-end md:col-span-1 md:justify-self-start' : ''}`}
-                    >
-                        <a
-                            href={social.href}
-                            className="flex items-center gap-4"
-                        >
-                            <Image
-                                src={social.src}
-                                alt={social.alt}
-                                width={40}
-                                height={40}
-                                className=""
-                            />
-                            <p className="font-text font-semibold tracking-wide">
-                                {social.label}
-                            </p>
-                        </a>
-                    </motion.div>
-                ))}
+            <div className="padx flex justify-end">
                 <button
                     className="h-10 w-40 items-end rounded-md bg-slate-100 px-6 py-2 font-medium tracking-tight text-black shadow-[3px_3px_1px_black] shadow-slate-400 transition-transform duration-150 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none active:scale-90 sm:justify-self-end md:justify-self-center lg:justify-self-end"
                     //onClick={x}

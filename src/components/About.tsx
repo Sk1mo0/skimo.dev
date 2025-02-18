@@ -120,6 +120,7 @@ const About: React.FC = () => {
                                         width={80}
                                         height={80}
                                         className="aspect-square opacity-60 brightness-95 grayscale filter"
+                                        draggable={false}
                                     />
                                     <p className="w-full max-w-[100px] text-center font-extralight tracking-wide sm:max-w-[200px]">
                                         {icon.label}
@@ -158,6 +159,7 @@ const About: React.FC = () => {
                                         width={80}
                                         height={50}
                                         className="opacity-70 brightness-150"
+                                        draggable={false}
                                     />
                                     <p className="w-full max-w-[100px] text-center font-extralight tracking-wide sm:max-w-[200px]">
                                         {icon.label}

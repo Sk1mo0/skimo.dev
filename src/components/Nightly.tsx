@@ -271,8 +271,8 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
                             >
-                                <div className="flex h-[320px] w-[450px] flex-col items-center gap-8 rounded-md bg-slate-50 px-10 py-10 shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-[#212120] hover:text-slate-100 hover:transition-all hover:duration-300 dark:bg-[#252525] dark:hover:bg-slate-200 dark:hover:text-slate-900">
-                                    <h2 className="font-title text-2xl font-light tracking-tight">
+                                <div className="flex h-[340px] w-[350px] flex-col items-center gap-8 rounded-md bg-slate-50 px-10 py-10 shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-[#212120] hover:text-slate-100 hover:transition-all hover:duration-300 dark:bg-[#252525] dark:hover:bg-slate-200 dark:hover:text-slate-900 sm:w-[450px] md:h-[320px]">
+                                    <h2 className="font-title text-center text-2xl font-light tracking-tight">
                                         {item.title}
                                     </h2>
                                     <p className="text-md font-text text-center tracking-wide">
@@ -295,8 +295,8 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
                             >
-                                <div className="flex h-[320px] w-[450px] flex-col items-center gap-8 rounded-md bg-slate-50 px-10 py-10 shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-[#212120] hover:text-slate-100 hover:transition-all hover:duration-300 dark:bg-[#252525] dark:hover:bg-slate-200 dark:hover:text-slate-900">
-                                    <h2 className="font-title text-2xl font-light tracking-tight">
+                                <div className="flex h-[340px] w-[350px] flex-col items-center gap-8 rounded-md bg-slate-50 px-10 py-10 shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-[#212120] hover:text-slate-100 hover:transition-all hover:duration-300 dark:bg-[#252525] dark:hover:bg-slate-200 dark:hover:text-slate-900 sm:w-[450px]">
+                                    <h2 className="font-title text-center text-2xl font-light tracking-tight">
                                         {item.title}
                                     </h2>
                                     <p className="text-md font-text text-center tracking-wide">

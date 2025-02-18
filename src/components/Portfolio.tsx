@@ -206,6 +206,7 @@ const ProjectSection: React.FC<{
                                 alt="logo"
                                 width={230}
                                 height={29}
+                                draggable={false}
                             />
                             <Image
                                 className={`absolute left-0 top-0 transition-opacity duration-500 ease-in-out dark:opacity-100 ${
@@ -215,6 +216,7 @@ const ProjectSection: React.FC<{
                                 alt="logo"
                                 width={230}
                                 height={29}
+                                draggable={false}
                             />
                         </motion.div>
 
@@ -266,6 +268,7 @@ const ProjectSection: React.FC<{
                                 height={800}
                                 alt="Utix 1"
                                 style={{ opacity: 0 }}
+                                draggable={false}
                             />
                             <motion.img
                                 initial="hidden"
@@ -278,6 +281,7 @@ const ProjectSection: React.FC<{
                                 height={800}
                                 alt="Utix 2"
                                 style={{ opacity: 0 }}
+                                draggable={false}
                             />
                             <motion.img
                                 initial="hidden"
@@ -290,6 +294,7 @@ const ProjectSection: React.FC<{
                                 height={800}
                                 alt="Utix 3"
                                 style={{ opacity: 0 }}
+                                draggable={false}
                             />
                         </div>
                     </div>
@@ -312,6 +317,7 @@ const ProjectSection: React.FC<{
                             alt="logo"
                             width={130}
                             height={29}
+                            draggable={false}
                         />
                         <div
                             className={`font-text tracking-wider ${isDarkMode ? 'text-white' : 'text-black'}`}
@@ -343,6 +349,7 @@ const ProjectSection: React.FC<{
                                 height={800}
                                 alt="Nike 1"
                                 style={{ opacity: 0 }}
+                                draggable={false}
                             />
                             <motion.img
                                 initial="hidden"
@@ -355,6 +362,7 @@ const ProjectSection: React.FC<{
                                 height={800}
                                 alt="Nike 2"
                                 style={{ opacity: 0 }}
+                                draggable={false}
                             />
                             <motion.img
                                 initial="hidden"
@@ -367,6 +375,7 @@ const ProjectSection: React.FC<{
                                 height={800}
                                 alt="Nike 3"
                                 style={{ opacity: 0 }}
+                                draggable={false}
                             />
                             <motion.img
                                 initial="hidden"
@@ -379,6 +388,7 @@ const ProjectSection: React.FC<{
                                 height={800}
                                 alt="Nike 4"
                                 style={{ opacity: 0 }}
+                                draggable={false}
                             />
                         </div>
                     </div>
@@ -410,16 +420,9 @@ export default function ProjectsContainer() {
     return (
         <div
             className={`bg-[#f0f3f4] py-10 transition-all duration-500 dark:bg-[#333333]`}
+            id="portfolio"
         >
-            <div className="portfolioBg">
-                <h1
-                    className={`font-title padx bold pb-10 text-2xl font-bold text-slate-950 dark:text-slate-100`}
-                >
-                    Portfolio
-                </h1>
-            </div>
             <ProjectSection isDarkMode={isDarkMode} />
-            <div className=""></div>
         </div>
     );
 }
