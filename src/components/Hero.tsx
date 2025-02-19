@@ -77,7 +77,7 @@ const Hero = ({ params }: { params: Params }) => {
 
     return (
         <section
-            className="padx flex h-svh flex-col justify-center bg-cover bg-center bg-no-repeat text-white lg:px-24"
+            className="padx relative flex h-[110svh] flex-col justify-center bg-cover bg-center bg-no-repeat text-white lg:h-svh lg:px-24"
             style={{ backgroundImage: `url(${backgroundImage})` }}
             id="home"
         >
@@ -86,19 +86,19 @@ const Hero = ({ params }: { params: Params }) => {
                     ref={scope}
                     className="flex -translate-x-12 flex-col justify-center pb-20 align-middle opacity-0 transition-all duration-500 lg:max-w-[600px]"
                 >
-                    <h1 className="font-presentation -translate-x-12 pb-1 text-3xl font-black leading-9 tracking-tighter opacity-0 transition-all duration-500">
+                    <h1 className="font-presentation -translate-x-12 pb-1 text-2xl font-black leading-9 tracking-tighter opacity-0 transition-all duration-500 md:text-3xl">
                         {t('header1')}
                     </h1>
-                    <h2 className="font-presentation -translate-x-12 pb-4 text-3xl font-[550] leading-9 tracking-tighter opacity-0 transition-all duration-500">
+                    <h2 className="font-presentation md:xt-3xl -translate-x-12 pb-4 text-2xl font-[550] leading-9 tracking-tighter opacity-0 transition-all duration-500">
                         {t('header2')}
                     </h2>
-                    <h3 className="font-text -translate-x-12 pb-1 text-lg font-bold leading-7 tracking-wide opacity-0 transition-all duration-500">
+                    <h3 className="font-text text-md -translate-x-12 pb-1 font-bold leading-7 tracking-wide opacity-0 transition-all duration-500 md:text-lg">
                         {t('header3')}
                     </h3>
-                    <h3 className="font-text -translate-x-12 pb-1 text-lg leading-7 tracking-wider opacity-0 transition-all duration-500">
+                    <h3 className="font-text text-md -translate-x-12 pb-1 leading-7 tracking-wider opacity-0 transition-all duration-500 md:text-lg">
                         {t('header4')}
                     </h3>
-                    <h3 className="font-text -translate-x-12 pb-5 text-lg tracking-wider opacity-0 transition-all duration-500">
+                    <h3 className="font-text text-md -translate-x-12 pb-5 tracking-wider opacity-0 transition-all duration-500 md:text-lg">
                         {t('header5')}
                     </h3>
                     <motion.div
@@ -177,7 +177,7 @@ const Hero = ({ params }: { params: Params }) => {
                 </div>
             </div>
 
-            <div className="padx absolute bottom-5 right-5">
+            <div className="padx absolute bottom-3 right-1 lg:bottom-5 lg:right-5">
                 <p className="text-white">Version 0.9</p>
                 <p>© 2025 Skimo.dev</p>
             </div>
@@ -186,7 +186,6 @@ const Hero = ({ params }: { params: Params }) => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
-                    
                     variants={fadeInVariant}
                 >
                     <a href="#portfolio">
