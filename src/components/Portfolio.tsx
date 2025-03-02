@@ -196,7 +196,7 @@ const ProjectSection: React.FC<{
                             whileInView="visible"
                             viewport={{ once: true, amount: 0.2 }}
                             variants={fadeInVariant}
-                            className="relative z-10 flex h-[200px] w-[230px]"
+                            className="relative bottom-1 left-1/2 z-10 flex h-[200px] w-full -translate-x-1/2 lg:justify-start"
                         >
                             <Image
                                 className={`absolute left-0 top-0 transition-opacity duration-500 ease-in-out dark:opacity-0 ${
@@ -419,7 +419,7 @@ export default function ProjectsContainer() {
 
     return (
         <div
-            className={`bg-[#f0f3f4] py-10 transition-all duration-500 dark:bg-[#333333]`}
+            className={`bg-[#f0f3f4] transition-all duration-500 dark:bg-[#333333]`}
             id="portfolio"
         >
             <ProjectSection isDarkMode={isDarkMode} />
