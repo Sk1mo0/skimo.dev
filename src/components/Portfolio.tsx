@@ -196,20 +196,10 @@ const ProjectSection: React.FC<{
                             whileInView="visible"
                             viewport={{ once: true, amount: 0.2 }}
                             variants={fadeInVariant}
-                            className="relative bottom-1 left-1/2 z-10 flex h-[200px] w-full -translate-x-1/2 lg:justify-start"
+                            className="relative z-10 flex h-[200px] w-auto items-center justify-center"
                         >
                             <Image
-                                className={`absolute left-0 top-0 transition-opacity duration-500 ease-in-out dark:opacity-0 ${
-                                    black ? 'opacity-0' : 'opacity-100'
-                                }`}
-                                src="/UtixLogoB.png"
-                                alt="logo"
-                                width={230}
-                                height={29}
-                                draggable={false}
-                            />
-                            <Image
-                                className={`absolute left-0 top-0 transition-opacity duration-500 ease-in-out dark:opacity-100 ${
+                                className={`absolute transition-opacity duration-500 ease-in-out dark:opacity-100 lg:left-0 lg:top-0 ${
                                     black ? 'opacity-100' : 'opacity-0'
                                 }`}
                                 src="/UtixLogo.png"
@@ -333,7 +323,7 @@ const ProjectSection: React.FC<{
                         </div>
                     </div>
 
-                    <div className="lg:relative lg:order-first lg:h-full lg:overflow-hidden">
+                    <div className="pb-5 lg:relative lg:order-first lg:h-full lg:overflow-hidden lg:pb-0">
                         <div
                             ref={nikeImagesContainerRef}
                             className="inset-0 flex flex-col items-center justify-start gap-10 pt-[100px] lg:absolute"

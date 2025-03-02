@@ -106,29 +106,29 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
                 {
                     src: '/Cleen1.png',
                     alt: 'cleen',
-                    width: isSmallScreen ? 200 : 250,
-                    height: isSmallScreen ? 200 : 250,
+                    width: isSmallScreen ? 150 : 250,
+                    height: isSmallScreen ? 150 : 250,
                     x: 1,
                 },
                 {
                     src: '/Cleen2.png',
                     alt: 'cleen',
-                    width: isSmallScreen ? 200 : 250,
-                    height: isSmallScreen ? 200 : 250,
+                    width: isSmallScreen ? 150 : 250,
+                    height: isSmallScreen ? 150 : 250,
                     x: 1,
                 },
                 {
                     src: '/Cleen3.png',
                     alt: 'cleen',
-                    width: isSmallScreen ? 200 : 250,
-                    height: isSmallScreen ? 200 : 250,
+                    width: isSmallScreen ? 150 : 250,
+                    height: isSmallScreen ? 150 : 250,
                     x: 1,
                 },
                 {
                     src: '/Cleen4.png',
                     alt: 'cleen',
-                    width: isSmallScreen ? 200 : 250,
-                    height: isSmallScreen ? 200 : 250,
+                    width: isSmallScreen ? 150 : 250,
+                    height: isSmallScreen ? 150 : 250,
                     x: 1,
                 },
             ],
@@ -141,15 +141,15 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
                 {
                     src: '/Sumiplas1.png',
                     alt: 'sumiplas',
-                    width: isSmallScreen ? 200 : 250,
-                    height: isSmallScreen ? 200 : 250,
+                    width: isSmallScreen ? 150 : 250,
+                    height: isSmallScreen ? 150 : 250,
                     x: 1,
                 },
                 {
                     src: '/Sumiplas2.png',
                     alt: 'sumiplas',
-                    width: isSmallScreen ? 200 : 250,
-                    height: isSmallScreen ? 200 : 250,
+                    width: isSmallScreen ? 150 : 250,
+                    height: isSmallScreen ? 150 : 250,
                     x: 1,
                 },
                 {
@@ -177,15 +177,15 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
                 {
                     src: '/Translate2.png',
                     alt: 'Translate',
-                    width: isSmallScreen ? 200 : 250,
-                    height: isSmallScreen ? 200 : 250,
+                    width: isSmallScreen ? 150 : 250,
+                    height: isSmallScreen ? 150 : 250,
                     x: 1,
                 },
                 {
                     src: '/Translate3.png',
                     alt: 'Translate',
-                    width: isSmallScreen ? 200 : 250,
-                    height: isSmallScreen ? 200 : 250,
+                    width: isSmallScreen ? 150 : 250,
+                    height: isSmallScreen ? 150 : 250,
                     x: 1,
                 },
             ],
@@ -198,29 +198,29 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
                 {
                     src: '/BuenProvecho1.png',
                     alt: 'BuenProvecho',
-                    width: isSmallScreen ? 200 : 250,
-                    height: isSmallScreen ? 200 : 250,
+                    width: isSmallScreen ? 150 : 250,
+                    height: isSmallScreen ? 150 : 250,
                     x: 1,
                 },
                 {
                     src: '/BuenProvecho2.png',
                     alt: 'BuenProvecho',
-                    width: isSmallScreen ? 200 : 250,
-                    height: isSmallScreen ? 200 : 250,
+                    width: isSmallScreen ? 150 : 250,
+                    height: isSmallScreen ? 150 : 250,
                     x: 1,
                 },
                 {
                     src: '/BuenProvecho3.png',
                     alt: 'BuenProvecho',
-                    width: isSmallScreen ? 200 : 250,
-                    height: isSmallScreen ? 200 : 250,
+                    width: isSmallScreen ? 150 : 250,
+                    height: isSmallScreen ? 150 : 250,
                     x: 1,
                 },
                 {
                     src: '/BuenProvecho4.png',
                     alt: 'BuenProvecho',
-                    width: isSmallScreen ? 200 : 250,
-                    height: isSmallScreen ? 200 : 250,
+                    width: isSmallScreen ? 150 : 250,
+                    height: isSmallScreen ? 150 : 250,
                     x: 1,
                 },
             ],
@@ -244,8 +244,8 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
                         className="pb-10"
                         src={logoSrc}
                         alt="logo"
-                        width={500}
-                        height={500}
+                        width={isSmallScreen ? 350 : 500}
+                        height={isSmallScreen ? 350 : 500}
                     />
                 </motion.div>
                 <motion.h1
@@ -258,7 +258,7 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
                     {t('Nightly1')}
                 </motion.h1>
             </div>
-            <div className="flex flex-col items-center justify-center pt-6 lg:flex-row lg:pt-0">
+            <div className="flex flex-col items-center justify-center gap-y-10 pt-6 lg:flex-row lg:pt-0">
                 <div className="flex min-h-screen flex-col items-center justify-center pb-0">
                     {info.map((item, index) => (
                         <div
@@ -337,7 +337,7 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
                                 whileInView="visible"
                                 viewport={{ amount: 0.2 }}
                                 variants={fadeInVariantRight}
-                                className="flex flex-col justify-center px-5 py-5"
+                                className="flex flex-col justify-center py-5 lg:px-5"
                             >
                                 <div className="flex flex-col justify-between pb-8">
                                     <div

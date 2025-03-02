@@ -112,15 +112,12 @@ const Hero = ({ params }: { params: Params }) => {
                         className="flex gap-5"
                     >
                         <motion.div
-                            initial={{ x: -50, opacity: 0 }} // Starts off-screen to the left
-                            animate={{ x: 0, opacity: 1 }} // Animates into view
-                            transition={{ duration: 0.5, ease: 'easeOut' }} // Smooth entrance
+                            initial={{ x: -50, opacity: 0 }}
+                            animate={{ x: 0, opacity: 1 }}
+                            transition={{ duration: 0.5, ease: 'easeOut' }}
                             className="flex"
                         >
-                            <a
-                                href="#about-me"
-                                className="flex w-full" // Cambiado aquí
-                            >
+                            <a href="#about-me" className="flex w-full">
                                 <motion.button
                                     initial={{ scale: 1, rotate: 0 }}
                                     whileHover={{ scale: 1.05 }}
@@ -177,8 +174,8 @@ const Hero = ({ params }: { params: Params }) => {
                 </div>
             </div>
 
-            <div className="padx hidden lg:visible lg:bottom-5 lg:right-5">
-                <p className="text-white">Version 0.9</p>
+            <div className="padx absolute hidden lg:bottom-5 lg:right-5 lg:block">
+                <p className="text-white">Version 0.98</p>
                 <p>© 2025 Skimo.dev</p>
             </div>
             <div className="padx absolute bottom-5 left-1/2 -translate-x-1/2">
