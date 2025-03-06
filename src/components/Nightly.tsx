@@ -258,7 +258,7 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
                     {t('Nightly1')}
                 </motion.h1>
             </div>
-            <div className="flex flex-col items-center justify-center gap-y-10 pt-6 lg:flex-row lg:pt-0">
+            <div className="flex flex-col items-center justify-center gap-y-8 py-14 lg:flex-row lg:pt-0">
                 <div className="flex min-h-screen flex-col items-center justify-center pb-0">
                     {info.map((item, index) => (
                         <div
@@ -360,7 +360,7 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
                                         {item.description}
                                     </div>
                                 </div>
-                                <div className="flex flex-wrap items-center justify-center gap-6">
+                                <div className="flex flex-wrap items-center justify-center gap-6 overflow-visible">
                                     {item.images.map((image, index) => (
                                         <div key={index} className="">
                                             <Image
@@ -371,7 +371,7 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
                                                             : image.src,
                                                     );
                                                 }}
-                                                className={`cursor-pointer rounded-2xl shadow-lg transition-all duration-300 ${
+                                                className={`cursor-pointer overflow-visible rounded-2xl shadow-lg transition-all duration-300 ${
                                                     expandedImage === image.src
                                                         ? 'fixed inset-0 z-50 h-full w-full bg-black bg-opacity-75 object-contain'
                                                         : 'scale-100 hover:scale-105'

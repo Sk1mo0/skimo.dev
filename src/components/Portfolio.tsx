@@ -91,7 +91,6 @@ const ProjectSection: React.FC<{
                     scrollTrigger = animation.scrollTrigger ?? null;
 
                     fadeAnimation = gsap.to(section, {
-                        '--before-opacity': 1,
                         duration: 0.01,
                         ease: 'power2.inOut',
                         scrollTrigger: {
@@ -293,7 +292,7 @@ const ProjectSection: React.FC<{
 
             <section
                 ref={nikeSectionRef}
-                className="NikeBg pt-10 lg:relative lg:h-screen lg:overflow-hidden lg:pt-0"
+                className="NikeBg bg-slate-100 pt-10 lg:relative lg:h-screen lg:overflow-hidden lg:pt-0"
             >
                 <div className="padx grid grid-cols-1 gap-x-14 hyphens-auto lg:h-full lg:grid-cols-2">
                     <div className="z-10 flex max-h-screen flex-col justify-center overflow-y-auto lg:order-last">
@@ -309,9 +308,7 @@ const ProjectSection: React.FC<{
                             height={29}
                             draggable={false}
                         />
-                        <div
-                            className={`font-text tracking-wider ${isDarkMode ? 'text-white' : 'text-black'}`}
-                        >
+                        <div className={`font-text tracking-wider text-black`}>
                             <motion.p
                                 initial="hidden"
                                 whileInView="visible"

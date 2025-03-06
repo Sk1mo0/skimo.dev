@@ -175,7 +175,7 @@ const Hero = ({ params }: { params: Params }) => {
             </div>
 
             <div className="padx absolute hidden lg:bottom-5 lg:right-5 lg:block">
-                <p className="text-white">Version 0.98</p>
+                <p className="text-white">Version 0.99</p>
                 <p>© 2025 Skimo.dev</p>
             </div>
             <div className="padx absolute bottom-5 left-1/2 -translate-x-1/2">

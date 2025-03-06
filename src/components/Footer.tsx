@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import initTranslations from '../app/i18n';
 import Image from 'next/image';
 import { useParams } from 'next/navigation';
+import Link from 'next/link';
 
 type NavItem = {
     src: string;
@@ -53,27 +54,33 @@ const Footer: React.FC = () => {
                         </h1>
                     </div>
                     <div className="flex justify-between py-2">
-                        <Image
-                            src="/Instagram.png"
-                            alt="Instagram"
-                            width={30}
-                            height={30}
-                            className="object-contain"
-                        />
-                        <Image
-                            src="/Whatsapp.png"
-                            alt="WhatsApp"
-                            width={30}
-                            height={30}
-                            className="object-contain"
-                        />
-                        <Image
-                            src="/Gmail.png"
-                            alt="Gmail"
-                            width={30}
-                            height={30}
-                            className="object-contain"
-                        />
+                        <Link href="">
+                            <Image
+                                src="/Instagram.png"
+                                alt="Instagram"
+                                width={30}
+                                height={30}
+                                className="object-contain"
+                            />
+                        </Link>
+                        <Link href="">
+                            <Image
+                                src="/Whatsapp.png"
+                                alt="WhatsApp"
+                                width={30}
+                                height={30}
+                                className="object-contain"
+                            />
+                        </Link>
+                        <Link href="">
+                            <Image
+                                src="/Gmail.png"
+                                alt="Gmail"
+                                width={30}
+                                height={30}
+                                className="object-contain"
+                            />
+                        </Link>
                     </div>
                 </div>
             </div>

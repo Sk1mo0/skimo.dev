@@ -25,6 +25,11 @@
         transform 0.3s ease,
         box-shadow 0.3s ease; /* Smooth animation for transform and shadow */
 }
+.mySwiper,
+.swiper-slide,
+.swiper-container {
+    overflow: visible !important;
+}
 
 .hover-float:hover {
     transform: translateY(-5px) scale(1.02); /* Slight upward float and scaling */
@@ -139,21 +144,12 @@ body {
 .UtixBg {
     position: relative;
     overflow: hidden;
-}
-
-.UtixBg::before {
-    content: '';
-    position: absolute;
-    inset: 0;
     background: rgb(4, 12, 24);
     background: linear-gradient(
         315deg,
         rgba(4, 12, 24, 1) 10%,
         rgba(0, 40, 83, 1) 100%
     );
-    opacity: var(--before-opacity, 0); /* Dynamically controlled by JS */
-    transition: opacity 0.1s linear; /* Quick response for opacity changes */
-    z-index: 0;
 }
 
 .diagonal-content {
