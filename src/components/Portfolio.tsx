@@ -249,7 +249,11 @@ const ProjectSection: React.FC<{
                                 width={800}
                                 height={800}
                                 alt="Utix 1"
-                                style={{ opacity: 0 }}
+                                style={{
+                                    opacity: 0,
+                                    minHeight: '800px',
+                                    display: 'block',
+                                }}
                                 draggable={false}
                             />
                             <motion.img
@@ -262,7 +266,11 @@ const ProjectSection: React.FC<{
                                 width={800}
                                 height={800}
                                 alt="Utix 2"
-                                style={{ opacity: 0 }}
+                                style={{
+                                    opacity: 0,
+                                    minHeight: '800px',
+                                    display: 'block',
+                                }}
                                 draggable={false}
                             />
                             <motion.img
@@ -275,7 +283,11 @@ const ProjectSection: React.FC<{
                                 width={800}
                                 height={800}
                                 alt="Utix 3"
-                                style={{ opacity: 0 }}
+                                style={{
+                                    opacity: 0,
+                                    minHeight: '800px',
+                                    display: 'block',
+                                }}
                                 draggable={false}
                             />
                         </div>
@@ -328,7 +340,11 @@ const ProjectSection: React.FC<{
                                 width={800}
                                 height={800}
                                 alt="Nike 1"
-                                style={{ opacity: 0 }}
+                                style={{
+                                    opacity: 0,
+                                    minHeight: '800px',
+                                    display: 'block',
+                                }}
                                 draggable={false}
                             />
                             <motion.img
@@ -341,7 +357,11 @@ const ProjectSection: React.FC<{
                                 width={800}
                                 height={800}
                                 alt="Nike 2"
-                                style={{ opacity: 0 }}
+                                style={{
+                                    opacity: 0,
+                                    minHeight: '800px',
+                                    display: 'block',
+                                }}
                                 draggable={false}
                             />
                             <motion.img
@@ -354,7 +374,11 @@ const ProjectSection: React.FC<{
                                 width={800}
                                 height={800}
                                 alt="Nike 3"
-                                style={{ opacity: 0 }}
+                                style={{
+                                    opacity: 0,
+                                    minHeight: '800px',
+                                    display: 'block',
+                                }}
                                 draggable={false}
                             />
                             <motion.img
@@ -367,7 +391,11 @@ const ProjectSection: React.FC<{
                                 width={800}
                                 height={800}
                                 alt="Nike 4"
-                                style={{ opacity: 0 }}
+                                style={{
+                                    opacity: 0,
+                                    minHeight: '800px',
+                                    display: 'block',
+                                }}
                                 draggable={false}
                             />
                         </div>
