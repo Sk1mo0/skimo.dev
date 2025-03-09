@@ -198,9 +198,7 @@ const ProjectSection: React.FC<{
                             className="relative z-10 flex h-[200px] w-auto items-center justify-center"
                         >
                             <Image
-                                className={`absolute transition-opacity duration-500 ease-in-out dark:opacity-100 lg:left-0 lg:top-0 ${
-                                    black ? 'opacity-100' : 'opacity-0'
-                                }`}
+                                className={`absolute transition-opacity duration-500 ease-in-out dark:opacity-100 lg:left-0 lg:top-0`}
                                 src="/UtixLogo.png"
                                 alt="logo"
                                 width={230}
@@ -210,9 +208,7 @@ const ProjectSection: React.FC<{
                         </motion.div>
 
                         <div
-                            className={`font-text z-10 flex flex-col tracking-wider dark:text-white ${
-                                black ? 'text-white' : 'text-black'
-                            }`}
+                            className={`font-text z-10 flex flex-col tracking-wider text-white`}
                         >
                             <motion.p
                                 initial="hidden"
