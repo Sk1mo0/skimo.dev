@@ -251,7 +251,7 @@ const ProjectSection: React.FC<{
                                 alt="Utix 1"
                                 style={{
                                     opacity: 0,
-                                    minHeight: '800px',
+                                    maxHeight: '800px',
                                     display: 'block',
                                 }}
                                 draggable={false}
@@ -268,7 +268,7 @@ const ProjectSection: React.FC<{
                                 alt="Utix 2"
                                 style={{
                                     opacity: 0,
-                                    minHeight: '800px',
+                                    maxHeight: '800px',
                                     display: 'block',
                                 }}
                                 draggable={false}
@@ -285,7 +285,7 @@ const ProjectSection: React.FC<{
                                 alt="Utix 3"
                                 style={{
                                     opacity: 0,
-                                    minHeight: '800px',
+                                    maxHeight: '800px',
                                     display: 'block',
                                 }}
                                 draggable={false}
@@ -342,7 +342,7 @@ const ProjectSection: React.FC<{
                                 alt="Nike 1"
                                 style={{
                                     opacity: 0,
-                                    minHeight: '800px',
+                                    maxHeight: '800px',
                                     display: 'block',
                                 }}
                                 draggable={false}
@@ -359,7 +359,7 @@ const ProjectSection: React.FC<{
                                 alt="Nike 2"
                                 style={{
                                     opacity: 0,
-                                    minHeight: '800px',
+                                    maxHeight: '800px',
                                     display: 'block',
                                 }}
                                 draggable={false}
@@ -376,7 +376,7 @@ const ProjectSection: React.FC<{
                                 alt="Nike 3"
                                 style={{
                                     opacity: 0,
-                                    minHeight: '800px',
+                                    maxHeight: '800px',
                                     display: 'block',
                                 }}
                                 draggable={false}
@@ -393,7 +393,7 @@ const ProjectSection: React.FC<{
                                 alt="Nike 4"
                                 style={{
                                     opacity: 0,
-                                    minHeight: '800px',
+                                    maxHeight: '800px',
                                     display: 'block',
                                 }}
                                 draggable={false}
