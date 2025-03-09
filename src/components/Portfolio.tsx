@@ -24,7 +24,6 @@ const ProjectSection: React.FC<{
     const utixImagesContainerRef = useRef<HTMLDivElement>(null);
     const nikeSectionRef = useRef<HTMLElement>(null);
     const nikeImagesContainerRef = useRef<HTMLDivElement>(null);
-    const [black, setBlack] = useState(false);
     const [windowWidth, setWindowWidth] = useState(
         typeof window !== 'undefined' ? window.innerWidth : 0,
     );
@@ -98,8 +97,6 @@ const ProjectSection: React.FC<{
                             start: 'top top',
                             end: 'bottom top',
                             scrub: true,
-                            onEnter: () => setBlack(true),
-                            onLeaveBack: () => setBlack(false),
                         },
                     });
                 };
