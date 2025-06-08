@@ -71,34 +71,43 @@ const ProjectSection: React.FC<{
                         fadeAnimation = null;
                     }
 
-                    animation = gsap.to(imagesContainer, {
-                        y: () =>
-                            -(
-                                imagesContainer.scrollHeight -
-                                imagesContainer.getBoundingClientRect().height
-                            ),
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: section,
-                            start: 'top top',
-                            end: 'bottom top',
-                            scrub: true,
-                            pin: true,
-                        },
-                    });
+                    // Verificar si hay contenido suficiente para hacer scroll
+                    const containerHeight =
+                        imagesContainer.getBoundingClientRect().height;
+                    const scrollHeight = imagesContainer.scrollHeight;
+                    const needsScroll = scrollHeight > containerHeight + 50; // 50px de margen
 
-                    scrollTrigger = animation.scrollTrigger ?? null;
+                    if (needsScroll) {
+                        animation = gsap.to(imagesContainer, {
+                            y: () =>
+                                -(
+                                    imagesContainer.scrollHeight -
+                                    imagesContainer.getBoundingClientRect()
+                                        .height
+                                ),
+                            ease: 'none',
+                            scrollTrigger: {
+                                trigger: section,
+                                start: 'top top',
+                                end: 'bottom top',
+                                scrub: true,
+                                pin: true,
+                            },
+                        });
 
-                    fadeAnimation = gsap.to(section, {
-                        duration: 0.01,
-                        ease: 'power2.inOut',
-                        scrollTrigger: {
-                            trigger: section,
-                            start: 'top top',
-                            end: 'bottom top',
-                            scrub: true,
-                        },
-                    });
+                        scrollTrigger = animation.scrollTrigger ?? null;
+
+                        fadeAnimation = gsap.to(section, {
+                            duration: 0.01,
+                            ease: 'power2.inOut',
+                            scrollTrigger: {
+                                trigger: section,
+                                start: 'top top',
+                                end: 'bottom top',
+                                scrub: true,
+                            },
+                        });
+                    }
                 };
 
                 requestAnimationFrame(setupScrollTrigger);
@@ -140,24 +149,32 @@ const ProjectSection: React.FC<{
                         animation = null;
                     }
 
-                    const scrollAmount = -(
-                        imagesContainer.scrollHeight -
-                        imagesContainer.getBoundingClientRect().height
-                    );
+                    // Verificar si hay contenido suficiente para hacer scroll
+                    const containerHeight =
+                        imagesContainer.getBoundingClientRect().height;
+                    const scrollHeight = imagesContainer.scrollHeight;
+                    const needsScroll = scrollHeight > containerHeight + 50; // 50px de margen
 
-                    animation = gsap.to(imagesContainer, {
-                        y: scrollAmount,
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: section,
-                            start: 'top top',
-                            end: 'bottom center',
-                            scrub: true,
-                            pin: true,
-                        },
-                    });
+                    if (needsScroll) {
+                        const scrollAmount = -(
+                            imagesContainer.scrollHeight -
+                            imagesContainer.getBoundingClientRect().height
+                        );
 
-                    scrollTrigger = animation.scrollTrigger ?? null;
+                        animation = gsap.to(imagesContainer, {
+                            y: scrollAmount,
+                            ease: 'none',
+                            scrollTrigger: {
+                                trigger: section,
+                                start: 'top top',
+                                end: 'bottom center',
+                                scrub: true,
+                                pin: true,
+                            },
+                        });
+
+                        scrollTrigger = animation.scrollTrigger ?? null;
+                    }
                 };
 
                 requestAnimationFrame(setupScrollTrigger);
@@ -189,7 +206,7 @@ const ProjectSection: React.FC<{
                             whileInView="visible"
                             viewport={{ once: true, amount: 0.2 }}
                             variants={fadeInVariant}
-                            className="relative z-10 flex h-[200px] w-auto items-center justify-center xl:h-[220px]"
+                            className="relative z-10 flex h-[200px] w-auto items-center justify-center"
                         >
                             <Image
                                 className="absolute transition-opacity duration-500 ease-in-out dark:opacity-100 lg:left-0 lg:top-0"
@@ -207,7 +224,6 @@ const ProjectSection: React.FC<{
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="text-md font-text tracking-wide"
                             >
                                 {t('portfolioU1')}
                             </motion.p>
@@ -216,7 +232,7 @@ const ProjectSection: React.FC<{
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="text-md font-text py-7 tracking-wide"
+                                className="py-7"
                             >
                                 {t('portfolioU2')}
                             </motion.p>
@@ -225,7 +241,6 @@ const ProjectSection: React.FC<{
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="text-md font-text tracking-wide"
                             >
                                 {t('portfolioU3')}
                             </motion.p>
@@ -234,14 +249,14 @@ const ProjectSection: React.FC<{
                     <div className="relative lg:h-full lg:overflow-hidden">
                         <div
                             ref={utixImagesContainerRef}
-                            className="relative z-0 flex flex-col items-center justify-start gap-10 py-5 lg:absolute lg:inset-0 xl:gap-12"
+                            className="relative z-0 flex flex-col items-center justify-start gap-10 py-5 lg:absolute lg:inset-0"
                         >
                             <motion.img
                                 initial="hidden"
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02] lg:rounded-2xl"
+                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
                                 src="/Utix1.jpeg"
                                 width={800}
                                 height={800}
@@ -258,7 +273,7 @@ const ProjectSection: React.FC<{
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02] lg:rounded-2xl"
+                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
                                 src="/Utix2.jpeg"
                                 width={800}
                                 height={800}
@@ -275,7 +290,7 @@ const ProjectSection: React.FC<{
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02] lg:rounded-2xl"
+                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
                                 src="/Utix3.jpeg"
                                 width={800}
                                 height={800}
@@ -303,7 +318,7 @@ const ProjectSection: React.FC<{
                             whileInView="visible"
                             viewport={{ once: true, amount: 0.2 }}
                             variants={fadeInVariant}
-                            className="pb-10 xl:pb-12"
+                            className="pb-10"
                             src="/header-logo.svg"
                             alt="Nike Logo"
                             width={130}
@@ -316,7 +331,6 @@ const ProjectSection: React.FC<{
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="text-md font-text tracking-wide"
                             >
                                 {t('portfolioN1')}
                             </motion.p>
@@ -326,14 +340,14 @@ const ProjectSection: React.FC<{
                     <div className="pb-5 lg:relative lg:order-first lg:h-full lg:overflow-hidden lg:pb-0">
                         <div
                             ref={nikeImagesContainerRef}
-                            className="inset-0 flex flex-col items-center justify-start gap-10 pt-[100px] lg:absolute xl:gap-12 xl:pt-[120px]"
+                            className="inset-0 flex flex-col items-center justify-start gap-10 pt-[100px] lg:absolute"
                         >
                             <motion.img
                                 initial="hidden"
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02] lg:rounded-2xl"
+                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
                                 src="/Nike1.jpeg"
                                 width={800}
                                 height={800}
@@ -350,7 +364,7 @@ const ProjectSection: React.FC<{
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02] lg:rounded-2xl"
+                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
                                 src="/Nike2.jpeg"
                                 width={800}
                                 height={800}
@@ -367,7 +381,7 @@ const ProjectSection: React.FC<{
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02] lg:rounded-2xl"
+                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
                                 src="/Nike3.jpeg"
                                 width={800}
                                 height={800}
@@ -384,7 +398,7 @@ const ProjectSection: React.FC<{
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02] lg:rounded-2xl"
+                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
                                 src="/Nike4.jpeg"
                                 width={800}
                                 height={800}
