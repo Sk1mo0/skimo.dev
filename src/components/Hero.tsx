@@ -77,14 +77,14 @@ const Hero = ({ params }: { params: Params }) => {
 
     return (
         <section
-            className="padx relative flex h-[110svh] flex-col justify-center bg-cover bg-center bg-no-repeat text-white lg:h-svh lg:px-24"
+            className="padx relative flex h-[110svh] flex-col items-center justify-center bg-cover bg-center bg-no-repeat text-white lg:h-svh lg:px-24"
             style={{ backgroundImage: `url(${backgroundImage})` }}
             id="home"
         >
-            <div className="flex flex-col lg:flex-row">
+            <div className="mx-auto flex max-w-7xl flex-col lg:flex-row">
                 <div
                     ref={scope}
-                    className="flex -translate-x-12 flex-col justify-center pb-20 align-middle opacity-0 transition-all duration-500 lg:max-w-[600px]"
+                    className="flex -translate-x-12 flex-col justify-center pb-20 align-middle opacity-0 transition-all duration-500"
                 >
                     <h1 className="font-presentation -translate-x-12 pb-1 text-2xl font-black leading-9 tracking-tighter opacity-0 transition-all duration-500 md:text-3xl">
                         {t('header1')}

@@ -31,7 +31,7 @@ const ProjectSection: React.FC<{
     useEffect(() => {
         const handleResize = () => {
             setWindowWidth(window.innerWidth);
-            ScrollTrigger.refresh(); // Esto recalcula las posiciones
+            ScrollTrigger.refresh();
         };
 
         window.addEventListener('resize', handleResize);
@@ -46,6 +46,7 @@ const ProjectSection: React.FC<{
 
         loadTranslations();
     }, [params.locale]);
+
     useEffect(() => {
         if (typeof window !== 'undefined' && window.innerWidth >= 1024) {
             if (utixSectionRef.current && utixImagesContainerRef.current) {
@@ -57,7 +58,6 @@ const ProjectSection: React.FC<{
                 let fadeAnimation: gsap.core.Tween | null = null;
 
                 const setupScrollTrigger = () => {
-                    // Solo matamos este ScrollTrigger en lugar de todos
                     if (scrollTrigger) {
                         scrollTrigger.kill();
                         scrollTrigger = null;
@@ -131,7 +131,6 @@ const ProjectSection: React.FC<{
                 let animation: gsap.core.Tween | null = null;
 
                 const setupScrollTrigger = () => {
-                    // Cleanup previous scrollTrigger and animation instances
                     if (scrollTrigger) {
                         scrollTrigger.kill();
                         scrollTrigger = null;
@@ -141,13 +140,11 @@ const ProjectSection: React.FC<{
                         animation = null;
                     }
 
-                    // Update the calculation for the scroll animation
                     const scrollAmount = -(
                         imagesContainer.scrollHeight -
                         imagesContainer.getBoundingClientRect().height
                     );
 
-                    // Create new animation and scrollTrigger
                     animation = gsap.to(imagesContainer, {
                         y: scrollAmount,
                         ease: 'none',
@@ -185,33 +182,32 @@ const ProjectSection: React.FC<{
                 ref={utixSectionRef}
                 className="UtixBg pb-5 lg:relative lg:h-screen lg:overflow-hidden lg:py-0"
             >
-                <div className="padx grid grid-cols-1 gap-x-14 break-words lg:h-full lg:grid-cols-2">
+                <div className="padx mx-auto grid max-w-[1440px] grid-cols-1 gap-x-16 break-words lg:h-full lg:grid-cols-2 xl:gap-x-20">
                     <div className="flex flex-col justify-center overflow-y-auto hyphens-auto py-10 lg:max-h-screen lg:py-0">
                         <motion.div
                             initial="hidden"
                             whileInView="visible"
                             viewport={{ once: true, amount: 0.2 }}
                             variants={fadeInVariant}
-                            className="relative z-10 flex h-[200px] w-auto items-center justify-center"
+                            className="relative z-10 flex h-[200px] w-auto items-center justify-center xl:h-[220px]"
                         >
                             <Image
-                                className={`absolute transition-opacity duration-500 ease-in-out dark:opacity-100 lg:left-0 lg:top-0`}
+                                className="absolute transition-opacity duration-500 ease-in-out dark:opacity-100 lg:left-0 lg:top-0"
                                 src="/UtixLogo.png"
-                                alt="logo"
+                                alt="Utix Logo"
                                 width={230}
                                 height={29}
                                 draggable={false}
                             />
                         </motion.div>
 
-                        <div
-                            className={`font-text z-10 flex flex-col tracking-wider text-white`}
-                        >
+                        <div className="font-text z-10 flex flex-col tracking-wider text-white">
                             <motion.p
                                 initial="hidden"
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
+                                className="text-md font-text tracking-wide"
                             >
                                 {t('portfolioU1')}
                             </motion.p>
@@ -220,7 +216,7 @@ const ProjectSection: React.FC<{
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="py-7"
+                                className="text-md font-text py-7 tracking-wide"
                             >
                                 {t('portfolioU2')}
                             </motion.p>
@@ -229,6 +225,7 @@ const ProjectSection: React.FC<{
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
+                                className="text-md font-text tracking-wide"
                             >
                                 {t('portfolioU3')}
                             </motion.p>
@@ -237,18 +234,18 @@ const ProjectSection: React.FC<{
                     <div className="relative lg:h-full lg:overflow-hidden">
                         <div
                             ref={utixImagesContainerRef}
-                            className="relative z-0 flex flex-col items-center justify-start gap-10 py-5 lg:absolute lg:inset-0"
+                            className="relative z-0 flex flex-col items-center justify-start gap-10 py-5 lg:absolute lg:inset-0 xl:gap-12"
                         >
                             <motion.img
                                 initial="hidden"
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="rounded-lg"
+                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02] lg:rounded-2xl"
                                 src="/Utix1.jpeg"
                                 width={800}
                                 height={800}
-                                alt="Utix 1"
+                                alt="Utix Project Screenshot 1"
                                 style={{
                                     opacity: 0,
                                     maxHeight: '800px',
@@ -261,11 +258,11 @@ const ProjectSection: React.FC<{
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="rounded-lg"
+                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02] lg:rounded-2xl"
                                 src="/Utix2.jpeg"
                                 width={800}
                                 height={800}
-                                alt="Utix 2"
+                                alt="Utix Project Screenshot 2"
                                 style={{
                                     opacity: 0,
                                     maxHeight: '800px',
@@ -278,11 +275,11 @@ const ProjectSection: React.FC<{
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="rounded-lg"
+                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02] lg:rounded-2xl"
                                 src="/Utix3.jpeg"
                                 width={800}
                                 height={800}
-                                alt="Utix 3"
+                                alt="Utix Project Screenshot 3"
                                 style={{
                                     opacity: 0,
                                     maxHeight: '800px',
@@ -299,26 +296,27 @@ const ProjectSection: React.FC<{
                 ref={nikeSectionRef}
                 className="NikeBg bg-slate-100 pt-10 lg:relative lg:h-screen lg:overflow-hidden lg:pt-0"
             >
-                <div className="padx grid grid-cols-1 gap-x-14 hyphens-auto lg:h-full lg:grid-cols-2">
+                <div className="padx mx-auto grid max-w-[1440px] grid-cols-1 gap-x-16 hyphens-auto lg:h-full lg:grid-cols-2 xl:gap-x-20">
                     <div className="z-10 flex max-h-screen flex-col justify-center overflow-y-auto lg:order-last">
                         <motion.img
                             initial="hidden"
                             whileInView="visible"
                             viewport={{ once: true, amount: 0.2 }}
                             variants={fadeInVariant}
-                            className="pb-10"
+                            className="pb-10 xl:pb-12"
                             src="/header-logo.svg"
-                            alt="logo"
+                            alt="Nike Logo"
                             width={130}
                             height={29}
                             draggable={false}
                         />
-                        <div className={`font-text tracking-wider text-black`}>
+                        <div className="font-text tracking-wider text-black">
                             <motion.p
                                 initial="hidden"
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
+                                className="text-md font-text tracking-wide"
                             >
                                 {t('portfolioN1')}
                             </motion.p>
@@ -328,18 +326,18 @@ const ProjectSection: React.FC<{
                     <div className="pb-5 lg:relative lg:order-first lg:h-full lg:overflow-hidden lg:pb-0">
                         <div
                             ref={nikeImagesContainerRef}
-                            className="inset-0 flex flex-col items-center justify-start gap-10 pt-[100px] lg:absolute"
+                            className="inset-0 flex flex-col items-center justify-start gap-10 pt-[100px] lg:absolute xl:gap-12 xl:pt-[120px]"
                         >
                             <motion.img
                                 initial="hidden"
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="rounded-lg"
+                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02] lg:rounded-2xl"
                                 src="/Nike1.jpeg"
                                 width={800}
                                 height={800}
-                                alt="Nike 1"
+                                alt="Nike Project Screenshot 1"
                                 style={{
                                     opacity: 0,
                                     maxHeight: '800px',
@@ -352,11 +350,11 @@ const ProjectSection: React.FC<{
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="rounded-lg"
+                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02] lg:rounded-2xl"
                                 src="/Nike2.jpeg"
                                 width={800}
                                 height={800}
-                                alt="Nike 2"
+                                alt="Nike Project Screenshot 2"
                                 style={{
                                     opacity: 0,
                                     maxHeight: '800px',
@@ -369,11 +367,11 @@ const ProjectSection: React.FC<{
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="rounded-lg"
+                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02] lg:rounded-2xl"
                                 src="/Nike3.jpeg"
                                 width={800}
                                 height={800}
-                                alt="Nike 3"
+                                alt="Nike Project Screenshot 3"
                                 style={{
                                     opacity: 0,
                                     maxHeight: '800px',
@@ -386,11 +384,11 @@ const ProjectSection: React.FC<{
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariant}
-                                className="rounded-lg"
+                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02] lg:rounded-2xl"
                                 src="/Nike4.jpeg"
                                 width={800}
                                 height={800}
-                                alt="Nike 4"
+                                alt="Nike Project Screenshot 4"
                                 style={{
                                     opacity: 0,
                                     maxHeight: '800px',
@@ -427,7 +425,7 @@ export default function ProjectsContainer() {
 
     return (
         <div
-            className={`bg-[#f0f3f4] transition-all duration-500 dark:bg-[#333333]`}
+            className="bg-[#f0f3f4] transition-all duration-500 dark:bg-[#333333]"
             id="portfolio"
         >
             <ProjectSection isDarkMode={isDarkMode} />

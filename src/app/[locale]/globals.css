@@ -12,6 +12,7 @@
     padding-left: 4rem;
     padding-right: 4rem;
 }
+
 .hide-scrollbar::-webkit-scrollbar {
     display: none;
 }

@@ -233,212 +233,226 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
             className="flex flex-col bg-[#f0f3f4] py-10 transition-all duration-500 dark:bg-[#333333] dark:text-white"
             id="Nightly"
         >
-            <div className="flex flex-col items-center justify-center gap-4">
-                <motion.div
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                    variants={fadeInVariant}
-                >
-                    <Image
-                        className="pb-10"
-                        src={logoSrc}
-                        alt="logo"
-                        width={isSmallScreen ? 350 : 500}
-                        height={isSmallScreen ? 350 : 500}
-                    />
-                </motion.div>
+            <div className="mx-auto max-w-7xl">
+                <div className="flex flex-col items-center justify-center gap-4">
+                    <motion.div
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.2 }}
+                        variants={fadeInVariant}
+                    >
+                        <Image
+                            className="pb-10"
+                            src={logoSrc}
+                            alt="logo"
+                            width={isSmallScreen ? 350 : 500}
+                            height={isSmallScreen ? 350 : 500}
+                        />
+                    </motion.div>
+                    <motion.h1
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.2 }}
+                        variants={fadeInVariant}
+                        className="text-md font-text padx text-center tracking-wider lg:px-[200px]"
+                    >
+                        {t('Nightly1')}
+                    </motion.h1>
+                </div>
+                <div className="flex flex-col items-center justify-center gap-y-8 py-14 lg:flex-row lg:pt-0">
+                    <div className="flex min-h-screen flex-col items-center justify-center pb-0">
+                        {info.map((item, index) => (
+                            <div
+                                className="flex flex-col items-center px-10 pb-16"
+                                key={index}
+                            >
+                                <motion.div
+                                    initial="hidden"
+                                    whileInView="visible"
+                                    viewport={{ once: true, amount: 0.2 }}
+                                    variants={fadeInVariant}
+                                >
+                                    <div className="flex h-[340px] w-[350px] flex-col items-center gap-8 rounded-md bg-slate-50 px-10 py-10 shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-[#212120] hover:text-slate-100 hover:transition-all hover:duration-300 dark:bg-[#252525] dark:hover:bg-slate-200 dark:hover:text-slate-900 sm:w-[450px] md:h-[320px]">
+                                        <h2 className="font-title text-center text-2xl font-light tracking-tight">
+                                            {item.title}
+                                        </h2>
+                                        <p className="text-md font-text text-center tracking-wide">
+                                            {item.content}
+                                        </p>
+                                    </div>
+                                </motion.div>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="-my-10 flex min-h-screen flex-col items-center justify-center lg:pt-[200px]">
+                        {info2.map((item, index) => (
+                            <div
+                                className="flex flex-col items-center gap-20 px-10 pb-16"
+                                key={index}
+                            >
+                                <motion.div
+                                    initial="hidden"
+                                    whileInView="visible"
+                                    viewport={{ once: true, amount: 0.2 }}
+                                    variants={fadeInVariant}
+                                >
+                                    <div className="flex h-[340px] w-[350px] flex-col items-center gap-8 rounded-md bg-slate-50 px-10 py-10 shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-[#212120] hover:text-slate-100 hover:transition-all hover:duration-300 dark:bg-[#252525] dark:hover:bg-slate-200 dark:hover:text-slate-900 sm:w-[450px]">
+                                        <h2 className="font-title text-center text-2xl font-light tracking-tight">
+                                            {item.title}
+                                        </h2>
+                                        <p className="text-md font-text text-center tracking-wide">
+                                            {item.content}
+                                        </p>
+                                    </div>
+                                </motion.div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
                 <motion.h1
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
                     variants={fadeInVariant}
-                    className="text-md font-text padx text-center tracking-wider lg:px-[200px]"
+                    className="font-title padx text-2xl font-light tracking-tight"
                 >
-                    {t('Nightly1')}
+                    Portafolio de nightly
                 </motion.h1>
-            </div>
-            <div className="flex flex-col items-center justify-center gap-y-8 py-14 lg:flex-row lg:pt-0">
-                <div className="flex min-h-screen flex-col items-center justify-center pb-0">
-                    {info.map((item, index) => (
-                        <div
-                            className="flex flex-col items-center px-10 pb-16"
-                            key={index}
-                        >
-                            <motion.div
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, amount: 0.2 }}
-                                variants={fadeInVariant}
-                            >
-                                <div className="flex h-[340px] w-[350px] flex-col items-center gap-8 rounded-md bg-slate-50 px-10 py-10 shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-[#212120] hover:text-slate-100 hover:transition-all hover:duration-300 dark:bg-[#252525] dark:hover:bg-slate-200 dark:hover:text-slate-900 sm:w-[450px] md:h-[320px]">
-                                    <h2 className="font-title text-center text-2xl font-light tracking-tight">
-                                        {item.title}
-                                    </h2>
-                                    <p className="text-md font-text text-center tracking-wide">
-                                        {item.content}
-                                    </p>
-                                </div>
-                            </motion.div>
-                        </div>
-                    ))}
-                </div>
-                <div className="-my-10 flex min-h-screen flex-col items-center justify-center lg:pt-[200px]">
-                    {info2.map((item, index) => (
-                        <div
-                            className="flex flex-col items-center gap-20 px-10 pb-16"
-                            key={index}
-                        >
-                            <motion.div
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, amount: 0.2 }}
-                                variants={fadeInVariant}
-                            >
-                                <div className="flex h-[340px] w-[350px] flex-col items-center gap-8 rounded-md bg-slate-50 px-10 py-10 shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-[#212120] hover:text-slate-100 hover:transition-all hover:duration-300 dark:bg-[#252525] dark:hover:bg-slate-200 dark:hover:text-slate-900 sm:w-[450px]">
-                                    <h2 className="font-title text-center text-2xl font-light tracking-tight">
-                                        {item.title}
-                                    </h2>
-                                    <p className="text-md font-text text-center tracking-wide">
-                                        {item.content}
-                                    </p>
-                                </div>
-                            </motion.div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-
-            <motion.h1
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                variants={fadeInVariant}
-                className="font-title padx text-2xl font-light tracking-tight"
-            >
-                Portafolio de nightly
-            </motion.h1>
-            <div className="padx py-10">
-                <Swiper
-                    modules={[Autoplay]}
-                    autoplay={{ delay: 5000, disableOnInteraction: false }}
-                    loop={true}
-                    className="mySwiper"
-                    onSwiper={(swiper) => {
-                        swiperRef.current = swiper;
-                    }}
-                    onSlideChange={() => setExpandedImage(null)}
-                    allowTouchMove={!expandedImage}
-                >
-                    {porta.map((item, index) => (
-                        <SwiperSlide key={index}>
-                            <motion.div
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ amount: 0.2 }}
-                                variants={fadeInVariantRight}
-                                className="flex flex-col justify-center py-5 lg:px-5"
-                            >
-                                <div className="flex flex-col justify-between pb-8">
-                                    <div
-                                        className={`flex items-center gap-4 pb-7`}
-                                    >
-                                        <Image
-                                            width={item.s ? 39 : 50}
-                                            height={item.s ? 39 : 50}
-                                            src={item.logo}
-                                            alt="logo"
-                                        />
-                                        <h1 className="font-title items-center text-xl font-extrabold tracking-tighter">
-                                            {item.title}
-                                        </h1>
-                                    </div>
-                                    <div
-                                        className="font-text flex items-center hyphens-auto break-words pr-10 tracking-wider"
-                                        lang="en"
-                                    >
-                                        {item.description}
-                                    </div>
-                                </div>
-                                <div className="flex flex-wrap items-center justify-center gap-6 overflow-visible">
-                                    {item.images.map((image, index) => (
-                                        <div key={index} className="">
+                <div className="padx py-10">
+                    <Swiper
+                        modules={[Autoplay]}
+                        autoplay={{ delay: 5000, disableOnInteraction: false }}
+                        loop={true}
+                        className="mySwiper"
+                        onSwiper={(swiper) => {
+                            swiperRef.current = swiper;
+                        }}
+                        onSlideChange={() => setExpandedImage(null)}
+                        allowTouchMove={!expandedImage}
+                    >
+                        {porta.map((item, index) => (
+                            <SwiperSlide key={index}>
+                                <motion.div
+                                    initial="hidden"
+                                    whileInView="visible"
+                                    viewport={{ amount: 0.2 }}
+                                    variants={fadeInVariantRight}
+                                    className="flex flex-col justify-center py-5 lg:px-5"
+                                >
+                                    <div className="flex flex-col justify-between pb-8">
+                                        <div
+                                            className={`flex items-center gap-4 pb-7`}
+                                        >
                                             <Image
-                                                onClick={() => {
-                                                    setExpandedImage((prev) =>
-                                                        prev === image.src
-                                                            ? null
-                                                            : image.src,
-                                                    );
-                                                }}
-                                                className={`cursor-pointer overflow-visible rounded-2xl shadow-lg transition-all duration-300 ${
-                                                    expandedImage === image.src
-                                                        ? 'fixed inset-0 z-50 h-full w-full bg-black bg-opacity-75 object-contain'
-                                                        : 'scale-100 hover:scale-105'
-                                                }`}
-                                                src={image.src}
-                                                alt={image.alt}
-                                                height={
-                                                    expandedImage === image.src
-                                                        ? undefined
-                                                        : image.x === 1
-                                                          ? isLargeScreen
-                                                              ? image.height * 1
-                                                              : image.height *
-                                                                0.9
-                                                          : image.height
-                                                }
-                                                width={
-                                                    expandedImage === image.src
-                                                        ? undefined
-                                                        : image.x === 1
-                                                          ? isLargeScreen
-                                                              ? image.width * 1
-                                                              : image.width *
-                                                                0.9
-                                                          : image.width
-                                                }
-                                                layout={
-                                                    expandedImage === image.src
-                                                        ? 'fill'
-                                                        : 'intrinsic'
-                                                }
-                                                objectFit={
-                                                    expandedImage === image.src
-                                                        ? 'contain'
-                                                        : 'cover'
-                                                }
+                                                width={item.s ? 39 : 50}
+                                                height={item.s ? 39 : 50}
+                                                src={item.logo}
+                                                alt="logo"
                                             />
-                                            {expandedImage === image.src && (
-                                                <button
-                                                    onClick={() =>
-                                                        setExpandedImage(null)
-                                                    }
-                                                    className="fixed right-4 top-4 z-50 rounded-full bg-white p-2"
-                                                >
-                                                    <svg
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                        className="h-6 w-6 text-black"
-                                                        fill="none"
-                                                        viewBox="0 0 24 24"
-                                                        stroke="currentColor"
-                                                    >
-                                                        <path
-                                                            strokeLinecap="round"
-                                                            strokeLinejoin="round"
-                                                            strokeWidth={2}
-                                                            d="M6 18L18 6M6 6l12 12"
-                                                        />
-                                                    </svg>
-                                                </button>
-                                            )}
+                                            <h1 className="font-title items-center text-xl font-extrabold tracking-tighter">
+                                                {item.title}
+                                            </h1>
                                         </div>
-                                    ))}
-                                </div>
-                            </motion.div>
-                        </SwiperSlide>
-                    ))}
-                </Swiper>
+                                        <div
+                                            className="font-text flex items-center hyphens-auto break-words pr-10 tracking-wider"
+                                            lang="en"
+                                        >
+                                            {item.description}
+                                        </div>
+                                    </div>
+                                    <div className="flex flex-wrap items-center justify-center gap-6 overflow-visible">
+                                        {item.images.map((image, index) => (
+                                            <div key={index} className="">
+                                                <Image
+                                                    onClick={() => {
+                                                        setExpandedImage(
+                                                            (prev) =>
+                                                                prev ===
+                                                                image.src
+                                                                    ? null
+                                                                    : image.src,
+                                                        );
+                                                    }}
+                                                    className={`cursor-pointer overflow-visible rounded-2xl shadow-lg transition-all duration-300 ${
+                                                        expandedImage ===
+                                                        image.src
+                                                            ? 'fixed inset-0 z-50 h-full w-full bg-black bg-opacity-75 object-contain'
+                                                            : 'scale-100 hover:scale-105'
+                                                    }`}
+                                                    src={image.src}
+                                                    alt={image.alt}
+                                                    height={
+                                                        expandedImage ===
+                                                        image.src
+                                                            ? undefined
+                                                            : image.x === 1
+                                                              ? isLargeScreen
+                                                                  ? image.height *
+                                                                    1
+                                                                  : image.height *
+                                                                    0.9
+                                                              : image.height
+                                                    }
+                                                    width={
+                                                        expandedImage ===
+                                                        image.src
+                                                            ? undefined
+                                                            : image.x === 1
+                                                              ? isLargeScreen
+                                                                  ? image.width *
+                                                                    1
+                                                                  : image.width *
+                                                                    0.9
+                                                              : image.width
+                                                    }
+                                                    layout={
+                                                        expandedImage ===
+                                                        image.src
+                                                            ? 'fill'
+                                                            : 'intrinsic'
+                                                    }
+                                                    objectFit={
+                                                        expandedImage ===
+                                                        image.src
+                                                            ? 'contain'
+                                                            : 'cover'
+                                                    }
+                                                />
+                                                {expandedImage ===
+                                                    image.src && (
+                                                    <button
+                                                        onClick={() =>
+                                                            setExpandedImage(
+                                                                null,
+                                                            )
+                                                        }
+                                                        className="fixed right-4 top-4 z-50 rounded-full bg-white p-2"
+                                                    >
+                                                        <svg
+                                                            xmlns="http://www.w3.org/2000/svg"
+                                                            className="h-6 w-6 text-black"
+                                                            fill="none"
+                                                            viewBox="0 0 24 24"
+                                                            stroke="currentColor"
+                                                        >
+                                                            <path
+                                                                strokeLinecap="round"
+                                                                strokeLinejoin="round"
+                                                                strokeWidth={2}
+                                                                d="M6 18L18 6M6 6l12 12"
+                                                            />
+                                                        </svg>
+                                                    </button>
+                                                )}
+                                            </div>
+                                        ))}
+                                    </div>
+                                </motion.div>
+                            </SwiperSlide>
+                        ))}
+                    </Swiper>
+                </div>
             </div>
         </section>
     );
