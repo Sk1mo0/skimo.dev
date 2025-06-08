@@ -577,7 +577,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                                             {item.description}
                                         </div>
                                     </div>
-                                    <div className="flex w-full flex-wrap items-center justify-center gap-6 overflow-visible px-10 lg:px-0">
+                                    <div className="flex w-full flex-wrap items-center justify-center gap-6 overflow-visible px-10 py-1 md:py-10 lg:px-0 lg:py-0">
                                         {item.images.map(
                                             (image, imageIndex) => (
                                                 <PortfolioImage
