@@ -26,7 +26,7 @@ interface NightlyProps {
     };
 }
 
-const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
+const Nightly: React.FC<NightlyProps> = ({ params }) => {
     const [t, setT] = useState<(key: string) => string | null>();
     const [expandedImage, setExpandedImage] = useState<string | null>(null);
     const swiperRef = useRef<SwiperType | null>(null);
@@ -38,7 +38,9 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
     useEffect(() => {
         const fetchTranslations = async () => {
             try {
-                const { t } = await initTranslations(locale, ['Landing']);
+                const { t } = await initTranslations(params.locale, [
+                    'Landing',
+                ]);
                 setT(() => t);
             } catch (error) {
                 console.error('Error fetching translations:', error);
@@ -47,7 +49,7 @@ const Nightly: React.FC<NightlyProps> = ({ params: { locale } }) => {
         };
 
         fetchTranslations();
-    }, [locale]);
+    }, [params.locale]);
 
     useEffect(() => {
         if (swiperRef.current) {

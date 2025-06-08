@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
     Hero,
     About,
@@ -9,37 +9,27 @@ import {
 } from '../../components/index';
 
 interface HomeProps {
-    params: Promise<{
-        locale: string;
-    }>;
+    params: Promise<{ locale: string }>;
 }
 
 export default function Home({ params }: HomeProps): JSX.Element {
-    const { locale } = React.use(params);
+    const [locale, setLocale] = useState<string | null>(null);
     const heroRef = useRef<HTMLDivElement>(null);
     const portfolioRef = useRef<HTMLDivElement>(null);
 
+    // useEffect to wait for params to resolve and set the locale
     useEffect(() => {
-        window.scrollTo(0, 0);
-
-        const handleScroll = () => {
-            if (heroRef.current && portfolioRef.current) {
-                const heroHeight = heroRef.current.offsetHeight;
-                const scrollPosition = window.scrollY;
-
-                if (scrollPosition > heroHeight * 0.1) {
-                    portfolioRef.current.scrollIntoView({ behavior: 'smooth' });
-                    window.removeEventListener('scroll', handleScroll);
-                }
-            }
+        const fetchLocale = async () => {
+            const resolvedParams = await params;
+            setLocale(resolvedParams.locale);
         };
 
-        window.addEventListener('scroll', handleScroll);
+        fetchLocale();
+    }, [params]);
 
-        return () => {
-            window.removeEventListener('scroll', handleScroll);
-        };
-    }, []);
+    if (!locale) {
+        return <div>Loading...</div>; // Show a loading state while waiting for locale
+    }
 
     return (
         <main className="w-full">
