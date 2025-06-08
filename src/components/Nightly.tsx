@@ -321,7 +321,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                 >
                     Portafolio de nightly
                 </motion.h1>
-                <div className="padx py-10">
+                <div className="padx overflow-hidden py-10">
                     <Swiper
                         modules={[Autoplay]}
                         autoplay={{ delay: 5000, disableOnInteraction: false }}
@@ -335,6 +335,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                     >
                         {porta.map((item, index) => (
                             <SwiperSlide key={index}>
+                                x
                                 <motion.div
                                     initial="hidden"
                                     whileInView="visible"
