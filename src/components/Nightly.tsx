@@ -335,7 +335,6 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                     >
                         {porta.map((item, index) => (
                             <SwiperSlide key={index}>
-                                x
                                 <motion.div
                                     initial="hidden"
                                     whileInView="visible"
