@@ -33,10 +33,6 @@ const Footer: React.FC = () => {
         fetchTranslations();
     }, [params.locale]);
 
-    if (!navItems) {
-        return <div>Loading...</div>;
-    }
-
     return (
         <section className="flex flex-col items-center justify-center bg-slate-950 py-14 md:gap-40 lg:flex-row">
             <div className="flex flex-col items-center justify-center py-6 lg:py-0">

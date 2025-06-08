@@ -9,8 +9,16 @@
     }
 }
 .padx {
-    padding-left: 4rem;
-    padding-right: 4rem;
+    padding-left: 1rem; /* Default for small screens */
+    padding-right: 1rem; /* Default for small screens */
+}
+
+@screen md {
+    /* Adjust for medium screens and larger */
+    .padx {
+        padding-left: 4rem;
+        padding-right: 4rem;
+    }
 }
 
 .hide-scrollbar::-webkit-scrollbar {
@@ -29,7 +37,6 @@
 .mySwiper,
 .swiper-slide,
 .swiper-container {
-    overflow: visible !important;
 }
 
 .hover-float:hover {

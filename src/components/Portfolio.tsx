@@ -1,7 +1,7 @@
 'use client';
 
 import type React from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import Image from 'next/image';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -13,17 +13,132 @@ import { useParams } from 'next/navigation';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ProjectSection: React.FC<{
+// Tipos para mejor type safety
+interface ScrollTriggerInstance {
+    scrollTrigger: ScrollTrigger | null;
+    animation: gsap.core.Tween | null;
+    fadeAnimation?: gsap.core.Tween | null;
+}
+
+interface ProjectSectionProps {
     isDarkMode: boolean;
-}> = ({ isDarkMode }) => {
-    const params = useParams() as { locale: string };
+}
+
+// Hook personalizado para el manejo de scroll animations
+const useScrollAnimation = (
+    sectionRef: React.RefObject<HTMLElement>,
+    containerRef: React.RefObject<HTMLDivElement>,
+    options: {
+        endTrigger?: string;
+        needsFade?: boolean;
+        minWidth?: number;
+    } = {},
+) => {
+    const instanceRef = useRef<ScrollTriggerInstance>({
+        scrollTrigger: null,
+        animation: null,
+        fadeAnimation: null,
+    });
+
+    const {
+        endTrigger = 'bottom top',
+        needsFade = false,
+        minWidth = 1024,
+    } = options;
+
+    const cleanup = useCallback(() => {
+        const instance = instanceRef.current;
+        if (instance.scrollTrigger) {
+            instance.scrollTrigger.kill();
+            instance.scrollTrigger = null;
+        }
+        if (instance.animation) {
+            instance.animation.kill();
+            instance.animation = null;
+        }
+        if (instance.fadeAnimation) {
+            instance.fadeAnimation.kill();
+            instance.fadeAnimation = null;
+        }
+    }, []);
+
+    const setupAnimation = useCallback(() => {
+        if (typeof window === 'undefined' || window.innerWidth < minWidth)
+            return;
+        if (!sectionRef.current || !containerRef.current) return;
+
+        cleanup();
+
+        const section = sectionRef.current;
+        const imagesContainer = containerRef.current;
+
+        // Verificar si necesita scroll
+        const containerHeight = imagesContainer.getBoundingClientRect().height;
+        const scrollHeight = imagesContainer.scrollHeight;
+        const needsScroll = scrollHeight > containerHeight + 50;
+
+        if (!needsScroll) return;
+
+        const scrollAmount = -(scrollHeight - containerHeight);
+
+        const animation = gsap.to(imagesContainer, {
+            y: scrollAmount,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: section,
+                start: 'top top',
+                end: endTrigger,
+                scrub: true,
+                pin: true,
+            },
+        });
+
+        instanceRef.current.animation = animation;
+        instanceRef.current.scrollTrigger = animation.scrollTrigger ?? null;
+
+        // Animación de fade opcional
+        if (needsFade) {
+            const fadeAnimation = gsap.to(section, {
+                duration: 0.01,
+                ease: 'power2.inOut',
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top top',
+                    end: endTrigger,
+                    scrub: true,
+                },
+            });
+            instanceRef.current.fadeAnimation = fadeAnimation;
+        }
+    }, [sectionRef, containerRef, endTrigger, needsFade, minWidth, cleanup]);
+
+    return { setupAnimation, cleanup };
+};
+
+// Hook para traducciones
+const useTranslations = (locale: string) => {
     const [t, setT] = useState<(key: string) => string>(
         () => (key: string) => key,
     );
-    const utixSectionRef = useRef<HTMLElement>(null);
-    const utixImagesContainerRef = useRef<HTMLDivElement>(null);
-    const nikeSectionRef = useRef<HTMLElement>(null);
-    const nikeImagesContainerRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const loadTranslations = async () => {
+            try {
+                const { t } = await initTranslations(locale, ['Landing']);
+                setT(() => t);
+            } catch (error) {
+                console.error('Error loading translations:', error);
+            }
+        };
+
+        loadTranslations();
+    }, [locale]);
+
+    return t;
+};
+
+// Hook para window resize
+const useWindowWidth = () => {
     const [windowWidth, setWindowWidth] = useState(
         typeof window !== 'undefined' ? window.innerWidth : 0,
     );
@@ -38,163 +153,108 @@ const ProjectSection: React.FC<{
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
+    return windowWidth;
+};
+
+// Componente para las imágenes de proyecto
+const ProjectImages: React.FC<{
+    images: Array<{ src: string; alt: string }>;
+    containerRef: React.RefObject<HTMLDivElement>;
+    className?: string;
+}> = ({ images, containerRef, className = '' }) => (
+    <div className={`relative lg:h-full lg:overflow-hidden ${className}`}>
+        <div
+            ref={containerRef}
+            className="relative z-0 flex flex-col items-center justify-start gap-10 py-5 lg:absolute lg:inset-0"
+        >
+            {images.map((image, index) => (
+                <motion.img
+                    key={index}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.2 }}
+                    variants={fadeInVariant}
+                    className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
+                    src={image.src}
+                    width={800}
+                    height={800}
+                    alt={image.alt}
+                    style={{
+                        opacity: 0,
+                        maxHeight: '800px',
+                        display: 'block',
+                    }}
+                    draggable={false}
+                />
+            ))}
+        </div>
+    </div>
+);
+
+const ProjectSection: React.FC<ProjectSectionProps> = ({ isDarkMode }) => {
+    const params = useParams() as { locale: string };
+    const t = useTranslations(params.locale);
+    const windowWidth = useWindowWidth();
+
+    // Referencias
+    const utixSectionRef = useRef<HTMLElement>(null);
+    const utixImagesContainerRef = useRef<HTMLDivElement>(null);
+    const nikeSectionRef = useRef<HTMLElement>(null);
+    const nikeImagesContainerRef = useRef<HTMLDivElement>(null);
+
+    // Hooks para animaciones
+    const utixScrollAnimation = useScrollAnimation(
+        utixSectionRef,
+        utixImagesContainerRef,
+        { needsFade: true },
+    );
+
+    const nikeScrollAnimation = useScrollAnimation(
+        nikeSectionRef,
+        nikeImagesContainerRef,
+        { endTrigger: 'bottom center' },
+    );
+
+    // Datos de imágenes
+    const utixImages = useMemo(
+        () => [
+            { src: '/Utix1.jpeg', alt: 'Utix Project Screenshot 1' },
+            { src: '/Utix2.jpeg', alt: 'Utix Project Screenshot 2' },
+            { src: '/Utix3.jpeg', alt: 'Utix Project Screenshot 3' },
+        ],
+        [],
+    );
+
+    const nikeImages = useMemo(
+        () => [
+            { src: '/Nike1.jpeg', alt: 'Nike Project Screenshot 1' },
+            { src: '/Nike2.jpeg', alt: 'Nike Project Screenshot 2' },
+            { src: '/Nike3.jpeg', alt: 'Nike Project Screenshot 3' },
+            { src: '/Nike4.jpeg', alt: 'Nike Project Screenshot 4' },
+        ],
+        [],
+    );
+
+    // Efectos para configurar animaciones
     useEffect(() => {
-        const loadTranslations = async () => {
-            const { t } = await initTranslations(params.locale, ['Landing']);
-            setT(() => t);
+        const frame = requestAnimationFrame(utixScrollAnimation.setupAnimation);
+        return () => {
+            cancelAnimationFrame(frame);
+            utixScrollAnimation.cleanup();
         };
-
-        loadTranslations();
-    }, [params.locale]);
+    }, [isDarkMode, windowWidth, utixScrollAnimation]);
 
     useEffect(() => {
-        if (typeof window !== 'undefined' && window.innerWidth >= 1024) {
-            if (utixSectionRef.current && utixImagesContainerRef.current) {
-                const section = utixSectionRef.current;
-                const imagesContainer = utixImagesContainerRef.current;
-
-                let scrollTrigger: ScrollTrigger | null = null;
-                let animation: gsap.core.Tween | null = null;
-                let fadeAnimation: gsap.core.Tween | null = null;
-
-                const setupScrollTrigger = () => {
-                    if (scrollTrigger) {
-                        scrollTrigger.kill();
-                        scrollTrigger = null;
-                    }
-                    if (animation) {
-                        animation.kill();
-                        animation = null;
-                    }
-                    if (fadeAnimation) {
-                        fadeAnimation.kill();
-                        fadeAnimation = null;
-                    }
-
-                    // Verificar si hay contenido suficiente para hacer scroll
-                    const containerHeight =
-                        imagesContainer.getBoundingClientRect().height;
-                    const scrollHeight = imagesContainer.scrollHeight;
-                    const needsScroll = scrollHeight > containerHeight + 50; // 50px de margen
-
-                    if (needsScroll) {
-                        animation = gsap.to(imagesContainer, {
-                            y: () =>
-                                -(
-                                    imagesContainer.scrollHeight -
-                                    imagesContainer.getBoundingClientRect()
-                                        .height
-                                ),
-                            ease: 'none',
-                            scrollTrigger: {
-                                trigger: section,
-                                start: 'top top',
-                                end: 'bottom top',
-                                scrub: true,
-                                pin: true,
-                            },
-                        });
-
-                        scrollTrigger = animation.scrollTrigger ?? null;
-
-                        fadeAnimation = gsap.to(section, {
-                            duration: 0.01,
-                            ease: 'power2.inOut',
-                            scrollTrigger: {
-                                trigger: section,
-                                start: 'top top',
-                                end: 'bottom top',
-                                scrub: true,
-                            },
-                        });
-                    }
-                };
-
-                requestAnimationFrame(setupScrollTrigger);
-
-                return () => {
-                    if (scrollTrigger) {
-                        scrollTrigger.kill();
-                        scrollTrigger = null;
-                    }
-                    if (animation) {
-                        animation.kill();
-                        animation = null;
-                    }
-                    if (fadeAnimation) {
-                        fadeAnimation.kill();
-                        fadeAnimation = null;
-                    }
-                };
-            }
-        }
-    }, [isDarkMode, windowWidth]);
-
-    useEffect(() => {
-        if (typeof window !== 'undefined' && window.innerWidth >= 1024) {
-            if (nikeSectionRef.current && nikeImagesContainerRef.current) {
-                const section = nikeSectionRef.current;
-                const imagesContainer = nikeImagesContainerRef.current;
-
-                let scrollTrigger: ScrollTrigger | null = null;
-                let animation: gsap.core.Tween | null = null;
-
-                const setupScrollTrigger = () => {
-                    if (scrollTrigger) {
-                        scrollTrigger.kill();
-                        scrollTrigger = null;
-                    }
-                    if (animation) {
-                        animation.kill();
-                        animation = null;
-                    }
-
-                    // Verificar si hay contenido suficiente para hacer scroll
-                    const containerHeight =
-                        imagesContainer.getBoundingClientRect().height;
-                    const scrollHeight = imagesContainer.scrollHeight;
-                    const needsScroll = scrollHeight > containerHeight + 50; // 50px de margen
-
-                    if (needsScroll) {
-                        const scrollAmount = -(
-                            imagesContainer.scrollHeight -
-                            imagesContainer.getBoundingClientRect().height
-                        );
-
-                        animation = gsap.to(imagesContainer, {
-                            y: scrollAmount,
-                            ease: 'none',
-                            scrollTrigger: {
-                                trigger: section,
-                                start: 'top top',
-                                end: 'bottom center',
-                                scrub: true,
-                                pin: true,
-                            },
-                        });
-
-                        scrollTrigger = animation.scrollTrigger ?? null;
-                    }
-                };
-
-                requestAnimationFrame(setupScrollTrigger);
-
-                return () => {
-                    if (scrollTrigger) {
-                        scrollTrigger.kill();
-                        scrollTrigger = null;
-                    }
-                    if (animation) {
-                        animation.kill();
-                        animation = null;
-                    }
-                };
-            }
-        }
-    }, [isDarkMode, windowWidth]);
+        const frame = requestAnimationFrame(nikeScrollAnimation.setupAnimation);
+        return () => {
+            cancelAnimationFrame(frame);
+            nikeScrollAnimation.cleanup();
+        };
+    }, [isDarkMode, windowWidth, nikeScrollAnimation]);
 
     return (
         <div className="diagonal-content gap-10">
+            {/* Sección Utix */}
             <section
                 ref={utixSectionRef}
                 className="UtixBg pb-5 lg:relative lg:h-screen lg:overflow-hidden lg:py-0"
@@ -215,98 +275,35 @@ const ProjectSection: React.FC<{
                                 width={230}
                                 height={29}
                                 draggable={false}
+                                priority
                             />
                         </motion.div>
 
                         <div className="font-text z-10 flex flex-col tracking-wider text-white">
-                            <motion.p
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, amount: 0.2 }}
-                                variants={fadeInVariant}
-                            >
-                                {t('portfolioU1')}
-                            </motion.p>
-                            <motion.p
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, amount: 0.2 }}
-                                variants={fadeInVariant}
-                                className="py-7"
-                            >
-                                {t('portfolioU2')}
-                            </motion.p>
-                            <motion.p
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, amount: 0.2 }}
-                                variants={fadeInVariant}
-                            >
-                                {t('portfolioU3')}
-                            </motion.p>
+                            {['portfolioU1', 'portfolioU2', 'portfolioU3'].map(
+                                (key, index) => (
+                                    <motion.p
+                                        key={key}
+                                        initial="hidden"
+                                        whileInView="visible"
+                                        viewport={{ once: true, amount: 0.2 }}
+                                        variants={fadeInVariant}
+                                        className={index === 1 ? 'py-7' : ''}
+                                    >
+                                        {t(key)}
+                                    </motion.p>
+                                ),
+                            )}
                         </div>
                     </div>
-                    <div className="relative lg:h-full lg:overflow-hidden">
-                        <div
-                            ref={utixImagesContainerRef}
-                            className="relative z-0 flex flex-col items-center justify-start gap-10 py-5 lg:absolute lg:inset-0"
-                        >
-                            <motion.img
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, amount: 0.2 }}
-                                variants={fadeInVariant}
-                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
-                                src="/Utix1.jpeg"
-                                width={800}
-                                height={800}
-                                alt="Utix Project Screenshot 1"
-                                style={{
-                                    opacity: 0,
-                                    maxHeight: '800px',
-                                    display: 'block',
-                                }}
-                                draggable={false}
-                            />
-                            <motion.img
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, amount: 0.2 }}
-                                variants={fadeInVariant}
-                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
-                                src="/Utix2.jpeg"
-                                width={800}
-                                height={800}
-                                alt="Utix Project Screenshot 2"
-                                style={{
-                                    opacity: 0,
-                                    maxHeight: '800px',
-                                    display: 'block',
-                                }}
-                                draggable={false}
-                            />
-                            <motion.img
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, amount: 0.2 }}
-                                variants={fadeInVariant}
-                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
-                                src="/Utix3.jpeg"
-                                width={800}
-                                height={800}
-                                alt="Utix Project Screenshot 3"
-                                style={{
-                                    opacity: 0,
-                                    maxHeight: '800px',
-                                    display: 'block',
-                                }}
-                                draggable={false}
-                            />
-                        </div>
-                    </div>
+                    <ProjectImages
+                        images={utixImages}
+                        containerRef={utixImagesContainerRef}
+                    />
                 </div>
             </section>
 
+            {/* Sección Nike */}
             <section
                 ref={nikeSectionRef}
                 className="NikeBg bg-slate-100 pt-10 lg:relative lg:h-screen lg:overflow-hidden lg:pt-0"
@@ -337,81 +334,11 @@ const ProjectSection: React.FC<{
                         </div>
                     </div>
 
-                    <div className="pb-5 lg:relative lg:order-first lg:h-full lg:overflow-hidden lg:pb-0">
-                        <div
-                            ref={nikeImagesContainerRef}
-                            className="inset-0 flex flex-col items-center justify-start gap-10 pt-[100px] lg:absolute"
-                        >
-                            <motion.img
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, amount: 0.2 }}
-                                variants={fadeInVariant}
-                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
-                                src="/Nike1.jpeg"
-                                width={800}
-                                height={800}
-                                alt="Nike Project Screenshot 1"
-                                style={{
-                                    opacity: 0,
-                                    maxHeight: '800px',
-                                    display: 'block',
-                                }}
-                                draggable={false}
-                            />
-                            <motion.img
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, amount: 0.2 }}
-                                variants={fadeInVariant}
-                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
-                                src="/Nike2.jpeg"
-                                width={800}
-                                height={800}
-                                alt="Nike Project Screenshot 2"
-                                style={{
-                                    opacity: 0,
-                                    maxHeight: '800px',
-                                    display: 'block',
-                                }}
-                                draggable={false}
-                            />
-                            <motion.img
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, amount: 0.2 }}
-                                variants={fadeInVariant}
-                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
-                                src="/Nike3.jpeg"
-                                width={800}
-                                height={800}
-                                alt="Nike Project Screenshot 3"
-                                style={{
-                                    opacity: 0,
-                                    maxHeight: '800px',
-                                    display: 'block',
-                                }}
-                                draggable={false}
-                            />
-                            <motion.img
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, amount: 0.2 }}
-                                variants={fadeInVariant}
-                                className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
-                                src="/Nike4.jpeg"
-                                width={800}
-                                height={800}
-                                alt="Nike Project Screenshot 4"
-                                style={{
-                                    opacity: 0,
-                                    maxHeight: '800px',
-                                    display: 'block',
-                                }}
-                                draggable={false}
-                            />
-                        </div>
-                    </div>
+                    <ProjectImages
+                        images={nikeImages}
+                        containerRef={nikeImagesContainerRef}
+                        className="pb-5 lg:order-first lg:pb-0"
+                    />
                 </div>
             </section>
         </div>
@@ -426,6 +353,7 @@ export default function ProjectsContainer() {
             const isDark = document.documentElement.classList.contains('dark');
             setIsDarkMode(isDark);
         };
+
         updateDarkMode();
 
         const observer = new MutationObserver(updateDarkMode);

@@ -26,7 +26,6 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
 
     useEffect(() => {
         const images = ['/Herobg2.jpg', '/Herobg3.jpg'];
-
         const loadTranslations = async () => {
             const { t } = await initTranslations(params.locale, ['Landing']);
             setT(() => t);

@@ -1,6 +1,12 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, {
+    useState,
+    useEffect,
+    useRef,
+    useCallback,
+    useMemo,
+} from 'react';
 import initTranslations from '../app/i18n';
 import '../app/[locale]/globals.css';
 import Image from 'next/image';
@@ -8,14 +14,11 @@ import { motion } from 'framer-motion';
 import useMediaQuery from '../../useMediaQuery';
 import { fadeInVariant, fadeInVariantRight } from './Animations';
 
-// Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-// Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/navigation';
 
-// import required modules
 import { Autoplay } from 'swiper/modules';
 import type { Swiper as SwiperType } from 'swiper';
 import { useDarkMode } from './MenuPopUp/Contexts/ThemeContext';
@@ -26,31 +29,104 @@ interface NightlyProps {
     };
 }
 
+interface InfoItem {
+    title: string;
+    content: string;
+    s?: number;
+}
+
+interface PortfolioImage {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    x: number;
+}
+
+interface PortfolioItem {
+    title: string;
+    description: string;
+    logo: string;
+    images: PortfolioImage[];
+    s?: number;
+    l?: number;
+    t?: number;
+}
+
 const Nightly: React.FC<NightlyProps> = ({ params }) => {
-    const [t, setT] = useState<(key: string) => string | null>();
+    const [translations, setTranslations] = useState<
+        ((key: string) => string) | null
+    >(null);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
     const [expandedImage, setExpandedImage] = useState<string | null>(null);
     const swiperRef = useRef<SwiperType | null>(null);
+
+    // Media queries
     const isLargeScreen = useMediaQuery('(min-width: 1024px)');
     const isSmallScreen = useMediaQuery('(max-width: 640px)');
-    const { isDarkMode } = useDarkMode();
-    const [logoSrc, setLogoSrc] = useState<string>('');
 
+    const { isDarkMode } = useDarkMode();
+
+    // Memoize logo source to prevent unnecessary re-renders
+    const logoSrc = useMemo(
+        () => (isDarkMode ? '/nightlyb.png' : '/nightly.png'),
+        [isDarkMode],
+    );
+
+    // Initialize translations with better error handling
     useEffect(() => {
         const fetchTranslations = async () => {
             try {
+                setIsLoading(true);
+                setError(null);
                 const { t } = await initTranslations(params.locale, [
                     'Landing',
                 ]);
-                setT(() => t);
+
+                const requiredKeys = [
+                    'Nightly1',
+                    'Nightly3',
+                    'Nightly4',
+                    'Nightly5',
+                    'Nightly6',
+                    'Nightly8',
+                    'Nightly9',
+                    'Nightly10',
+                    'Nightly11',
+                    'PortafolioLando',
+                    'PortafolioCleen',
+                    'PortafolioSumiplas',
+                    'PortafolioTranslate',
+                    'PortafolioBuenProvecho',
+                ];
+
+                const missingKeys = requiredKeys.filter((key) => !t(key));
+
+                if (missingKeys.length > 0) {
+                    console.warn('Missing translations for keys:', missingKeys);
+                }
+
+                const safeT = (key: string): string => {
+                    const translation = t(key);
+                    return translation || key; // Fallback to key if translation is missing
+                };
+
+                setTranslations(() => safeT);
             } catch (error) {
                 console.error('Error fetching translations:', error);
-                setT(() => (key: string) => key);
+                setError('Failed to load translations');
+
+                setTranslations(() => (key: string) => key);
+            } finally {
+                setIsLoading(false);
             }
         };
 
         fetchTranslations();
     }, [params.locale]);
 
+    // Handle swiper autoplay based on expanded image state
     useEffect(() => {
         if (swiperRef.current) {
             if (expandedImage) {
@@ -61,181 +137,353 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
         }
     }, [expandedImage]);
 
-    useEffect(() => {
-        setLogoSrc(isDarkMode ? '/nightlyb.png' : '/nightly.png');
-    }, [isDarkMode]);
+    // Memoize info arrays to prevent recreation on every render
+    const info = useMemo((): InfoItem[] => {
+        if (!translations) return [];
+        return [
+            {
+                title: translations('Nightly3'),
+                content: translations('Nightly4'),
+            },
+            {
+                title: translations('Nightly5'),
+                content: translations('Nightly6'),
+                s: 1,
+            },
+        ];
+    }, [translations]);
 
-    if (!t) {
-        return <div>Loading...</div>;
+    const info2 = useMemo((): InfoItem[] => {
+        if (!translations) return [];
+        return [
+            {
+                title: translations('Nightly10'),
+                content: translations('Nightly11'),
+            },
+            {
+                title: translations('Nightly8'),
+                content: translations('Nightly9'),
+                s: 1,
+            },
+        ];
+    }, [translations]);
+
+    // Memoize portfolio data with responsive dimensions
+    const portfolioData = useMemo((): PortfolioItem[] => {
+        if (!translations) return [];
+
+        const smallImageSize = isSmallScreen ? 150 : 250;
+        const largeImageWidth = 500;
+        const largeImageHeight = 250;
+
+        return [
+            {
+                title: 'Lando',
+                description: translations('PortafolioLando'),
+                logo: '/Lando.png',
+                images: [
+                    {
+                        src: '/Lando2.png',
+                        alt: 'Lando',
+                        width: largeImageWidth,
+                        height: largeImageHeight,
+                        x: 0,
+                    },
+                    {
+                        src: '/Lando1.png',
+                        alt: 'Lando',
+                        width: largeImageWidth,
+                        height: largeImageHeight,
+                        x: 0,
+                    },
+                ],
+                s: 1,
+                l: 1,
+            },
+            {
+                title: 'Cleen',
+                description: translations('PortafolioCleen'),
+                logo: '/Clee.png',
+                images: [
+                    {
+                        src: '/Cleen1.png',
+                        alt: 'cleen',
+                        width: smallImageSize,
+                        height: smallImageSize,
+                        x: 1,
+                    },
+                    {
+                        src: '/Cleen2.png',
+                        alt: 'cleen',
+                        width: smallImageSize,
+                        height: smallImageSize,
+                        x: 1,
+                    },
+                    {
+                        src: '/Cleen3.png',
+                        alt: 'cleen',
+                        width: smallImageSize,
+                        height: smallImageSize,
+                        x: 1,
+                    },
+                    {
+                        src: '/Cleen4.png',
+                        alt: 'cleen',
+                        width: smallImageSize,
+                        height: smallImageSize,
+                        x: 1,
+                    },
+                ],
+            },
+            {
+                title: 'Sumiplas',
+                description: translations('PortafolioSumiplas'),
+                logo: '/Sumiplas.png',
+                images: [
+                    {
+                        src: '/Sumiplas1.png',
+                        alt: 'sumiplas',
+                        width: smallImageSize,
+                        height: smallImageSize,
+                        x: 1,
+                    },
+                    {
+                        src: '/Sumiplas2.png',
+                        alt: 'sumiplas',
+                        width: smallImageSize,
+                        height: smallImageSize,
+                        x: 1,
+                    },
+                    {
+                        src: '/Sumiplas3.png',
+                        alt: 'sumiplas',
+                        width: largeImageWidth,
+                        height: largeImageHeight,
+                        x: 0,
+                    },
+                ],
+                s: 1,
+            },
+            {
+                title: 'Translate3D',
+                description: translations('PortafolioTranslate'),
+                logo: '/Translate.png',
+                images: [
+                    {
+                        src: '/Translate1.png',
+                        alt: 'Translate',
+                        width: largeImageWidth,
+                        height: largeImageHeight,
+                        x: 0,
+                    },
+                    {
+                        src: '/Translate2.png',
+                        alt: 'Translate',
+                        width: smallImageSize,
+                        height: smallImageSize,
+                        x: 1,
+                    },
+                    {
+                        src: '/Translate3.png',
+                        alt: 'Translate',
+                        width: smallImageSize,
+                        height: smallImageSize,
+                        x: 1,
+                    },
+                ],
+            },
+            {
+                title: 'BuenProvecho',
+                description: translations('PortafolioBuenProvecho'),
+                logo: '/BuenProvecho.png',
+                images: [
+                    {
+                        src: '/BuenProvecho1.png',
+                        alt: 'BuenProvecho',
+                        width: smallImageSize,
+                        height: smallImageSize,
+                        x: 1,
+                    },
+                    {
+                        src: '/BuenProvecho2.png',
+                        alt: 'BuenProvecho',
+                        width: smallImageSize,
+                        height: smallImageSize,
+                        x: 1,
+                    },
+                    {
+                        src: '/BuenProvecho3.png',
+                        alt: 'BuenProvecho',
+                        width: smallImageSize,
+                        height: smallImageSize,
+                        x: 1,
+                    },
+                    {
+                        src: '/BuenProvecho4.png',
+                        alt: 'BuenProvecho',
+                        width: smallImageSize,
+                        height: smallImageSize,
+                        x: 1,
+                    },
+                ],
+                t: 1,
+            },
+        ];
+    }, [translations, isSmallScreen]);
+
+    // Optimized image click handler
+    const handleImageClick = useCallback((imageSrc: string) => {
+        setExpandedImage((prev) => (prev === imageSrc ? null : imageSrc));
+    }, []);
+
+    // Close expanded image handler
+    const handleCloseExpanded = useCallback(() => {
+        setExpandedImage(null);
+    }, []);
+
+    // Swiper handlers
+    const handleSwiperInit = useCallback((swiper: SwiperType) => {
+        swiperRef.current = swiper;
+    }, []);
+
+    const handleSlideChange = useCallback(() => {
+        setExpandedImage(null);
+    }, []);
+
+    // Render loading state
+    if (isLoading) {
+        return (
+            <section className="flex min-h-screen items-center justify-center bg-[#f0f3f4] dark:bg-[#333333]">
+                <div className="text-center">
+                    <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-b-2 border-gray-900 dark:border-white"></div>
+                    <div className="font-text text-lg dark:text-white">
+                        Cargando traducciones...
+                    </div>
+                </div>
+            </section>
+        );
     }
-    const info = [
-        { title: t('Nightly3'), content: t('Nightly4') },
-        { title: t('Nightly5'), content: t('Nightly6'), s: 1 },
-    ];
-    const info2 = [
-        { title: t('Nightly10'), content: t('Nightly11') },
-        { title: t('Nightly8'), content: t('Nightly9'), s: 1 },
-    ];
-    const porta = [
-        {
-            title: 'Lando',
-            description: t('PortafolioLando'),
-            logo: '/Lando.png',
-            images: [
-                {
-                    src: '/Lando2.png',
-                    alt: 'Lando',
-                    width: 600,
-                    height: 250,
-                    x: 0,
-                },
-                {
-                    src: '/Lando1.png',
-                    alt: 'Lando',
-                    width: 600,
-                    height: 250,
-                    x: 0,
-                },
-            ],
-            s: 1,
-            l: 1,
-        },
-        {
-            title: 'Cleen',
-            description: t('PortafolioCleen'),
-            logo: '/Clee.png',
-            images: [
-                {
-                    src: '/Cleen1.png',
-                    alt: 'cleen',
-                    width: isSmallScreen ? 150 : 250,
-                    height: isSmallScreen ? 150 : 250,
-                    x: 1,
-                },
-                {
-                    src: '/Cleen2.png',
-                    alt: 'cleen',
-                    width: isSmallScreen ? 150 : 250,
-                    height: isSmallScreen ? 150 : 250,
-                    x: 1,
-                },
-                {
-                    src: '/Cleen3.png',
-                    alt: 'cleen',
-                    width: isSmallScreen ? 150 : 250,
-                    height: isSmallScreen ? 150 : 250,
-                    x: 1,
-                },
-                {
-                    src: '/Cleen4.png',
-                    alt: 'cleen',
-                    width: isSmallScreen ? 150 : 250,
-                    height: isSmallScreen ? 150 : 250,
-                    x: 1,
-                },
-            ],
-        },
-        {
-            title: 'Sumiplas',
-            description: t('PortafolioSumiplas'),
-            logo: '/Sumiplas.png',
-            images: [
-                {
-                    src: '/Sumiplas1.png',
-                    alt: 'sumiplas',
-                    width: isSmallScreen ? 150 : 250,
-                    height: isSmallScreen ? 150 : 250,
-                    x: 1,
-                },
-                {
-                    src: '/Sumiplas2.png',
-                    alt: 'sumiplas',
-                    width: isSmallScreen ? 150 : 250,
-                    height: isSmallScreen ? 150 : 250,
-                    x: 1,
-                },
-                {
-                    src: '/Sumiplas3.png',
-                    alt: 'sumiplas',
-                    width: 600,
-                    height: 250,
-                    x: 0,
-                },
-            ],
-            s: 1,
-        },
-        {
-            title: 'Translate3D',
-            description: t('PortafolioTranslate'),
-            logo: '/Translate.png',
-            images: [
-                {
-                    src: '/Translate1.png',
-                    alt: 'Translate',
-                    width: 600,
-                    height: 250,
-                    x: 0,
-                },
-                {
-                    src: '/Translate2.png',
-                    alt: 'Translate',
-                    width: isSmallScreen ? 150 : 250,
-                    height: isSmallScreen ? 150 : 250,
-                    x: 1,
-                },
-                {
-                    src: '/Translate3.png',
-                    alt: 'Translate',
-                    width: isSmallScreen ? 150 : 250,
-                    height: isSmallScreen ? 150 : 250,
-                    x: 1,
-                },
-            ],
-        },
-        {
-            title: 'BuenProvecho',
-            description: t('PortafolioBuenProvecho'),
-            logo: '/BuenProvecho.png',
-            images: [
-                {
-                    src: '/BuenProvecho1.png',
-                    alt: 'BuenProvecho',
-                    width: isSmallScreen ? 150 : 250,
-                    height: isSmallScreen ? 150 : 250,
-                    x: 1,
-                },
-                {
-                    src: '/BuenProvecho2.png',
-                    alt: 'BuenProvecho',
-                    width: isSmallScreen ? 150 : 250,
-                    height: isSmallScreen ? 150 : 250,
-                    x: 1,
-                },
-                {
-                    src: '/BuenProvecho3.png',
-                    alt: 'BuenProvecho',
-                    width: isSmallScreen ? 150 : 250,
-                    height: isSmallScreen ? 150 : 250,
-                    x: 1,
-                },
-                {
-                    src: '/BuenProvecho4.png',
-                    alt: 'BuenProvecho',
-                    width: isSmallScreen ? 150 : 250,
-                    height: isSmallScreen ? 150 : 250,
-                    x: 1,
-                },
-            ],
-            t: 1,
-        },
-    ];
+
+    // Render error state
+    if (error) {
+        return (
+            <section className="flex min-h-screen items-center justify-center bg-[#f0f3f4] dark:bg-[#333333]">
+                <div className="text-center">
+                    <div className="font-text mb-4 text-lg text-red-600 dark:text-red-400">
+                        Error: {error}
+                    </div>
+                    <button
+                        onClick={() => window.location.reload()}
+                        className="rounded bg-blue-500 px-4 py-2 text-white transition-colors hover:bg-blue-600"
+                    >
+                        Reintentar
+                    </button>
+                </div>
+            </section>
+        );
+    }
+
+    // Render main content
+    if (!translations) {
+        return null;
+    }
+
+    // Render info card component
+    const InfoCard: React.FC<{ item: InfoItem; index: number }> = ({
+        item,
+        index,
+    }) => (
+        <div className="flex flex-col items-center px-10 pb-16" key={index}>
+            <motion.div
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={fadeInVariant}
+            >
+                <div className="flex h-[340px] w-[350px] flex-col items-center gap-8 rounded-md bg-slate-50 px-10 py-10 shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-[#212120] hover:text-slate-100 hover:transition-all hover:duration-300 dark:bg-[#252525] dark:hover:bg-slate-200 dark:hover:text-slate-900 sm:w-[450px] md:h-[320px]">
+                    <h2 className="font-title text-center text-2xl font-light tracking-tight">
+                        {item.title}
+                    </h2>
+                    <p className="text-md font-text text-center tracking-wide">
+                        {item.content}
+                    </p>
+                </div>
+            </motion.div>
+        </div>
+    );
+
+    // Render portfolio image component
+    const PortfolioImage: React.FC<{
+        image: PortfolioImage;
+        index: number;
+    }> = ({ image, index }) => {
+        const isExpanded = expandedImage === image.src;
+
+        return (
+            <div key={index} className="">
+                <Image
+                    onClick={() => handleImageClick(image.src)}
+                    className={`cursor-pointer overflow-visible rounded-2xl shadow-lg transition-all duration-300 ${
+                        isExpanded
+                            ? 'fixed inset-0 z-50 h-full w-full bg-black bg-opacity-75 object-contain'
+                            : 'scale-100 hover:scale-105'
+                    }`}
+                    src={image.src}
+                    alt={image.alt}
+                    height={
+                        isExpanded
+                            ? undefined
+                            : image.x === 1
+                              ? isLargeScreen
+                                  ? image.height
+                                  : image.height * 0.9
+                              : image.height
+                    }
+                    width={
+                        isExpanded
+                            ? undefined
+                            : image.x === 1
+                              ? isLargeScreen
+                                  ? image.width
+                                  : image.width * 0.9
+                              : image.width
+                    }
+                    layout={isExpanded ? 'fill' : 'intrinsic'}
+                    objectFit={isExpanded ? 'contain' : 'cover'}
+                />
+                {isExpanded && (
+                    <button
+                        onClick={handleCloseExpanded}
+                        className="fixed right-4 top-4 z-50 rounded-full bg-white p-2"
+                        aria-label="Close expanded image"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="h-6 w-6 text-black"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M6 18L18 6M6 6l12 12"
+                            />
+                        </svg>
+                    </button>
+                )}
+            </div>
+        );
+    };
 
     return (
         <section
             className="flex flex-col bg-[#f0f3f4] py-10 transition-all duration-500 dark:bg-[#333333] dark:text-white"
             id="Nightly"
         >
-            <div className="mx-auto max-w-7xl">
+            <div className="max-w-7xl lg:mx-auto">
+                {/* Header Section */}
                 <div className="flex flex-col items-center justify-center gap-4">
                     <motion.div
                         initial="hidden"
@@ -246,9 +494,10 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                         <Image
                             className="pb-10"
                             src={logoSrc}
-                            alt="logo"
+                            alt="Nightly logo"
                             width={isSmallScreen ? 350 : 500}
                             height={isSmallScreen ? 350 : 500}
+                            priority
                         />
                     </motion.div>
                     <motion.h1
@@ -256,62 +505,27 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                         whileInView="visible"
                         viewport={{ once: true, amount: 0.2 }}
                         variants={fadeInVariant}
-                        className="text-md font-text padx text-center tracking-wider lg:px-[200px]"
+                        className="text-md font-text padx w-full text-center tracking-wider lg:px-[200px]"
                     >
-                        {t('Nightly1')}
+                        {translations('Nightly1')}
                     </motion.h1>
                 </div>
+
+                {/* Info Cards Section */}
                 <div className="flex flex-col items-center justify-center gap-y-8 py-14 lg:flex-row lg:pt-0">
                     <div className="flex min-h-screen flex-col items-center justify-center pb-0">
                         {info.map((item, index) => (
-                            <div
-                                className="flex flex-col items-center px-10 pb-16"
-                                key={index}
-                            >
-                                <motion.div
-                                    initial="hidden"
-                                    whileInView="visible"
-                                    viewport={{ once: true, amount: 0.2 }}
-                                    variants={fadeInVariant}
-                                >
-                                    <div className="flex h-[340px] w-[350px] flex-col items-center gap-8 rounded-md bg-slate-50 px-10 py-10 shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-[#212120] hover:text-slate-100 hover:transition-all hover:duration-300 dark:bg-[#252525] dark:hover:bg-slate-200 dark:hover:text-slate-900 sm:w-[450px] md:h-[320px]">
-                                        <h2 className="font-title text-center text-2xl font-light tracking-tight">
-                                            {item.title}
-                                        </h2>
-                                        <p className="text-md font-text text-center tracking-wide">
-                                            {item.content}
-                                        </p>
-                                    </div>
-                                </motion.div>
-                            </div>
+                            <InfoCard key={index} item={item} index={index} />
                         ))}
                     </div>
                     <div className="-my-10 flex min-h-screen flex-col items-center justify-center lg:pt-[200px]">
                         {info2.map((item, index) => (
-                            <div
-                                className="flex flex-col items-center gap-20 px-10 pb-16"
-                                key={index}
-                            >
-                                <motion.div
-                                    initial="hidden"
-                                    whileInView="visible"
-                                    viewport={{ once: true, amount: 0.2 }}
-                                    variants={fadeInVariant}
-                                >
-                                    <div className="flex h-[340px] w-[350px] flex-col items-center gap-8 rounded-md bg-slate-50 px-10 py-10 shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-[#212120] hover:text-slate-100 hover:transition-all hover:duration-300 dark:bg-[#252525] dark:hover:bg-slate-200 dark:hover:text-slate-900 sm:w-[450px]">
-                                        <h2 className="font-title text-center text-2xl font-light tracking-tight">
-                                            {item.title}
-                                        </h2>
-                                        <p className="text-md font-text text-center tracking-wide">
-                                            {item.content}
-                                        </p>
-                                    </div>
-                                </motion.div>
-                            </div>
+                            <InfoCard key={index} item={item} index={index} />
                         ))}
                     </div>
                 </div>
 
+                {/* Portfolio Section */}
                 <motion.h1
                     initial="hidden"
                     whileInView="visible"
@@ -321,36 +535,36 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                 >
                     Portafolio de nightly
                 </motion.h1>
+
                 <div className="padx overflow-hidden py-10">
                     <Swiper
                         modules={[Autoplay]}
                         autoplay={{ delay: 5000, disableOnInteraction: false }}
                         loop={true}
                         className="mySwiper"
-                        onSwiper={(swiper) => {
-                            swiperRef.current = swiper;
-                        }}
-                        onSlideChange={() => setExpandedImage(null)}
+                        onSwiper={handleSwiperInit}
+                        slidesPerView={1}
+                        centeredSlides={false}
+                        watchOverflow={true}
+                        onSlideChange={handleSlideChange}
                         allowTouchMove={!expandedImage}
                     >
-                        {porta.map((item, index) => (
+                        {portfolioData.map((item, index) => (
                             <SwiperSlide key={index}>
                                 <motion.div
                                     initial="hidden"
                                     whileInView="visible"
                                     viewport={{ amount: 0.2 }}
                                     variants={fadeInVariantRight}
-                                    className="flex flex-col justify-center py-5 lg:px-5"
+                                    className="flex w-full flex-col justify-center py-5 lg:px-5"
                                 >
                                     <div className="flex flex-col justify-between pb-8">
-                                        <div
-                                            className={`flex items-center gap-4 pb-7`}
-                                        >
+                                        <div className="flex items-center gap-4 pb-7">
                                             <Image
                                                 width={item.s ? 39 : 50}
                                                 height={item.s ? 39 : 50}
                                                 src={item.logo}
-                                                alt="logo"
+                                                alt={`${item.title} logo`}
                                             />
                                             <h1 className="font-title items-center text-xl font-extrabold tracking-tighter">
                                                 {item.title}
@@ -363,92 +577,16 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                                             {item.description}
                                         </div>
                                     </div>
-                                    <div className="flex flex-wrap items-center justify-center gap-6 overflow-visible">
-                                        {item.images.map((image, index) => (
-                                            <div key={index} className="">
-                                                <Image
-                                                    onClick={() => {
-                                                        setExpandedImage(
-                                                            (prev) =>
-                                                                prev ===
-                                                                image.src
-                                                                    ? null
-                                                                    : image.src,
-                                                        );
-                                                    }}
-                                                    className={`cursor-pointer overflow-visible rounded-2xl shadow-lg transition-all duration-300 ${
-                                                        expandedImage ===
-                                                        image.src
-                                                            ? 'fixed inset-0 z-50 h-full w-full bg-black bg-opacity-75 object-contain'
-                                                            : 'scale-100 hover:scale-105'
-                                                    }`}
-                                                    src={image.src}
-                                                    alt={image.alt}
-                                                    height={
-                                                        expandedImage ===
-                                                        image.src
-                                                            ? undefined
-                                                            : image.x === 1
-                                                              ? isLargeScreen
-                                                                  ? image.height *
-                                                                    1
-                                                                  : image.height *
-                                                                    0.9
-                                                              : image.height
-                                                    }
-                                                    width={
-                                                        expandedImage ===
-                                                        image.src
-                                                            ? undefined
-                                                            : image.x === 1
-                                                              ? isLargeScreen
-                                                                  ? image.width *
-                                                                    1
-                                                                  : image.width *
-                                                                    0.9
-                                                              : image.width
-                                                    }
-                                                    layout={
-                                                        expandedImage ===
-                                                        image.src
-                                                            ? 'fill'
-                                                            : 'intrinsic'
-                                                    }
-                                                    objectFit={
-                                                        expandedImage ===
-                                                        image.src
-                                                            ? 'contain'
-                                                            : 'cover'
-                                                    }
+                                    <div className="flex w-full flex-wrap items-center justify-center gap-6 overflow-visible px-10 lg:px-0">
+                                        {item.images.map(
+                                            (image, imageIndex) => (
+                                                <PortfolioImage
+                                                    key={imageIndex}
+                                                    image={image}
+                                                    index={imageIndex}
                                                 />
-                                                {expandedImage ===
-                                                    image.src && (
-                                                    <button
-                                                        onClick={() =>
-                                                            setExpandedImage(
-                                                                null,
-                                                            )
-                                                        }
-                                                        className="fixed right-4 top-4 z-50 rounded-full bg-white p-2"
-                                                    >
-                                                        <svg
-                                                            xmlns="http://www.w3.org/2000/svg"
-                                                            className="h-6 w-6 text-black"
-                                                            fill="none"
-                                                            viewBox="0 0 24 24"
-                                                            stroke="currentColor"
-                                                        >
-                                                            <path
-                                                                strokeLinecap="round"
-                                                                strokeLinejoin="round"
-                                                                strokeWidth={2}
-                                                                d="M6 18L18 6M6 6l12 12"
-                                                            />
-                                                        </svg>
-                                                    </button>
-                                                )}
-                                            </div>
-                                        ))}
+                                            ),
+                                        )}
                                     </div>
                                 </motion.div>
                             </SwiperSlide>

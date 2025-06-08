@@ -27,14 +27,10 @@ export default function Home({ params }: HomeProps): JSX.Element {
         fetchLocale();
     }, [params]);
 
-    if (!locale) {
-        return <div>Loading...</div>; // Show a loading state while waiting for locale
-    }
-
     return (
         <main className="w-full">
             <div ref={heroRef}>
-                <Hero params={{ locale }} />
+                <Hero params={{ locale: locale || 'es' }} />
             </div>
             <div ref={portfolioRef}>
                 <Portfolio />
@@ -43,7 +39,7 @@ export default function Home({ params }: HomeProps): JSX.Element {
                 <About />
             </div>
             <div>
-                <Nightly params={{ locale }} />
+                <Nightly params={{ locale: locale || 'es' }} />
                 <Contact />
             </div>
         </main>
