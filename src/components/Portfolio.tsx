@@ -156,13 +156,12 @@ const useWindowWidth = () => {
     return windowWidth;
 };
 
-// Componente para las imágenes de proyecto
 const ProjectImages: React.FC<{
     images: Array<{ src: string; alt: string }>;
     containerRef: React.RefObject<HTMLDivElement>;
     className?: string;
 }> = ({ images, containerRef, className = '' }) => (
-    <div className={`relative lg:h-full lg:overflow-hidden ${className}`}>
+    <div className={`relative lg:h-full ${className}`}>
         <div
             ref={containerRef}
             className="relative z-0 flex flex-col items-center justify-start gap-10 py-5 lg:absolute lg:inset-0"
