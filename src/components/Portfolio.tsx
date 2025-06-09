@@ -20,10 +20,6 @@ interface ScrollTriggerInstance {
     fadeAnimation?: gsap.core.Tween | null;
 }
 
-interface ProjectSectionProps {
-    isDarkMode: boolean;
-}
-
 // Hook personalizado para el manejo de scroll animations
 const useScrollAnimation = (
     sectionRef: React.RefObject<HTMLElement>,
@@ -190,7 +186,7 @@ const ProjectImages: React.FC<{
     </div>
 );
 
-const ProjectSection: React.FC<ProjectSectionProps> = ({ isDarkMode }) => {
+const ProjectSection: React.FC = () => {
     const params = useParams() as { locale: string };
     const t = useTranslations(params.locale);
     const windowWidth = useWindowWidth();
@@ -241,7 +237,7 @@ const ProjectSection: React.FC<ProjectSectionProps> = ({ isDarkMode }) => {
             cancelAnimationFrame(frame);
             utixScrollAnimation.cleanup();
         };
-    }, [isDarkMode, windowWidth, utixScrollAnimation]);
+    }, [windowWidth, utixScrollAnimation]);
 
     useEffect(() => {
         const frame = requestAnimationFrame(nikeScrollAnimation.setupAnimation);
@@ -249,7 +245,7 @@ const ProjectSection: React.FC<ProjectSectionProps> = ({ isDarkMode }) => {
             cancelAnimationFrame(frame);
             nikeScrollAnimation.cleanup();
         };
-    }, [isDarkMode, windowWidth, nikeScrollAnimation]);
+    }, [windowWidth, nikeScrollAnimation]);
 
     return (
         <div className="diagonal-content gap-10">
@@ -345,31 +341,12 @@ const ProjectSection: React.FC<ProjectSectionProps> = ({ isDarkMode }) => {
 };
 
 export default function ProjectsContainer() {
-    const [isDarkMode, setIsDarkMode] = useState(false);
-
-    useEffect(() => {
-        const updateDarkMode = () => {
-            const isDark = document.documentElement.classList.contains('dark');
-            setIsDarkMode(isDark);
-        };
-
-        updateDarkMode();
-
-        const observer = new MutationObserver(updateDarkMode);
-        observer.observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ['class'],
-        });
-
-        return () => observer.disconnect();
-    }, []);
-
     return (
         <div
             className="bg-[#f0f3f4] transition-all duration-500 dark:bg-[#333333]"
             id="portfolio"
         >
-            <ProjectSection isDarkMode={isDarkMode} />
+            <ProjectSection />
         </div>
     );
 }
