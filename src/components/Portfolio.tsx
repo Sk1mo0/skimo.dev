@@ -19,6 +19,10 @@ interface ScrollTriggerInstance {
     animation: gsap.core.Tween | null;
     fadeAnimation?: gsap.core.Tween | null;
 }
+interface ProjectImage {
+    src: string;
+    alt: string;
+}
 
 // Hook personalizado para el manejo de scroll animations
 const useScrollAnimation = (
@@ -153,38 +157,39 @@ const useWindowWidth = () => {
 };
 
 const ProjectImages: React.FC<{
-    images: Array<{ src: string; alt: string }>;
+    images: ProjectImage[];
     containerRef: React.RefObject<HTMLDivElement>;
     className?: string;
-}> = ({ images, containerRef, className = '' }) => (
-    <div className={`relative lg:h-full ${className}`}>
-        <div
-            ref={containerRef}
-            className="relative z-0 flex flex-col items-center justify-start gap-10 py-5 lg:absolute lg:inset-0"
-        >
-            {images.map((image, index) => (
-                <motion.img
-                    key={index}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                    variants={fadeInVariant}
-                    className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
-                    src={image.src}
-                    width={800}
-                    height={800}
-                    alt={image.alt}
-                    style={{
-                        opacity: 0,
-                        maxHeight: '800px',
-                        display: 'block',
-                    }}
-                    draggable={false}
-                />
-            ))}
+}> = ({ images, containerRef, className = '' }) => {
+    return (
+        <div className={`relative lg:h-full ${className}`}>
+            <div
+                ref={containerRef}
+                className="relative z-0 flex flex-col items-center justify-start gap-10 py-5 lg:absolute lg:inset-0"
+            >
+                {images.map((image, index) => (
+                    <motion.img
+                        key={index}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.2 }}
+                        variants={fadeInVariant}
+                        className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
+                        src={image.src}
+                        width={600}
+                        height={400}
+                        alt={image.alt}
+                        style={{
+                            maxHeight: '800px',
+                            display: 'block',
+                        }}
+                        draggable={false}
+                    />
+                ))}
+            </div>
         </div>
-    </div>
-);
+    );
+};
 
 const ProjectSection: React.FC = () => {
     const params = useParams() as { locale: string };
