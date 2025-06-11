@@ -177,7 +177,7 @@ const ProjectImages: React.FC<{
                         className="rounded-xl shadow-2xl transition-transform duration-300 hover:scale-[1.02]"
                         src={image.src}
                         width={600}
-                        height={400}
+                        height={380}
                         alt={image.alt}
                         style={{
                             maxHeight: '800px',

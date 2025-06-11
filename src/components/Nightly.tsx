@@ -525,7 +525,6 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                     </div>
                 </div>
 
-                {/* Portfolio Section */}
                 <motion.h1
                     initial="hidden"
                     whileInView="visible"
