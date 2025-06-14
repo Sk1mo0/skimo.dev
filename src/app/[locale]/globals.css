@@ -87,15 +87,6 @@
     }
 }
 
-.bgaboutWhite {
-    background: linear-gradient(318deg, #dfdfdf, #b0b0b0, #c5c5c5);
-    background-size: 600% 600%;
-
-    -webkit-animation: AnimationName 15s ease infinite;
-    -moz-animation: AnimationName 15s ease infinite;
-    animation: AnimationName 15s ease infinite;
-}
-
 .font-title {
     font-family: 'Roboto', sans-serif;
 }

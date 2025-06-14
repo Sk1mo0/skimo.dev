@@ -61,7 +61,7 @@ const About: React.FC = () => {
 
     return (
         <section
-            className="bgabout dark:bgaboutWhite py-6 text-white"
+            className="bgabout overflow-hidden py-6 text-white"
             id="about-me"
         >
             <div className="mx-auto max-w-7xl">

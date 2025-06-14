@@ -482,9 +482,9 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
             className="flex flex-col bg-[#f0f3f4] py-10 transition-all duration-500 dark:bg-[#333333] dark:text-white"
             id="Nightly"
         >
-            <div className="max-w-7xl lg:mx-auto">
+            <div className="max-w-7xl xl:mx-auto">
                 {/* Header Section */}
-                <div className="justify-cente flex flex-col items-center gap-4">
+                <div className="flex flex-col items-center justify-center gap-4">
                     <motion.div
                         initial="hidden"
                         whileInView="visible"
@@ -512,7 +512,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                 </div>
 
                 {/* Info Cards Section */}
-                <div className="flex flex-col items-center justify-center gap-y-8 py-20 lg:flex-row">
+                <div className="flex flex-col flex-wrap items-center justify-center gap-y-8 py-20 lg:flex-row">
                     <div className="flex flex-col items-center justify-center pb-0">
                         {info.map((item, index) => (
                             <InfoCard key={index} item={item} index={index} />
