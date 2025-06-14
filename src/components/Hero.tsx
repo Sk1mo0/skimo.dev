@@ -52,7 +52,9 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
     }, [animate, scope, imageScope]);
 
     const handleImageHover = () => {
-        setIsHovering(true);
+        if (window.innerWidth >= 1024) {
+            setIsHovering(true);
+        }
         if (hoverTimeoutRef.current) {
             clearTimeout(hoverTimeoutRef.current);
         }
@@ -152,7 +154,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
                 <div className="flex justify-center">
                     <motion.div
                         ref={imageScope}
-                        className="translate-x-12 cursor-pointer opacity-0"
+                        className="translate-x-12 cursor-pointer px-10 opacity-0 lg:px-0"
                         animate={{
                             scale: isPressed ? 0.9 : isHovering ? 1.1 : 1,
                         }}

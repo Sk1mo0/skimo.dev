@@ -172,7 +172,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
     const portfolioData = useMemo((): PortfolioItem[] => {
         if (!translations) return [];
 
-        const smallImageSize = isSmallScreen ? 150 : 250;
+        const smallImageSize = isSmallScreen ? 140 : 250;
         const largeImageWidth = 500;
         const largeImageHeight = 250;
 
@@ -570,7 +570,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                                             </h1>
                                         </div>
                                         <div
-                                            className="font-text flex items-center hyphens-auto break-words pr-10 tracking-wider"
+                                            className="font-text flex items-center justify-center hyphens-auto break-words text-center tracking-wider"
                                             lang="en"
                                         >
                                             {item.description}

@@ -153,7 +153,7 @@ const About: React.FC = () => {
                                     variants={fadeInVariantLeft}
                                     key={index}
                                 >
-                                    <div className="-mx-12 flex flex-col items-center justify-center gap-4 pb-4 transition-transform duration-300 hover:scale-110 hover:cursor-pointer lg:w-full lg:max-w-[200px]">
+                                    <div className="flex flex-col items-center justify-center gap-4 pb-4 transition-transform duration-300 hover:scale-110 hover:cursor-pointer lg:-mx-12 lg:w-full lg:max-w-[200px]">
                                         <Image
                                             src={icon.src}
                                             alt={icon.alt}
@@ -162,7 +162,7 @@ const About: React.FC = () => {
                                             className="opacity-70 brightness-150"
                                             draggable={false}
                                         />
-                                        <p className="w-full max-w-[100px] text-center font-extralight tracking-wide sm:max-w-[200px]">
+                                        <p className="text-center font-extralight tracking-wide">
                                             {icon.label}
                                         </p>
                                     </div>
