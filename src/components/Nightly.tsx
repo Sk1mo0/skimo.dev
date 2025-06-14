@@ -400,7 +400,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                 viewport={{ once: true, amount: 0.2 }}
                 variants={fadeInVariant}
             >
-                <div className="flex h-[340px] w-[350px] flex-col items-center gap-8 rounded-md bg-slate-50 px-10 py-10 shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-[#212120] hover:text-slate-100 hover:transition-all hover:duration-300 dark:bg-[#252525] dark:hover:bg-slate-200 dark:hover:text-slate-900 sm:w-[450px] md:h-[320px]">
+                <div className="flex h-[340px] w-[350px] flex-col items-center gap-8 rounded-md bg-slate-50 px-10 py-10 shadow-lg transition-transform duration-300 hover:transition-all hover:duration-300 dark:bg-[#252525] sm:w-[450px] md:h-[320px] md:hover:scale-105 md:hover:bg-[#212120] md:hover:text-slate-100 md:dark:hover:bg-slate-200 md:dark:hover:text-slate-900">
                     <h2 className="font-title text-center text-2xl font-light tracking-tight">
                         {item.title}
                     </h2>
@@ -518,7 +518,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                             <InfoCard key={index} item={item} index={index} />
                         ))}
                     </div>
-                    <div className="-my-10 flex flex-col items-center justify-center pt-40">
+                    <div className="-my-10 flex flex-col items-center justify-center lg:pt-40">
                         {info2.map((item, index) => (
                             <InfoCard key={index} item={item} index={index} />
                         ))}
