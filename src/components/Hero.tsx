@@ -169,8 +169,8 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
                         <Image
                             src="/HeroImghor.png"
                             alt="Hero"
-                            width={800}
-                            height={800}
+                            width={1000}
+                            height={1000}
                             draggable={false}
                         />
                     </motion.div>
