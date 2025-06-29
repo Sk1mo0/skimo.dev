@@ -165,7 +165,7 @@ const ProjectImages: React.FC<{
         <div className={`relative lg:h-full ${className}`}>
             <div
                 ref={containerRef}
-                className="relative z-0 flex flex-col items-center justify-start gap-10 py-5 lg:absolute lg:inset-0"
+                className="relative z-0 flex flex-col items-center justify-start gap-10 py-5 xl:absolute xl:inset-0"
             >
                 {images.map((image, index) => (
                     <motion.img
@@ -257,10 +257,10 @@ const ProjectSection: React.FC = () => {
             {/* Sección Utix */}
             <section
                 ref={utixSectionRef}
-                className="UtixBg pb-5 lg:relative lg:h-screen lg:overflow-hidden lg:py-0"
+                className="UtixBg pb-5 lg:relative lg:overflow-hidden lg:py-0 xl:h-screen"
             >
-                <div className="padx mx-auto grid max-w-[1440px] grid-cols-1 gap-x-16 break-words lg:h-full lg:grid-cols-2 xl:gap-x-20">
-                    <div className="flex flex-col justify-center overflow-y-auto hyphens-auto py-10 lg:max-h-screen lg:py-0">
+                <div className="padx mx-auto grid max-w-[1440px] grid-cols-1 gap-x-16 break-words lg:grid-cols-2 xl:h-full xl:gap-x-20">
+                    <div className="flex flex-col justify-center overflow-y-auto hyphens-auto py-10 xl:max-h-screen xl:py-0">
                         <motion.div
                             initial="hidden"
                             whileInView="visible"

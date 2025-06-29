@@ -80,7 +80,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
 
     return (
         <section
-            className="padx relative flex h-[110svh] flex-col items-center justify-center bg-cover bg-center bg-no-repeat text-white lg:h-svh lg:px-24"
+            className="padx relative flex h-[70vh] flex-col items-center justify-center bg-cover bg-center bg-no-repeat text-white lg:h-svh lg:px-24"
             style={{ backgroundImage: `url(${backgroundImage})` }}
             id="home"
         >
@@ -151,7 +151,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
                     </motion.div>
                 </div>
                 <div className="hidden pr-10 lg:flex"></div>
-                <div className="flex justify-center">
+                <div className="flex items-center justify-center">
                     <motion.div
                         ref={imageScope}
                         className="translate-x-12 cursor-pointer px-10 opacity-0 lg:px-0"

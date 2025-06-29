@@ -37,6 +37,15 @@
 .mySwiper,
 .swiper-slide,
 .swiper-container {
+    width: 100% !important;
+}
+
+/* Específicamente para el contenedor de Swiper */
+.swiper {
+}
+
+/* Para asegurar que los slides no se salgan */
+.swiper-wrapper {
 }
 
 .hover-float:hover {

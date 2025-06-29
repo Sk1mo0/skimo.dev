@@ -63,8 +63,9 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
     const swiperRef = useRef<SwiperType | null>(null);
 
     // Media queries
-    const isLargeScreen = useMediaQuery('(min-width: 1024px)');
-    const isSmallScreen = useMediaQuery('(max-width: 640px)');
+    const isXLScreen = useMediaQuery('(min-width: 1280px)');
+
+    const isSmallScreen = useMediaQuery('(max-width: 512px)');
 
     const { isDarkMode } = useDarkMode();
 
@@ -172,7 +173,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
     const portfolioData = useMemo((): PortfolioItem[] => {
         if (!translations) return [];
 
-        const smallImageSize = isSmallScreen ? 140 : 250;
+        const smallImageSize = isSmallScreen ? 180 : 250;
         const largeImageWidth = 500;
         const largeImageHeight = 250;
 
@@ -423,7 +424,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
             <div key={index} className="">
                 <Image
                     onClick={() => handleImageClick(image.src)}
-                    className={`cursor-pointer overflow-visible rounded-2xl shadow-lg transition-all duration-300 ${
+                    className={`cursor-pointer rounded-2xl shadow-lg transition-all duration-300 ${
                         isExpanded
                             ? 'fixed inset-0 z-50 h-full w-full bg-black bg-opacity-75 object-contain'
                             : 'scale-100 hover:scale-105'
@@ -434,18 +435,18 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                         isExpanded
                             ? undefined
                             : image.x === 1
-                              ? isLargeScreen
+                              ? isXLScreen
                                   ? image.height
-                                  : image.height * 0.9
+                                  : image.height * 0.8
                               : image.height
                     }
                     width={
                         isExpanded
                             ? undefined
                             : image.x === 1
-                              ? isLargeScreen
+                              ? isXLScreen
                                   ? image.width
-                                  : image.width * 0.9
+                                  : image.width * 0.8
                               : image.width
                     }
                     layout={isExpanded ? 'fill' : 'intrinsic'}
@@ -518,7 +519,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                             <InfoCard key={index} item={item} index={index} />
                         ))}
                     </div>
-                    <div className="-my-10 flex flex-col items-center justify-center lg:pt-40">
+                    <div className="-my-10 flex flex-col items-center justify-center xl:pt-40">
                         {info2.map((item, index) => (
                             <InfoCard key={index} item={item} index={index} />
                         ))}
@@ -541,6 +542,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                         autoplay={{ delay: 5000, disableOnInteraction: false }}
                         loop={true}
                         className="mySwiper"
+                        style={{ overflow: 'hidden' }}
                         onSwiper={handleSwiperInit}
                         slidesPerView={1}
                         centeredSlides={false}
@@ -555,7 +557,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                                     whileInView="visible"
                                     viewport={{ amount: 0.2 }}
                                     variants={fadeInVariantRight}
-                                    className="flex w-full flex-col justify-center py-5 lg:px-5"
+                                    className="flex w-full max-w-full flex-col justify-center py-5 lg:px-5"
                                 >
                                     <div className="flex flex-col justify-between pb-8">
                                         <div className="flex items-center gap-4 pb-7">
@@ -569,6 +571,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                                                 {item.title}
                                             </h1>
                                         </div>
+
                                         <div
                                             className="font-text flex items-center justify-center hyphens-auto break-words text-center tracking-wider"
                                             lang="en"
@@ -576,16 +579,18 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                                             {item.description}
                                         </div>
                                     </div>
-                                    <div className="flex w-full flex-wrap items-center justify-center gap-6 overflow-visible px-10 py-1 md:py-10 lg:px-0 lg:py-0">
-                                        {item.images.map(
-                                            (image, imageIndex) => (
-                                                <PortfolioImage
-                                                    key={imageIndex}
-                                                    image={image}
-                                                    index={imageIndex}
-                                                />
-                                            ),
-                                        )}
+                                    <div className="px-4 py-10 lg:px-0 lg:py-0">
+                                        <div className="flex w-full flex-wrap items-center justify-center gap-6 overflow-visible">
+                                            {item.images.map(
+                                                (image, imageIndex) => (
+                                                    <PortfolioImage
+                                                        key={imageIndex}
+                                                        image={image}
+                                                        index={imageIndex}
+                                                    />
+                                                ),
+                                            )}
+                                        </div>
                                     </div>
                                 </motion.div>
                             </SwiperSlide>

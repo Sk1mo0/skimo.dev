@@ -21,7 +21,7 @@ const Nav: React.FC = () => {
     const [lastScrollY, setLastScrollY] = useState(0);
     const [isVisible, setIsVisible] = useState(true);
     const [items, setItems] = useState<NavItem[]>([]);
-    const isLargeScreen = useMediaQuery('(min-width: 1024px)');
+    const isXLScreen = useMediaQuery('(min-width: 1024px)');
     const params = useParams() as Params;
 
     useEffect(() => {
@@ -85,7 +85,7 @@ const Nav: React.FC = () => {
                         />
                     </li>
 
-                    {isLargeScreen && (
+                    {isXLScreen && (
                         <div className="flex items-center gap-8">
                             {items.map((item, index) => (
                                 <li key={index} className="list-none">
