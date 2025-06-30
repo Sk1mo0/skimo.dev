@@ -84,15 +84,15 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
             style={{ backgroundImage: `url(${backgroundImage})` }}
             id="home"
         >
-            <div className="mx-auto flex max-w-7xl flex-col lg:flex-row">
+            <div className="flex max-w-full flex-col lg:flex-row">
                 <div
                     ref={scope}
                     className="flex -translate-x-12 flex-col justify-center pb-5 align-middle opacity-0 transition-all duration-500 sm:pb-20"
                 >
-                    <h1 className="font-presentation -translate-x-12 font-black tracking-tighter opacity-0 transition-all duration-500 sm:pb-1 sm:text-xl sm:leading-9 md:text-3xl">
+                    <h1 className="font-presentation -translate-x-12 font-black tracking-tighter opacity-0 transition-all duration-500 sm:pb-1 sm:text-xl sm:leading-9 md:text-2xl">
                         {t('header1')}
                     </h1>
-                    <h2 className="font-presentation -translate-x-12 pb-4 text-lg font-[550] tracking-tighter opacity-0 transition-all duration-500 sm:text-xl sm:leading-9 md:text-3xl">
+                    <h2 className="font-presentation -translate-x-12 pb-4 text-lg font-[550] tracking-tighter opacity-0 transition-all duration-500 sm:text-xl sm:leading-9 md:text-2xl">
                         {t('header2')}
                     </h2>
                     <h3 className="font-text -translate-x-12 pb-2 text-sm font-bold tracking-wide opacity-0 transition-all duration-500 sm:text-base sm:leading-7 md:text-lg">
@@ -112,7 +112,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
                             duration: 0.5,
                             ease: 'easeOut',
                         }}
-                        className="flex gap-5"
+                        className="flex items-center justify-center gap-5 sm:items-start sm:justify-normal"
                     >
                         <motion.div
                             initial={{ x: -50, opacity: 0 }}
@@ -129,7 +129,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
                                         rotate: 1,
                                         transition: { duration: 0.2 },
                                     }}
-                                    className="rounded-md border-[1px] border-white px-5 py-1 text-center tracking-tight text-white sm:w-40"
+                                    className="rounded-md border-[1px] border-white px-5 py-2 text-center tracking-tight text-white sm:w-40"
                                 >
                                     Acerca de mí
                                 </motion.button>
@@ -154,7 +154,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
                 <div className="flex items-center justify-center">
                     <motion.div
                         ref={imageScope}
-                        className="translate-x-12 cursor-pointer px-10 opacity-0 lg:px-0"
+                        className="min-w-[400px] max-w-xl translate-x-12 cursor-pointer px-10 opacity-0 lg:min-w-[420px] lg:px-0 xl:min-w-[500px]"
                         animate={{
                             scale: isPressed ? 0.9 : isHovering ? 1.1 : 1,
                         }}
@@ -178,7 +178,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
             </div>
 
             <div className="padx absolute hidden lg:bottom-5 lg:right-5 lg:block">
-                <p className="text-white">Version 0.70</p>
+                <p className="text-white">Version 0.90</p>
                 <p>© 2025 Skimo.dev</p>
             </div>
             <div className="padx absolute bottom-5 left-1/2 -translate-x-1/2">
