@@ -87,21 +87,21 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
             <div className="flex max-w-full flex-col lg:flex-row">
                 <div
                     ref={scope}
-                    className="flex -translate-x-12 flex-col justify-center pb-5 align-middle opacity-0 transition-all duration-500 sm:pb-20"
+                    className="flex flex-col justify-center pb-5 align-middle opacity-0 transition-all duration-500 sm:pb-20"
                 >
-                    <h1 className="font-presentation -translate-x-12 font-black tracking-tighter opacity-0 transition-all duration-500 sm:pb-1 sm:text-xl sm:leading-9 md:text-2xl">
+                    <h1 className="font-presentation font-black tracking-tighter opacity-0 transition-all duration-500 sm:pb-1 sm:text-xl sm:leading-9 md:text-2xl">
                         {t('header1')}
                     </h1>
-                    <h2 className="font-presentation -translate-x-12 pb-4 text-lg font-[550] tracking-tighter opacity-0 transition-all duration-500 sm:text-xl sm:leading-9 md:text-2xl">
+                    <h2 className="font-presentation pb-4 text-lg font-[550] tracking-tighter opacity-0 transition-all duration-500 sm:text-xl sm:leading-9 md:text-2xl">
                         {t('header2')}
                     </h2>
-                    <h3 className="font-text -translate-x-12 pb-2 text-sm font-bold tracking-wide opacity-0 transition-all duration-500 sm:text-base sm:leading-7 md:text-lg">
+                    <h3 className="font-text pb-2 text-sm font-bold tracking-wide opacity-0 transition-all duration-500 sm:text-base sm:leading-7 md:text-lg">
                         {t('header3')}
                     </h3>
-                    <h3 className="font-text text-md -translate-x-12 pb-1 text-sm tracking-wider opacity-0 transition-all duration-500 sm:text-base sm:leading-7 md:text-lg">
+                    <h3 className="font-text text-md pb-1 text-sm tracking-wider opacity-0 transition-all duration-500 sm:text-base sm:leading-7 md:text-lg">
                         {t('header4')}
                     </h3>
-                    <h3 className="font-text text-md sm:text -base-translate-x-12 pb-5 text-sm tracking-wider opacity-0 transition-all duration-500 md:text-lg">
+                    <h3 className="font-text text-md sm:text pb-5 text-sm tracking-wider opacity-0 transition-all duration-500 md:text-lg">
                         {t('header5')}
                     </h3>
                     <motion.div
