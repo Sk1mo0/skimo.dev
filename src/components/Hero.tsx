@@ -87,21 +87,21 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
             <div className="mx-auto flex max-w-7xl flex-col lg:flex-row">
                 <div
                     ref={scope}
-                    className="flex -translate-x-12 flex-col justify-center pb-20 align-middle opacity-0 transition-all duration-500"
+                    className="flex -translate-x-12 flex-col justify-center pb-5 align-middle opacity-0 transition-all duration-500 sm:pb-20"
                 >
-                    <h1 className="font-presentation -translate-x-12 pb-1 font-black leading-9 tracking-tighter opacity-0 transition-all duration-500 sm:text-2xl md:text-3xl">
+                    <h1 className="font-presentation -translate-x-12 font-black tracking-tighter opacity-0 transition-all duration-500 sm:pb-1 sm:text-xl sm:leading-9 md:text-3xl">
                         {t('header1')}
                     </h1>
-                    <h2 className="font-presentation -translate-x-12 pb-4 text-2xl font-[550] leading-9 tracking-tighter opacity-0 transition-all duration-500 md:text-3xl">
+                    <h2 className="font-presentation -translate-x-12 pb-4 text-lg font-[550] tracking-tighter opacity-0 transition-all duration-500 sm:text-xl sm:leading-9 md:text-3xl">
                         {t('header2')}
                     </h2>
-                    <h3 className="font-text text-md -translate-x-12 pb-1 font-bold leading-7 tracking-wide opacity-0 transition-all duration-500 md:text-lg">
+                    <h3 className="font-text -translate-x-12 pb-2 text-sm font-bold tracking-wide opacity-0 transition-all duration-500 sm:text-base sm:leading-7 md:text-lg">
                         {t('header3')}
                     </h3>
-                    <h3 className="font-text text-md -translate-x-12 pb-1 leading-7 tracking-wider opacity-0 transition-all duration-500 md:text-lg">
+                    <h3 className="font-text text-md -translate-x-12 pb-1 text-sm tracking-wider opacity-0 transition-all duration-500 sm:text-base sm:leading-7 md:text-lg">
                         {t('header4')}
                     </h3>
-                    <h3 className="font-text text-md -translate-x-12 pb-5 tracking-wider opacity-0 transition-all duration-500 md:text-lg">
+                    <h3 className="font-text text-md sm:text -base-translate-x-12 pb-5 text-sm tracking-wider opacity-0 transition-all duration-500 md:text-lg">
                         {t('header5')}
                     </h3>
                     <motion.div
@@ -129,7 +129,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
                                         rotate: 1,
                                         transition: { duration: 0.2 },
                                     }}
-                                    className="w-40 rounded-md border-[1px] border-white px-5 py-1 text-center tracking-tight text-white"
+                                    className="rounded-md border-[1px] border-white px-5 py-1 text-center tracking-tight text-white sm:w-40"
                                 >
                                     Acerca de mí
                                 </motion.button>
@@ -142,7 +142,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
                                 transition={{ duration: 0.1, ease: 'easeOut' }}
                             >
                                 <a href="#contact">
-                                    <button className="w-40 rounded-md bg-slate-100 px-6 py-2 font-medium tracking-tight text-black shadow-[3px_3px_1px_black] shadow-slate-400 transition-transform duration-150 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none active:scale-90">
+                                    <button className="rounded-md bg-slate-100 px-6 py-2 font-medium tracking-tight text-black shadow-[3px_3px_1px_black] shadow-slate-400 transition-transform duration-150 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none active:scale-90 sm:w-40">
                                         Contáctame
                                     </button>
                                 </a>
