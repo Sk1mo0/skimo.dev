@@ -80,7 +80,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
 
     return (
         <section
-            className="padx relative flex h-[70vh] flex-col items-center justify-center bg-cover bg-center bg-no-repeat text-white lg:h-svh lg:px-24"
+            className="padx sm:[100vh] relative flex h-[100vh] flex-col items-center justify-center bg-cover bg-center bg-no-repeat text-white lg:h-svh lg:px-24"
             style={{ backgroundImage: `url(${backgroundImage})` }}
             id="home"
         >
@@ -89,10 +89,10 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
                     ref={scope}
                     className="flex -translate-x-12 flex-col justify-center pb-20 align-middle opacity-0 transition-all duration-500"
                 >
-                    <h1 className="font-presentation -translate-x-12 pb-1 text-2xl font-black leading-9 tracking-tighter opacity-0 transition-all duration-500 md:text-3xl">
+                    <h1 className="font-presentation -translate-x-12 pb-1 font-black leading-9 tracking-tighter opacity-0 transition-all duration-500 sm:text-2xl md:text-3xl">
                         {t('header1')}
                     </h1>
-                    <h2 className="font-presentation md:xt-3xl -translate-x-12 pb-4 text-2xl font-[550] leading-9 tracking-tighter opacity-0 transition-all duration-500">
+                    <h2 className="font-presentation -translate-x-12 pb-4 text-2xl font-[550] leading-9 tracking-tighter opacity-0 transition-all duration-500 md:text-3xl">
                         {t('header2')}
                     </h2>
                     <h3 className="font-text text-md -translate-x-12 pb-1 font-bold leading-7 tracking-wide opacity-0 transition-all duration-500 md:text-lg">
