@@ -279,7 +279,7 @@ const ProjectSection: React.FC = () => {
                             />
                         </motion.div>
 
-                        <div className="font-text z-10 flex flex-col tracking-wider text-white">
+                        <div className="font-text z-10 flex flex-col text-sm tracking-wider text-white sm:text-base">
                             {['portfolioU1', 'portfolioU2', 'portfolioU3'].map(
                                 (key, index) => (
                                     <motion.p
@@ -309,7 +309,7 @@ const ProjectSection: React.FC = () => {
                 className="NikeBg bg-slate-100 pt-10 lg:relative lg:h-screen lg:overflow-hidden lg:pt-0"
             >
                 <div className="padx mx-auto grid max-w-[1440px] grid-cols-1 gap-x-16 hyphens-auto lg:h-full lg:grid-cols-2 xl:gap-x-20">
-                    <div className="z-10 flex max-h-screen flex-col justify-center overflow-y-auto lg:order-last">
+                    <div className="sm: z-10 flex max-h-screen flex-col justify-center overflow-y-auto lg:order-last">
                         <motion.img
                             initial="hidden"
                             whileInView="visible"
@@ -322,7 +322,7 @@ const ProjectSection: React.FC = () => {
                             height={29}
                             draggable={false}
                         />
-                        <div className="font-text tracking-wider text-black">
+                        <div className="font-text text-sm tracking-wider text-black sm:text-base">
                             <motion.p
                                 initial="hidden"
                                 whileInView="visible"

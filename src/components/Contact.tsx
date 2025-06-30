@@ -44,7 +44,7 @@ const Contact: React.FC = () => {
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
                     variants={fadeInVariant}
-                    className="padx font-title pb-2 text-2xl font-bold tracking-tight"
+                    className="padx font-title pb-2 text-xl font-bold tracking-tight sm:text-2xl"
                 >
                     Contacto
                 </motion.h1>
@@ -59,7 +59,7 @@ const Contact: React.FC = () => {
                     <div className="flex flex-col gap-5">
                         <div>
                             <input
-                                className="font-text w-full rounded-md px-3 py-2 tracking-wide shadow-[3px_3px_1px_#e8e8e8,-3px_-3px_1px_#eaeeef] dark:bg-[#535353] dark:text-slate-100 dark:shadow-[3px_3px_1px_#595959,-3px_-3px_1px_#535353]"
+                                className="font-text w-full rounded-md px-3 py-2 text-sm tracking-wide shadow-[3px_3px_1px_#e8e8e8,-3px_-3px_1px_#eaeeef] dark:bg-[#535353] dark:text-slate-100 dark:shadow-[3px_3px_1px_#595959,-3px_-3px_1px_#535353] sm:text-base"
                                 type="text"
                                 placeholder="Nombre"
                                 //onChange={(e) => setName(e.target.value)}
@@ -67,7 +67,7 @@ const Contact: React.FC = () => {
                         </div>
                         <div>
                             <input
-                                className="font-text w-full rounded-md px-3 py-2 tracking-wide shadow-[3px_3px_1px_#e8e8e8,-3px_-3px_1px_#eaeeef] dark:bg-[#535353] dark:text-slate-100 dark:shadow-[3px_3px_1px_#595959,-3px_-3px_1px_#535353]"
+                                className="font-text w-full rounded-md px-3 py-2 text-sm tracking-wide shadow-[3px_3px_1px_#e8e8e8,-3px_-3px_1px_#eaeeef] dark:bg-[#535353] dark:text-slate-100 dark:shadow-[3px_3px_1px_#595959,-3px_-3px_1px_#535353] sm:text-base"
                                 type="text"
                                 placeholder="Email"
                                 //onChange={(e) => setEmail(e.target.value)}
@@ -75,7 +75,7 @@ const Contact: React.FC = () => {
                         </div>
                         <div>
                             <input
-                                className="font-text w-full rounded-md px-3 py-2 tracking-wide shadow-[3px_3px_1px_#e8e8e8,-3px_-3px_1px_#eaeeef] dark:bg-[#535353] dark:text-slate-100 dark:shadow-[3px_3px_1px_#595959,-3px_-3px_1px_#535353]"
+                                className="font-text w-full rounded-md px-3 py-2 text-sm tracking-wide shadow-[3px_3px_1px_#e8e8e8,-3px_-3px_1px_#eaeeef] dark:bg-[#535353] dark:text-slate-100 dark:shadow-[3px_3px_1px_#595959,-3px_-3px_1px_#535353] sm:text-base"
                                 type="text"
                                 placeholder="Asunto"
                                 //onChange={(e) => setSubject(e.target.value)}
@@ -84,7 +84,7 @@ const Contact: React.FC = () => {
                     </div>
                     <div className="h-[160px]">
                         <textarea
-                            className="h-full w-full resize-none rounded-md px-3 py-2 text-slate-900 shadow-[3px_3px_1px_#e8e8e8,-3px_-3px_1px_#eaeeef] dark:bg-[#535353] dark:text-slate-100 dark:shadow-[3px_3px_1px_#595959,-3px_-3px_1px_#535353]"
+                            className="h-full w-full resize-none rounded-md px-3 py-2 text-sm text-slate-900 shadow-[3px_3px_1px_#e8e8e8,-3px_-3px_1px_#eaeeef] dark:bg-[#535353] dark:text-slate-100 dark:shadow-[3px_3px_1px_#595959,-3px_-3px_1px_#535353] sm:text-base"
                             placeholder="Escribe tu mensaje aquí..."
                             //onChange={(e) => setMessage(e.target.value)}
                         ></textarea>
@@ -93,7 +93,7 @@ const Contact: React.FC = () => {
 
                 <div className="padx flex justify-end">
                     <button
-                        className="h-10 w-40 items-end rounded-md bg-slate-100 px-6 py-2 font-medium tracking-tight text-black shadow-[3px_3px_1px_black] shadow-slate-400 transition-transform duration-150 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none active:scale-90 sm:justify-self-end md:justify-self-center lg:justify-self-end"
+                        className="h-10 w-20 items-end rounded-md bg-slate-100 px-6 py-2 text-sm font-medium tracking-tight text-black shadow-[3px_3px_1px_black] shadow-slate-400 transition-transform duration-150 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none active:scale-90 sm:w-40 sm:justify-self-end sm:text-base md:justify-self-center lg:justify-self-end"
                         //onClick={x}
                     >
                         Enviar

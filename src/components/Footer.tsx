@@ -45,7 +45,7 @@ const Footer: React.FC = () => {
                             height={70}
                             className="object-contain"
                         />
-                        <h1 className="font-title text-3xl text-white">
+                        <h1 className="font-title pt-3 text-3xl text-white">
                             Skimo.dev
                         </h1>
                     </div>
@@ -85,7 +85,7 @@ const Footer: React.FC = () => {
                 {navItems.map((item, index) => (
                     <div
                         key={index}
-                        className="flex flex-col items-center justify-center gap-4 transition-transform duration-300 hover:scale-110"
+                        className="flex flex-col items-center justify-center transition-transform duration-300 hover:scale-110 sm:gap-4"
                     >
                         <a
                             href={item.href}

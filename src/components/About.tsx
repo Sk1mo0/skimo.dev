@@ -68,7 +68,7 @@ const About: React.FC = () => {
                 <div className="padx grid grid-cols-1 gap-4 pb-16 md:grid-cols-2">
                     <div>
                         <motion.h1
-                            className="font-title pb-16 text-2xl font-bold tracking-tighter"
+                            className="font-title pb-16 text-xl font-bold tracking-tighter sm:text-2xl"
                             variants={fadeInVariant}
                             initial="hidden"
                             whileInView="visible"
@@ -77,7 +77,7 @@ const About: React.FC = () => {
                             {t('AboutTitle')}
                         </motion.h1>
                         <motion.p
-                            className="font-text hyphens-auto break-words pb-3 tracking-wider"
+                            className="font-text hyphens-auto break-words pb-3 text-sm tracking-wider sm:text-base"
                             variants={fadeInVariantLeft}
                             initial="hidden"
                             whileInView="visible"
@@ -86,7 +86,7 @@ const About: React.FC = () => {
                             {t('About1')}
                         </motion.p>
                         <motion.p
-                            className="font-text hyphens-auto break-words pb-3 tracking-wider"
+                            className="font-text hyphens-auto break-words pb-3 text-sm tracking-wider sm:text-base"
                             variants={fadeInVariantLeft}
                             initial="hidden"
                             whileInView="visible"
@@ -123,7 +123,7 @@ const About: React.FC = () => {
                                             className="aspect-square opacity-60 brightness-95 grayscale filter"
                                             draggable={false}
                                         />
-                                        <p className="w-full max-w-[100px] text-center font-extralight tracking-wide sm:max-w-[200px]">
+                                        <p className="w-full max-w-[100px] text-center text-sm font-extralight tracking-wide sm:max-w-[200px] sm:text-base">
                                             {icon.label}
                                         </p>
                                     </div>
@@ -134,7 +134,7 @@ const About: React.FC = () => {
                 </div>
                 <div className="padx">
                     <motion.h1
-                        className="font-title pb-16 text-2xl font-light"
+                        className="font-title pb-16 text-xl font-light sm:text-2xl"
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: true, amount: 0.2 }}
@@ -162,7 +162,7 @@ const About: React.FC = () => {
                                             className="opacity-70 brightness-150"
                                             draggable={false}
                                         />
-                                        <p className="text-center font-extralight tracking-wide">
+                                        <p className="text-center text-sm font-extralight tracking-wide sm:text-base">
                                             {icon.label}
                                         </p>
                                     </div>
@@ -171,7 +171,7 @@ const About: React.FC = () => {
                         </div>
                         <div className="order-1 flex flex-col pb-4 md:order-2 md:pl-8">
                             <motion.p
-                                className="font-text pb-3 tracking-wider"
+                                className="font-text pb-3 text-sm tracking-wider sm:text-base"
                                 initial="hidden"
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
@@ -184,7 +184,7 @@ const About: React.FC = () => {
                                 whileInView="visible"
                                 viewport={{ once: true, amount: 0.2 }}
                                 variants={fadeInVariantRight}
-                                className="font-text pb-3 tracking-wider"
+                                className="font-text pb-3 text-sm tracking-wider sm:text-base"
                             >
                                 {t('About5')}
                             </motion.p>
@@ -197,7 +197,7 @@ const About: React.FC = () => {
                         whileInView="visible"
                         viewport={{ once: true, amount: 0.2 }}
                         variants={fadeInVariant}
-                        className="font-text pb-3 tracking-wider"
+                        className="font-text pb-3 text-sm tracking-wider sm:text-base"
                     >
                         {t('About6')}
                     </motion.p>
@@ -206,7 +206,7 @@ const About: React.FC = () => {
                         whileInView="visible"
                         viewport={{ once: true, amount: 0.2 }}
                         variants={fadeInVariant}
-                        className="font-text pb-3 tracking-wider"
+                        className="font-text pb-3 text-sm tracking-wider sm:text-base"
                     >
                         {t('About7')}
                     </motion.p>

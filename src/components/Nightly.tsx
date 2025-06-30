@@ -402,10 +402,10 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                 variants={fadeInVariant}
             >
                 <div className="flex flex-col items-center gap-8 rounded-md bg-slate-50 px-10 py-10 shadow-lg transition-transform duration-300 hover:transition-all hover:duration-300 dark:bg-[#252525] sm:h-[340px] sm:w-[450px] xl:h-[320px] xl:hover:scale-105 xl:hover:bg-[#212120] xl:hover:text-slate-100 xl:dark:hover:bg-slate-200 xl:dark:hover:text-slate-900">
-                    <h2 className="font-title text-center text-2xl font-light tracking-tight">
+                    <h2 className="font-title text-center text-xl font-light tracking-tight sm:text-2xl">
                         {item.title}
                     </h2>
-                    <p className="text-md font-text text-center tracking-wide">
+                    <p className="font-text text-center text-sm tracking-wide sm:text-base">
                         {item.content}
                     </p>
                 </div>
@@ -506,7 +506,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                         whileInView="visible"
                         viewport={{ once: true, amount: 0.2 }}
                         variants={fadeInVariant}
-                        className="text-md font-text padx w-full text-center tracking-wider lg:px-[200px]"
+                        className="font-text padx w-full text-center text-sm tracking-wider sm:text-base lg:px-[200px]"
                     >
                         {translations('Nightly1')}
                     </motion.h1>
@@ -531,7 +531,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
                     variants={fadeInVariant}
-                    className="font-title padx text-2xl font-light tracking-tight"
+                    className="font-title padx text-xl font-light tracking-tight sm:text-2xl"
                 >
                     Portafolio de nightly
                 </motion.h1>
@@ -567,13 +567,13 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                                                 src={item.logo}
                                                 alt={`${item.title} logo`}
                                             />
-                                            <h1 className="font-title items-center text-xl font-extrabold tracking-tighter">
+                                            <h1 className="font-title items-center font-extrabold tracking-tighter sm:text-xl">
                                                 {item.title}
                                             </h1>
                                         </div>
 
                                         <div
-                                            className="font-text flex items-center justify-center hyphens-auto break-words text-center tracking-wider"
+                                            className="font-text flex items-center justify-center hyphens-auto break-words text-center text-sm tracking-wider sm:text-base"
                                             lang="en"
                                         >
                                             {item.description}
