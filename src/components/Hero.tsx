@@ -84,7 +84,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
             style={{ backgroundImage: `url(${backgroundImage})` }}
             id="home"
         >
-            <div className="flex max-w-full flex-col lg:flex-row">
+            <div className="flex max-w-7xl flex-col lg:flex-row">
                 <div
                     ref={scope}
                     className="flex flex-col justify-center pb-5 align-middle opacity-0 transition-all duration-500 sm:pb-20"

@@ -173,9 +173,10 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
     const portfolioData = useMemo((): PortfolioItem[] => {
         if (!translations) return [];
 
-        const smallImageSize = isSmallScreen ? 180 : 250;
-        const largeImageWidth = 500;
-        const largeImageHeight = 250;
+        const smallImageHeight = isSmallScreen ? 220 : 300;
+        const smallImageWidth = isSmallScreen ? 170 : 250;
+        const largeImageWidth = isXLScreen ? 500 : 450;
+        const largeImageHeight = isXLScreen ? 250 : 200;
 
         return [
             {
@@ -209,29 +210,29 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                     {
                         src: '/Cleen1.png',
                         alt: 'cleen',
-                        width: smallImageSize,
-                        height: smallImageSize,
+                        width: smallImageWidth,
+                        height: smallImageHeight,
                         x: 1,
                     },
                     {
                         src: '/Cleen2.png',
                         alt: 'cleen',
-                        width: smallImageSize,
-                        height: smallImageSize,
+                        width: smallImageWidth,
+                        height: smallImageHeight,
                         x: 1,
                     },
                     {
                         src: '/Cleen3.png',
                         alt: 'cleen',
-                        width: smallImageSize,
-                        height: smallImageSize,
+                        width: smallImageWidth,
+                        height: smallImageHeight,
                         x: 1,
                     },
                     {
                         src: '/Cleen4.png',
                         alt: 'cleen',
-                        width: smallImageSize,
-                        height: smallImageSize,
+                        width: smallImageWidth,
+                        height: smallImageHeight,
                         x: 1,
                     },
                 ],
@@ -244,15 +245,15 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                     {
                         src: '/Sumiplas1.png',
                         alt: 'sumiplas',
-                        width: smallImageSize,
-                        height: smallImageSize,
+                        width: smallImageWidth,
+                        height: smallImageHeight,
                         x: 1,
                     },
                     {
                         src: '/Sumiplas2.png',
                         alt: 'sumiplas',
-                        width: smallImageSize,
-                        height: smallImageSize,
+                        width: smallImageWidth,
+                        height: smallImageHeight,
                         x: 1,
                     },
                     {
@@ -280,15 +281,15 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                     {
                         src: '/Translate2.png',
                         alt: 'Translate',
-                        width: smallImageSize,
-                        height: smallImageSize,
+                        width: smallImageWidth,
+                        height: smallImageHeight,
                         x: 1,
                     },
                     {
                         src: '/Translate3.png',
                         alt: 'Translate',
-                        width: smallImageSize,
-                        height: smallImageSize,
+                        width: smallImageWidth,
+                        height: smallImageHeight,
                         x: 1,
                     },
                 ],
@@ -301,29 +302,29 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                     {
                         src: '/BuenProvecho1.png',
                         alt: 'BuenProvecho',
-                        width: smallImageSize,
-                        height: smallImageSize,
+                        width: smallImageWidth,
+                        height: smallImageHeight,
                         x: 1,
                     },
                     {
                         src: '/BuenProvecho2.png',
                         alt: 'BuenProvecho',
-                        width: smallImageSize,
-                        height: smallImageSize,
+                        width: smallImageWidth,
+                        height: smallImageHeight,
                         x: 1,
                     },
                     {
                         src: '/BuenProvecho3.png',
                         alt: 'BuenProvecho',
-                        width: smallImageSize,
-                        height: smallImageSize,
+                        width: smallImageWidth,
+                        height: smallImageHeight,
                         x: 1,
                     },
                     {
                         src: '/BuenProvecho4.png',
                         alt: 'BuenProvecho',
-                        width: smallImageSize,
-                        height: smallImageSize,
+                        width: smallImageWidth,
+                        height: smallImageHeight,
                         x: 1,
                     },
                 ],
@@ -348,8 +349,10 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
     }, []);
 
     const handleSlideChange = useCallback(() => {
-        setExpandedImage(null);
-    }, []);
+        if (!expandedImage) {
+            setExpandedImage(null);
+        }
+    }, [expandedImage]);
 
     // Render loading state
     if (isLoading) {
@@ -422,58 +425,69 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
 
         return (
             <div key={index} className="">
+                {isExpanded && (
+                    // Overlay de fondo
+                    <div
+                        className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75 p-4"
+                        onClick={handleCloseExpanded}
+                    >
+                        <div
+                            className="relative max-h-[70vh] max-w-full"
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            <Image
+                                src={image.src}
+                                alt={image.alt}
+                                width={image.width}
+                                height={image.height}
+                                className="max-h-[70vh] min-h-[50vh] w-auto object-contain"
+                                style={{ maxHeight: '70vh', width: 'auto' }}
+                            />
+                            <button
+                                onClick={handleCloseExpanded}
+                                className="absolute -right-4 -top-4 rounded-full bg-white p-3 shadow-lg hover:bg-gray-100"
+                                aria-label="Close expanded image"
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    className="h-6 w-6 text-black"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={2}
+                                        d="M6 18L18 6M6 6l12 12"
+                                    />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                )}
+
                 <Image
                     onClick={() => handleImageClick(image.src)}
-                    className={`cursor-pointer rounded-2xl shadow-lg transition-all duration-300 ${
-                        isExpanded
-                            ? 'fixed inset-0 z-50 h-full w-full bg-black bg-opacity-75 object-contain'
-                            : 'scale-100 hover:scale-105'
-                    }`}
+                    className="scale-100 cursor-pointer rounded-2xl shadow-lg transition-all duration-300 hover:scale-105"
                     src={image.src}
                     alt={image.alt}
                     height={
-                        isExpanded
-                            ? undefined
-                            : image.x === 1
-                              ? isXLScreen
-                                  ? image.height
-                                  : image.height * 0.8
-                              : image.height
+                        image.x === 1
+                            ? isXLScreen
+                                ? image.height
+                                : image.height * 0.8
+                            : image.height
                     }
                     width={
-                        isExpanded
-                            ? undefined
-                            : image.x === 1
-                              ? isXLScreen
-                                  ? image.width
-                                  : image.width * 0.8
-                              : image.width
+                        image.x === 1
+                            ? isXLScreen
+                                ? image.width
+                                : image.width * 0.8
+                            : image.width
                     }
-                    layout={isExpanded ? 'fill' : 'intrinsic'}
-                    objectFit={isExpanded ? 'contain' : 'cover'}
+                    style={{ objectFit: 'cover' }}
                 />
-                {isExpanded && (
-                    <button
-                        onClick={handleCloseExpanded}
-                        className="fixed right-4 top-4 z-50 rounded-full bg-white p-2"
-                        aria-label="Close expanded image"
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="h-6 w-6 text-black"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M6 18L18 6M6 6l12 12"
-                            />
-                        </svg>
-                    </button>
-                )}
             </div>
         );
     };
@@ -539,7 +553,14 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                 <div className="padx overflow-hidden py-10">
                     <Swiper
                         modules={[Autoplay]}
-                        autoplay={{ delay: 5000, disableOnInteraction: false }}
+                        autoplay={
+                            expandedImage
+                                ? false
+                                : { delay: 5000, disableOnInteraction: false }
+                        }
+                        allowTouchMove={!expandedImage}
+                        allowSlideNext={!expandedImage}
+                        allowSlidePrev={!expandedImage}
                         loop={true}
                         className="mySwiper"
                         style={{ overflow: 'hidden' }}
@@ -548,7 +569,6 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                         centeredSlides={false}
                         watchOverflow={true}
                         onSlideChange={handleSlideChange}
-                        allowTouchMove={!expandedImage}
                     >
                         {portfolioData.map((item, index) => (
                             <SwiperSlide key={index}>
