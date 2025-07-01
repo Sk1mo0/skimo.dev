@@ -84,7 +84,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
             style={{ backgroundImage: `url(${backgroundImage})` }}
             id="home"
         >
-            <div className="flex max-w-7xl flex-col lg:flex-row">
+            <div className="flex max-w-full flex-col lg:flex-row lg:gap-7">
                 <div
                     ref={scope}
                     className="flex flex-col justify-center pb-5 align-middle opacity-0 transition-all duration-500 sm:pb-20"
@@ -150,11 +150,11 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
                         </div>
                     </motion.div>
                 </div>
-                <div className="hidden pr-10 lg:flex"></div>
+
                 <div className="flex items-center justify-center">
                     <motion.div
                         ref={imageScope}
-                        className="min-w-[400px] max-w-xl translate-x-12 cursor-pointer px-10 opacity-0 lg:min-w-[420px] lg:px-0 xl:min-w-[500px]"
+                        className="min-w-[350px] max-w-xl translate-x-12 cursor-pointer px-10 opacity-0 sm:min-w-[400px] lg:min-w-[420px] lg:px-0 xl:min-w-[500px]"
                         animate={{
                             scale: isPressed ? 0.9 : isHovering ? 1.1 : 1,
                         }}
@@ -178,7 +178,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
             </div>
 
             <div className="padx absolute hidden lg:bottom-5 lg:right-5 lg:block">
-                <p className="text-white">Version 1.0</p>
+                <p className="text-white">Version 0.90</p>
                 <p>© 2025 Skimo.dev</p>
             </div>
             <div className="padx absolute bottom-5 left-1/2 -translate-x-1/2">

@@ -494,7 +494,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
 
     return (
         <section
-            className="flex flex-col bg-[#f0f3f4] py-10 transition-all duration-500 dark:bg-[#333333] dark:text-white"
+            className="flex max-w-full flex-col bg-[#f0f3f4] py-10 transition-all duration-500 dark:bg-[#333333] dark:text-white"
             id="Nightly"
         >
             <div className="max-w-7xl xl:mx-auto">
