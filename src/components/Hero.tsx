@@ -6,6 +6,7 @@ import '../app/[locale]/globals.css';
 import Image from 'next/image';
 import { useAnimate, stagger, AnimationSequence, motion } from 'framer-motion';
 import { fadeInVariant } from './Animations';
+import useMediaQuery from '../../useMediaQuery';
 
 interface HeroProps {
     params: {
@@ -22,6 +23,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
     const [backgroundImage, setBackgroundImage] = useState<string>('');
     const [isHovering, setIsHovering] = useState(false);
     const [isPressed, setIsPressed] = useState(false);
+    const isXLScreen = useMediaQuery('(min-width: 1024px)');
     const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
     useEffect(() => {
@@ -53,7 +55,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
 
     const handleImageHover = () => {
         if (window.innerWidth >= 1024) {
-            setIsHovering(true);
+            if (isXLScreen) setIsHovering(true);
         }
         if (hoverTimeoutRef.current) {
             clearTimeout(hoverTimeoutRef.current);
@@ -71,7 +73,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
     };
 
     const handleImagePress = () => {
-        setIsPressed(true);
+        if (isXLScreen) setIsPressed(true);
     };
 
     const handleImageRelease = () => {
@@ -87,7 +89,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
             <div className="flex max-w-full flex-col lg:flex-row lg:gap-7">
                 <div
                     ref={scope}
-                    className="flex flex-col justify-center pb-5 align-middle opacity-0 transition-all duration-500 sm:pb-20"
+                    className="flex flex-col justify-center pb-10 align-middle opacity-0 transition-all duration-500 sm:pb-20"
                 >
                     <h1 className="font-presentation text-lg font-black tracking-tighter opacity-0 transition-all duration-500 sm:pb-1 sm:text-xl sm:leading-9 md:text-2xl">
                         {t('header1')}
@@ -178,7 +180,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
             </div>
 
             <div className="padx absolute hidden lg:bottom-5 lg:right-5 lg:block">
-                <p className="text-white">Version 0.90</p>
+                <p className="text-white">Version 1.0</p>
                 <p>© 2025 Skimo.dev</p>
             </div>
             <div className="padx absolute bottom-5 left-1/2 -translate-x-1/2">
