@@ -178,7 +178,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
             </div>
 
             <div className="padx absolute hidden lg:bottom-5 lg:right-5 lg:block">
-                <p className="text-white">Version 0.90</p>
+                <p className="text-white">Version 1.0</p>
                 <p>© 2025 Skimo.dev</p>
             </div>
             <div className="padx absolute bottom-5 left-1/2 -translate-x-1/2">

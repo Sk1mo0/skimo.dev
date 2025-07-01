@@ -428,7 +428,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                 {isExpanded && (
                     // Overlay de fondo
                     <div
-                        className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75 p-4"
+                        className="fixed inset-0 z-50 flex items-center justify-center overflow-visible bg-black bg-opacity-75 p-4"
                         onClick={handleCloseExpanded}
                     >
                         <div
@@ -440,7 +440,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
                                 alt={image.alt}
                                 width={image.width}
                                 height={image.height}
-                                className="max-h-[70vh] min-h-[50vh] w-auto object-contain"
+                                className="max-h-[90%] min-h-[70%] min-w-[70%] max-w-full overflow-visible object-contain"
                                 style={{ maxHeight: '70vh', width: 'auto' }}
                             />
                             <button
@@ -469,7 +469,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
 
                 <Image
                     onClick={() => handleImageClick(image.src)}
-                    className="scale-100 cursor-pointer rounded-2xl shadow-lg transition-all duration-300 hover:scale-105"
+                    className="scale-100 cursor-pointer rounded-2xl shadow-lg transition-all duration-300 lg:hover:scale-105"
                     src={image.src}
                     alt={image.alt}
                     height={
