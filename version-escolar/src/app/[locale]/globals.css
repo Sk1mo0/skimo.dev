@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer utilities {
+    .clip-path-no-transparent {
+        clip-path: inset(10%);
+    }
+}
+.padx {
+    padding-left: 1rem; /* Default for small screens */
+    padding-right: 1rem; /* Default for small screens */
+}
+
+@screen md {
+    /* Adjust for medium screens and larger */
+    .padx {
+        padding-left: 4rem;
+        padding-right: 4rem;
+    }
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer and Edge */
+}
+
+.hover-float {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease; /* Smooth animation for transform and shadow */
+}
+.mySwiper,
+.swiper-slide,
+.swiper-container {
+    width: 100% !important;
+}
+
+/* Específicamente para el contenedor de Swiper */
+.swiper {
+}
+
+/* Para asegurar que los slides no se salgan */
+.swiper-wrapper {
+}
+
+.hover-float:hover {
+    transform: translateY(-5px) scale(1.02); /* Slight upward float and scaling */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Subtle shadow for a floating illusion */
+}
+
+.bgabout {
+    background: linear-gradient(318deg, #333333, #474747, #5e5e5e);
+    background-size: 600% 600%;
+
+    -webkit-animation: AnimationName 15s ease infinite;
+    -moz-animation: AnimationName 15s ease infinite;
+    animation: AnimationName 15s ease infinite;
+}
+
+@-webkit-keyframes AnimationName {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+@-moz-keyframes AnimationName {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+@keyframes AnimationName {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.font-title {
+    font-family: 'Roboto', sans-serif;
+}
+.font-text {
+    font-family: 'Roboto', sans-serif;
+}
+.font-presentation {
+    font-family: 'Roboto Mono', monospace;
+}
+.sections {
+    position: relative;
+
+    background-size: cover;
+    overflow: hidden;
+}
+
+.black-triangle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+:root {
+    --background: #ffffff;
+    --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+    /* :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  } */
+}
+
+html {
+    scroll-behavior: smooth;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+.dark\:text-slate-100:is(html, body) {
+    --tw-text-opacity: 1;
+    color: rgb(241 245 249 / var(--tw-text-opacity, 1)); /* #f1f5f9 */
+}
+body {
+    color: var(--foreground);
+    background: var(--background);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.UtixBg {
+    position: relative;
+    overflow: hidden;
+    background: rgb(4, 12, 24);
+    background: linear-gradient(
+        315deg,
+        rgba(4, 12, 24, 1) 10%,
+        rgba(0, 40, 83, 1) 100%
+    );
+}
+
+.diagonal-content {
+    position: relative;
+    z-index: 1;
+}
+

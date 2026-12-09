@@ -1,0 +1,44 @@
+/* Ampliación escolar: misma identidad, contenido accesible y móvil primero. */
+.school-section { padding-block: 5rem; scroll-margin-top: 6rem; }
+.school-eyebrow { font-family: 'Roboto Mono', monospace; font-size: .7rem; letter-spacing: .12em; opacity: .7; margin-bottom: 1rem; }
+.case-card { display: grid; overflow: hidden; border: 1px solid #80808055; border-radius: 1rem; background: #ffffff75; }
+.dark .case-card { background: #252525; }
+.case-image { min-width: 0; height: 22rem; overflow: hidden; background: #182433; }
+.badges { display: flex; flex-wrap: wrap; gap: .5rem; }
+.badges li { padding: .35rem .65rem; border: 1px solid #8887; border-radius: .35rem; font-size: .75rem; }
+.school-button { border: 1px solid currentColor; border-radius: .4rem; padding: .8rem 1.2rem; font-size: .875rem; font-weight: 600; transition: transform .2s; }
+.school-button:hover { transform: translateY(-2px); }
+.case-dialog { width: min(48rem, calc(100% - 2rem)); max-height: 85svh; padding: 0; border-radius: 1rem; background: #f0f3f4; color: #171717; }
+.case-dialog::backdrop { background: #020617d9; backdrop-filter: blur(5px); }
+.dark .case-dialog { background: #252525; color: #f8fafc; }
+.case-dialog h3 { font-size: 1.1rem; font-weight: 700; margin: 1.8rem 0 .7rem; }
+.case-dialog p, .case-dialog li { line-height: 1.7; }
+.dialog-close { flex-shrink: 0; width: 44px; height: 44px; border: 1px solid #8888; border-radius: 50%; font-size: 1.7rem; line-height: 1; }
+.architecture { display: grid; gap: 1rem; margin-top: 1rem; }
+.architecture li { border-left: 2px solid #6784aa; padding-left: 1rem; }
+.architecture span { display: block; font-size: .875rem; }
+.case-list { list-style: disc; padding-left: 1.25rem; }
+.timeline { border-left: 1px solid #8887; padding-left: 1.5rem; }
+.timeline article + article { margin-top: 2.5rem; }
+.timeline span { font-size: .75rem; opacity: .7; }
+.timeline h3 { margin: .6rem 0; font-size: 1.1rem; font-weight: 700; }
+.timeline p { line-height: 1.8; }
+.achievement-list { display: grid; gap: 1.5rem; }
+.achievement-list span { display: block; margin-top: .4rem; font-size: .875rem; line-height: 1.6; }
+.contact-links { display: grid; gap: 1rem; overflow-wrap: anywhere; }
+.contact-links a { text-decoration: underline; text-underline-offset: 5px; }
+.contact-form { display: grid; gap: 1.25rem; }
+.contact-form label { display: block; font-size: .875rem; margin-bottom: .5rem; }
+.contact-form input, .contact-form textarea { display: block; width: 100%; border: 1px solid #8887; border-radius: .4rem; padding: .85rem; background: #fff9; color: #171717; }
+.dark .contact-form input, .dark .contact-form textarea { background: #252525; color: #f8fafc; }
+.contact-form [aria-invalid='true'] { border-color: #bd2929; }
+.field-error { color: #b91c1c; font-size: .8rem; margin-top: .5rem; }
+.dark .field-error { color: #fda4af; }
+:focus-visible { outline: 3px solid #759fe8; outline-offset: 5px; }
+.skip-link { position: fixed; top: -6rem; left: 1rem; padding: 1rem; background: white; color: black; z-index: 100; }
+.skip-link:focus { top: 1rem; }
+.entry-page { min-height: 100svh; background: #0f172a; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; padding: 2rem; text-align: center; }
+.entry-page h1 { font: bold clamp(1.5rem, 5vw, 3rem) monospace; }
+.entry-page a { border: 1px solid white; padding: 1rem; border-radius: .4rem; }
+@media (min-width: 1024px) { .case-card { grid-template-columns: 1fr 1fr; } .case-image { height: 100%; min-height: 28rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }

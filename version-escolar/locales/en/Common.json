@@ -1,0 +1,25 @@
+{
+  "FCopyright": "Nightly 2024 S.A de C.V. All rights reserved",
+  "Navs": [
+    {
+      "href": "#home",
+      "label": "Inicio"
+    },
+    {
+      "href": "#proyectos-destacados",
+      "label": "Proyectos"
+    },
+    {
+      "href": "#about-me",
+      "label": "Perfil"
+    },
+    {
+      "href": "#trayectoria",
+      "label": "Trayectoria"
+    },
+    {
+      "href": "#contact",
+      "label": "Contacto"
+    }
+  ]
+}
