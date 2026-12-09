@@ -1,50 +1,47 @@
-# Publicar la versión escolar
+# Publicar en el repositorio Sk1mo0/skimo.dev
 
-La copia está preparada para generar archivos estáticos con Next.js. Los enlaces que se indican a continuación son **destinos previstos**; esta tarea no creó un repositorio ni publicó el sitio.
+## Por qué se mostraba el README
 
-## 1. Crear el repositorio
+Pages estaba publicando la raíz del repositorio como un sitio de Jekyll. Allí no hay un `index.html` compilado. El código Next.js de la versión escolar está en una subcarpeta y debe compilarse antes de publicarse.
 
-1. Entra en tu cuenta de GitHub `sk1mo0`.
-2. Selecciona **New repository**.
-3. Escribe exactamente **sk1mo0.github.io** y selecciona **Public**. Si ya existe, revisa primero lo que contiene y conserva su historial.
-4. Créalo. La dirección esperada del repositorio es `https://github.com/sk1mo0/sk1mo0.github.io` y la de la página es `https://sk1mo0.github.io`.
+## Publicación automática con GitHub Actions
 
-## 2. Compilar esta copia
+El archivo `.github/workflows/portfolio-pages.yml` compila únicamente `version-escolar/`, configura `NEXT_PUBLIC_BASE_PATH=/skimo.dev` y publica `version-escolar/out`. Se ejecuta al subir cambios a la rama `codex/portafolio-escolar` o manualmente desde Actions.
 
-1. Abre una terminal dentro de `version-escolar`.
-2. Ejecuta `npm install` y después `npm run build`.
-3. Comprueba que existe `out/index.html`. La carpeta `out/` contiene el sitio que se publica. **No basta con subir los archivos TSX a la rama de publicación.**
-4. Comprueba que `out/.nojekyll` está presente; los recursos `/_next/` lo necesitan al publicar desde una rama.
+1. En GitHub abre **Sk1mo0/skimo.dev → Settings → Pages**.
+2. En **Build and deployment → Source**, cambia **Deploy from a branch** por **GitHub Actions**.
+3. En la terminal de la carpeta raíz `skimo.dev`, estando en `codex/portafolio-escolar`, registra estos archivos:
 
-## 3. Subirlo con GitHub Desktop
+```bash
+git add .github/workflows/portfolio-pages.yml version-escolar/
+git commit -m "Configurar publicación de la versión escolar en GitHub Pages"
+git push origin codex/portafolio-escolar
+```
 
-1. En GitHub Desktop, usa **File → Clone repository** y elige `sk1mo0.github.io`.
-2. Copia el contenido de `out/` a la raíz de ese clon, incluyendo `.nojekyll`, `_next`, `assets`, `css`, `js`, `docs` y las carpetas de idiomas. No copies únicamente la carpeta `out` como subcarpeta.
-3. Para conservar también el código editable, copia esta versión en una carpeta `source/` dentro del clon, excluyendo `node_modules`, `.next` y `out`. Añade esos directorios al `.gitignore` del clon. No copies el proyecto original ni su historial, que contienen una credencial antigua.
-4. Revisa los cambios en GitHub Desktop. Registra primero los archivos de `source/` con un mensaje como `Añadir código de la versión escolar del portafolio`.
-5. Registra después el sitio generado en la raíz con `Añadir exportación estática para GitHub Pages`.
-6. Añade el README y la guía de presentación en otro cambio real, por ejemplo `Documentar el portafolio y su publicación`. Adapta las rutas de las capturas del README a `assets/` si lo colocas en la raíz publicada.
-7. Usa **Push origin** para subirlos. Continúa registrando las mejoras futuras cuando las realices; no es necesario fabricar un historial anterior.
+4. Abre **Actions → Publicar portafolio escolar** y revisa que los trabajos `build` y `deploy` terminen correctamente.
+5. Si necesitas repetirlo, selecciona **Run workflow** y la rama `codex/portafolio-escolar`.
+6. El sitio esperado es **https://sk1mo0.github.io/skimo.dev/**; el inicio conduce a `/skimo.dev/es/`.
+7. Si el despliegue indica que la rama no está permitida, revisa **Settings → Environments → github-pages → Deployment branches and tags** y permite específicamente `codex/portafolio-escolar`. Es una regla de despliegue distinta a la selección de fuente de Pages.
 
-## 4. Activar Pages
+No hace falta copiar `out/` a la raíz del repositorio ni modificar `main`. La acción genera y publica ese directorio; nunca publica la API o el entorno del proyecto original.
 
-1. Abre el repositorio en GitHub.
-2. Entra en **Settings → Pages**.
-3. En **Source**, elige **Deploy from a branch**.
-4. Selecciona **main** y **/ (root)**, y guarda.
-5. Espera a que termine la publicación y usa **Visit site**. Abre también la página en tu celular.
+## Comprobar antes de entregar
 
-Guía oficial consultada: [Crear un sitio de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site). GitHub requiere que el sitio personal use el nombre de repositorio correspondiente al usuario; esta copia ya incluye `.nojekyll` para publicar la exportación estática desde una rama.
+Abre el sitio en celular y computadora. Revisa imágenes, menú, descarga del CV, modal y validación del formulario. Con datos válidos el formulario prepara un borrador en una aplicación de correo configurada; el visitante envía el mensaje desde esa aplicación.
 
-## 5. Comprobar lo publicado
+## Compilación local
 
-- El inicio abre `/es/` y muestra el hero.
-- Las capturas cargan y las secciones se pueden recorrer en celular y computadora.
-- El CV se descarga y tiene una página.
-- El modal se abre y se cierra con su botón y con Escape.
-- El formulario muestra errores al enviarlo vacío o con correo inválido.
-- Con datos válidos se abre un borrador en una aplicación de correo configurada. Debes enviarlo manualmente; si no se abre, usa el enlace de correo directo.
-- Los enlaces externos apuntan a tu GitHub y LinkedIn.
+Para trabajar en localhost sin subruta, usa `npm run dev` dentro de `version-escolar`.
+
+Para reproducir la publicación:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/skimo.dev npm run build
+```
+
+La ruta base es de compilación: si cambias de dirección de publicación, debes volver a compilar. Para el repositorio personal `sk1mo0.github.io` se compilaría sin el prefijo y se ajustaría el workflow al repositorio correspondiente.
+
+Fuentes oficiales: [Exportación estática de Next.js](https://nextjs.org/docs/app/guides/static-exports) y [Workflows de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ## Completar LinkedIn
 

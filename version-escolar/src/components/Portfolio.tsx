@@ -1,4 +1,6 @@
 'use client';
+import { publicPath } from '@/app/utils/publicPath';
+
 
 import type React from 'react';
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
@@ -218,19 +220,19 @@ const ProjectSection: React.FC = () => {
     // Datos de imágenes
     const utixImages = useMemo(
         () => [
-            { src: '/assets/Utix1.webp', alt: 'Utix Project Screenshot 1' },
-            { src: '/assets/Utix2.webp', alt: 'Utix Project Screenshot 2' },
-            { src: '/assets/Utix3.webp', alt: 'Utix Project Screenshot 3' },
+            { src: publicPath('/assets/Utix1.webp'), alt: 'Utix Project Screenshot 1' },
+            { src: publicPath('/assets/Utix2.webp'), alt: 'Utix Project Screenshot 2' },
+            { src: publicPath('/assets/Utix3.webp'), alt: 'Utix Project Screenshot 3' },
         ],
         [],
     );
 
     const nikeImages = useMemo(
         () => [
-            { src: '/assets/Nike1.webp', alt: 'Nike Project Screenshot 1' },
-            { src: '/assets/Nike2.webp', alt: 'Nike Project Screenshot 2' },
-            { src: '/assets/Nike3.webp', alt: 'Nike Project Screenshot 3' },
-            { src: '/assets/Nike4.webp', alt: 'Nike Project Screenshot 4' },
+            { src: publicPath('/assets/Nike1.webp'), alt: 'Nike Project Screenshot 1' },
+            { src: publicPath('/assets/Nike2.webp'), alt: 'Nike Project Screenshot 2' },
+            { src: publicPath('/assets/Nike3.webp'), alt: 'Nike Project Screenshot 3' },
+            { src: publicPath('/assets/Nike4.webp'), alt: 'Nike Project Screenshot 4' },
         ],
         [],
     );
@@ -270,7 +272,7 @@ const ProjectSection: React.FC = () => {
                         >
                             <Image
                                 className="absolute transition-opacity duration-500 ease-in-out dark:opacity-100 lg:left-0 lg:top-0"
-                                src="/assets/UtixLogo.webp"
+                                src={publicPath('/assets/UtixLogo.webp')}
                                 alt="Utix Logo"
                                 width={230}
                                 height={29}
@@ -316,7 +318,7 @@ const ProjectSection: React.FC = () => {
                             viewport={{ once: true, amount: 0.2 }}
                             variants={fadeInVariant}
                             className="pb-10"
-                            src="/header-logo.svg"
+                            src={publicPath('/header-logo.svg')}
                             alt="Nike Logo"
                             width={130}
                             height={29}

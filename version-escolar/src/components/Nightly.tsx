@@ -1,4 +1,6 @@
 'use client';
+import { publicPath } from '@/app/utils/publicPath';
+
 
 import React, {
     useState,
@@ -71,7 +73,7 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
 
     // Memoize logo source to prevent unnecessary re-renders
     const logoSrc = useMemo(
-        () => (isDarkMode ? '/assets/nightlyb.webp' : '/assets/nightly.webp'),
+        () => (isDarkMode ? publicPath('/assets/nightlyb.webp') : publicPath('/assets/nightly.webp')),
         [isDarkMode],
     );
 
@@ -182,17 +184,17 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
             {
                 title: 'Lando',
                 description: translations('PortafolioLando'),
-                logo: '/assets/Lando.webp',
+                logo: publicPath('/assets/Lando.webp'),
                 images: [
                     {
-                        src: '/assets/Lando2.webp',
+                        src: publicPath('/assets/Lando2.webp'),
                         alt: 'Lando',
                         width: largeImageWidth,
                         height: largeImageHeight,
                         x: 0,
                     },
                     {
-                        src: '/assets/Lando1.webp',
+                        src: publicPath('/assets/Lando1.webp'),
                         alt: 'Lando',
                         width: largeImageWidth,
                         height: largeImageHeight,
@@ -205,31 +207,31 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
             {
                 title: 'Cleen',
                 description: translations('PortafolioCleen'),
-                logo: '/assets/Clee.webp',
+                logo: publicPath('/assets/Clee.webp'),
                 images: [
                     {
-                        src: '/assets/Cleen1.webp',
+                        src: publicPath('/assets/Cleen1.webp'),
                         alt: 'cleen',
                         width: smallImageWidth,
                         height: smallImageHeight,
                         x: 1,
                     },
                     {
-                        src: '/assets/Cleen2.webp',
+                        src: publicPath('/assets/Cleen2.webp'),
                         alt: 'cleen',
                         width: smallImageWidth,
                         height: smallImageHeight,
                         x: 1,
                     },
                     {
-                        src: '/assets/Cleen3.webp',
+                        src: publicPath('/assets/Cleen3.webp'),
                         alt: 'cleen',
                         width: smallImageWidth,
                         height: smallImageHeight,
                         x: 1,
                     },
                     {
-                        src: '/assets/Cleen4.webp',
+                        src: publicPath('/assets/Cleen4.webp'),
                         alt: 'cleen',
                         width: smallImageWidth,
                         height: smallImageHeight,
@@ -240,24 +242,24 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
             {
                 title: 'Sumiplas',
                 description: translations('PortafolioSumiplas'),
-                logo: '/assets/Sumiplas.webp',
+                logo: publicPath('/assets/Sumiplas.webp'),
                 images: [
                     {
-                        src: '/assets/Sumiplas1.webp',
+                        src: publicPath('/assets/Sumiplas1.webp'),
                         alt: 'sumiplas',
                         width: smallImageWidth,
                         height: smallImageHeight,
                         x: 1,
                     },
                     {
-                        src: '/assets/Sumiplas2.webp',
+                        src: publicPath('/assets/Sumiplas2.webp'),
                         alt: 'sumiplas',
                         width: smallImageWidth,
                         height: smallImageHeight,
                         x: 1,
                     },
                     {
-                        src: '/assets/Sumiplas3.webp',
+                        src: publicPath('/assets/Sumiplas3.webp'),
                         alt: 'sumiplas',
                         width: largeImageWidth,
                         height: largeImageHeight,
@@ -269,24 +271,24 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
             {
                 title: 'Translate3D',
                 description: translations('PortafolioTranslate'),
-                logo: '/assets/Translate.webp',
+                logo: publicPath('/assets/Translate.webp'),
                 images: [
                     {
-                        src: '/assets/Translate1.webp',
+                        src: publicPath('/assets/Translate1.webp'),
                         alt: 'Translate',
                         width: largeImageWidth,
                         height: largeImageHeight,
                         x: 0,
                     },
                     {
-                        src: '/assets/Translate2.webp',
+                        src: publicPath('/assets/Translate2.webp'),
                         alt: 'Translate',
                         width: smallImageWidth,
                         height: smallImageHeight,
                         x: 1,
                     },
                     {
-                        src: '/assets/Translate3.webp',
+                        src: publicPath('/assets/Translate3.webp'),
                         alt: 'Translate',
                         width: smallImageWidth,
                         height: smallImageHeight,
@@ -297,31 +299,31 @@ const Nightly: React.FC<NightlyProps> = ({ params }) => {
             {
                 title: 'BuenProvecho',
                 description: translations('PortafolioBuenProvecho'),
-                logo: '/assets/BuenProvecho.webp',
+                logo: publicPath('/assets/BuenProvecho.webp'),
                 images: [
                     {
-                        src: '/assets/BuenProvecho1.webp',
+                        src: publicPath('/assets/BuenProvecho1.webp'),
                         alt: 'BuenProvecho',
                         width: smallImageWidth,
                         height: smallImageHeight,
                         x: 1,
                     },
                     {
-                        src: '/assets/BuenProvecho2.webp',
+                        src: publicPath('/assets/BuenProvecho2.webp'),
                         alt: 'BuenProvecho',
                         width: smallImageWidth,
                         height: smallImageHeight,
                         x: 1,
                     },
                     {
-                        src: '/assets/BuenProvecho3.webp',
+                        src: publicPath('/assets/BuenProvecho3.webp'),
                         alt: 'BuenProvecho',
                         width: smallImageWidth,
                         height: smallImageHeight,
                         x: 1,
                     },
                     {
-                        src: '/assets/BuenProvecho4.webp',
+                        src: publicPath('/assets/BuenProvecho4.webp'),
                         alt: 'BuenProvecho',
                         width: smallImageWidth,
                         height: smallImageHeight,

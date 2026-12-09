@@ -1,4 +1,6 @@
 'use client';
+import { publicPath } from '@/app/utils/publicPath';
+
 
 import initTranslations from '@/app/i18n';
 import React, { useEffect, useState, useRef } from 'react';
@@ -27,7 +29,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
     const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
     useEffect(() => {
-        const images = ['/assets/Herobg2.webp', '/assets/Herobg3.webp'];
+        const images = [publicPath('/assets/Herobg2.webp'), publicPath('/assets/Herobg3.webp')];
         const loadTranslations = async () => {
             const { t } = await initTranslations(params.locale, ['Landing']);
             setT(() => t);
@@ -120,7 +122,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
                             transition={{ duration: 0.5, ease: 'easeOut' }}
                             className="flex"
                         >
-                            <a href="/docs/CV-Efrain-Saavedra-Herrera.pdf" download className="flex w-full">
+                            <a href={publicPath('/docs/CV-Efrain-Saavedra-Herrera.pdf')} download className="flex w-full">
                                 <motion.span
                                     initial={{ scale: 1, rotate: 0 }}
                                     whileHover={{ scale: 1.05 }}
@@ -167,7 +169,7 @@ const Hero: React.FC<HeroProps> = ({ params }) => {
                         onTouchEnd={handleImageRelease}
                     >
                         <Image
-                            src="/assets/HeroImghor.webp"
+                            src={publicPath('/assets/HeroImghor.webp')}
                             alt="Identidad visual de Skimo.dev, portafolio de Efrain Saavedra Herrera"
                             width={1000}
                             height={1000}

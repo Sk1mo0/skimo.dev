@@ -1,0 +1,50 @@
+name: Publicar portafolio escolar
+
+on:
+  push:
+    branches: [codex/portafolio-escolar]
+    paths:
+      - 'version-escolar/**'
+      - '.github/workflows/portfolio-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar dependencias de la versión escolar
+        working-directory: version-escolar
+        run: npm install --no-audit --no-fund
+      - name: Compilar para la ruta del repositorio
+        working-directory: version-escolar
+        env:
+          NEXT_PUBLIC_BASE_PATH: /skimo.dev
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: version-escolar/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar el sitio compilado
+        id: deployment
+        uses: actions/deploy-pages@v4

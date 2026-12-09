@@ -42,7 +42,7 @@ npm run build
 npx serve out
 ```
 
-`out/` contiene la exportación estática completa. No hay API privada ni credenciales en esta copia. El enlace local a `node_modules` solo reutiliza las dependencias del proyecto original en este equipo; en otra computadora ejecuta `npm install`.
+`out/` contiene la exportación estática completa. Para publicar en `sk1mo0.github.io/skimo.dev/`, el workflow de la raíz compila con `NEXT_PUBLIC_BASE_PATH=/skimo.dev` y publica `out/`. En Settings → Pages se debe seleccionar GitHub Actions. No hay API privada ni credenciales en esta copia. El enlace local a `node_modules` solo reutiliza las dependencias del proyecto original en este equipo; en otra computadora ejecuta `npm install`.
 
 ## Estructura
 

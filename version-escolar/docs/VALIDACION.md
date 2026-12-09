@@ -27,3 +27,7 @@ El envío real de correo requiere una aplicación de correo configurada. No se e
 - La página pública, el repositorio de entrega y los commits en GitHub están pendientes. La guía incluye un proceso para publicarlos.
 - La estructura pública `/assets`, `/css`, `/js` y `/docs` se genera desde `public/`; el código fuente conserva la estructura de Next.js.
 - Las nuevas secciones académicas permanecen en español al cambiar de idioma; las galerías mantienen sus traducciones originales.
+
+## Ajuste de publicación · GitHub Pages
+
+Se añadió un workflow en la raíz del repositorio para compilar `version-escolar` y publicar su carpeta `out/`. La ruta base de compilación `/skimo.dev` se aplica a paquetes Next.js, recursos públicos, enlaces de idioma, redirección inicial y CV. La publicación real requiere subir el commit y seleccionar GitHub Actions como fuente de Pages.

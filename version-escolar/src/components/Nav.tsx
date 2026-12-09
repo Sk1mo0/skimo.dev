@@ -1,4 +1,6 @@
 'use client';
+import { publicPath } from '@/app/utils/publicPath';
+
 
 import React, { useState, useEffect } from 'react';
 import '../app/[locale]/globals.css';
@@ -77,7 +79,7 @@ const Nav: React.FC = () => {
                 <ul className="padx flex items-center justify-between px-4 py-4 lg:px-14">
                     <li className="flex items-center">
                         <Image
-                            src={lastScrollY > 0 ? '/assets/logo2.webp' : '/assets/logo.webp'}
+                            src={lastScrollY > 0 ? publicPath('/assets/logo2.webp') : publicPath('/assets/logo.webp')}
                             alt="logo"
                             width={45}
                             height={45}

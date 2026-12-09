@@ -1,4 +1,6 @@
 'use client';
+import { publicPath } from '@/app/utils/publicPath';
+
 import { useRef } from 'react';
 import Image from 'next/image';
 
@@ -10,7 +12,7 @@ export default function SchoolSections() {
             <h2 className="font-title mb-4 text-2xl font-bold sm:text-3xl">Ideas que se convierten en interfaces.</h2>
             <p className="mb-10 max-w-2xl leading-relaxed">Una selección de proyectos propios, propuestas y trabajos de diseño web. Cada uno explora una manera distinta de conectar una idea con las personas que la utilizan.</p>
             <article className="case-card">
-                <div className="case-image"><Image src="/assets/portfolio-preview.webp" width={1440} height={1000} alt="Captura de la versión escolar del portafolio Skimo.dev" className="h-full w-full object-cover object-top" /></div>
+                <div className="case-image"><Image src={publicPath('/assets/portfolio-preview.webp')} width={1440} height={1000} alt="Captura de la versión escolar del portafolio Skimo.dev" className="h-full w-full object-cover object-top" /></div>
                 <div className="p-6 sm:p-10">
                     <p className="school-eyebrow">CASO DE ESTUDIO / 01</p>
                     <h3 className="mb-4 text-2xl font-bold">Skimo.dev</h3>
